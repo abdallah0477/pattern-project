@@ -1,0 +1,365 @@
+% refs.bib -- merged and de-duplicated from
+%   research/t1_gap_novelty_gain.md, research/t1_gap_sitstand_related.md
+%   and research/T1_deep_research.md.
+% "% UNVERIFIED" marks entries whose bibliographic details the notes flag
+% as from memory, from search snippets only, or incomplete, and entries
+% added here from memory. Check them (Crossref / publisher page) before
+% submission.
+
+% ------------------------------------------------------------------
+% Per-sample normalization
+% ------------------------------------------------------------------
+@article{ba2016layer,
+  title   = {Layer Normalization},
+  author  = {Ba, Jimmy Lei and Kiros, Jamie Ryan and Hinton, Geoffrey E.},
+  journal = {arXiv preprint arXiv:1607.06450},
+  year    = {2016}
+}
+
+@article{ulyanov2016instance,
+  title   = {Instance Normalization: The Missing Ingredient for Fast Stylization},
+  author  = {Ulyanov, Dmitry and Vedaldi, Andrea and Lempitsky, Victor},
+  journal = {arXiv preprint arXiv:1607.08022},
+  year    = {2016}
+}
+
+@inproceedings{wu2018group,
+  title     = {Group Normalization},
+  author    = {Wu, Yuxin and He, Kaiming},
+  booktitle = {Proceedings of the European Conference on Computer Vision (ECCV)},
+  pages     = {3--19},
+  year      = {2018}
+}
+
+@inproceedings{kim2022revin,
+  title     = {Reversible Instance Normalization for Accurate Time-Series Forecasting against Distribution Shift},
+  author    = {Kim, Taesung and Kim, Jinhee and Tae, Yunwon and Park, Cheonbok and Choi, Jang-Ho and Choo, Jaegul},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2022}
+}
+
+@article{berthelier2026revin,
+  title   = {On the Role of Reversible Instance Normalization},
+  author  = {Berthelier, Gaspard and Nabil, Tahar and Le Naour, Etienne and Niamke, Richard and Perlaza, Samir and Neglia, Giovanni},
+  journal = {arXiv preprint arXiv:2603.11869},
+  year    = {2026}
+}
+
+@inproceedings{rakthanmanon2012searching,
+  title     = {Searching and Mining Trillions of Time Series Subsequences under Dynamic Time Warping},
+  author    = {Rakthanmanon, Thanawin and Campana, Bilson and Mueen, Abdullah and Batista, Gustavo and Westover, Brandon and Zhu, Qiang and Zakaria, Jesin and Keogh, Eamonn},
+  booktitle = {Proceedings of the 18th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining},
+  year      = {2012}
+}
+
+% UNVERIFIED: volume/number/pages taken from a search snippet only (notes tag SNV as [SNIPPET]).
+@article{barnes1989snv,
+  title   = {Standard Normal Variate Transformation and De-Trending of Near-Infrared Diffuse Reflectance Spectra},
+  author  = {Barnes, R. J. and Dhanoa, M. S. and Lister, Susan J.},
+  journal = {Applied Spectroscopy},
+  volume  = {43},
+  number  = {5},
+  pages   = {772--777},
+  year    = {1989}
+}
+
+% UNVERIFIED: from memory (notes tag Aitchison 1986 as [MEMORY]).
+@book{aitchison1986compositional,
+  title     = {The Statistical Analysis of Compositional Data},
+  author    = {Aitchison, John},
+  publisher = {Chapman and Hall},
+  year      = {1986}
+}
+
+% UNVERIFIED: author list incomplete (only two authors verified in the notes).
+@article{chen2025discovhar,
+  title   = {{DisCovHAR}: Contrastive Attention for Human Activity Recognition Under Distribution Shifts},
+  author  = {Chen, Luke and Odema, Mohanad and others},
+  journal = {IEEE Internet of Things Journal},
+  year    = {2025},
+  doi     = {10.1109/JIOT.2025.3551263}
+}
+
+% ------------------------------------------------------------------
+% Domain generalization and HAR OOD benchmarks / surveys
+% ------------------------------------------------------------------
+% UNVERIFIED: ICLR 2021 venue from memory (arXiv:2007.01434 content was read).
+@inproceedings{gulrajani2021search,
+  author    = {Gulrajani, Ishaan and Lopez-Paz, David},
+  title     = {In Search of Lost Domain Generalization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  note      = {arXiv:2007.01434}
+}
+
+@inproceedings{rosenfeld2021risks,
+  author    = {Rosenfeld, Elan and Ravikumar, Pradeep and Risteski, Andrej},
+  title     = {The Risks of Invariant Risk Minimization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  note      = {arXiv:2010.05761}
+}
+
+% UNVERIFIED: added from memory for Related Work (not in the T1 notes' BibTeX).
+@article{ganin2016domain,
+  author  = {Ganin, Yaroslav and Ustinova, Evgeniya and Ajakan, Hana and Germain, Pascal and Larochelle, Hugo and Laviolette, Fran{\c{c}}ois and Marchand, Mario and Lempitsky, Victor},
+  title   = {Domain-Adversarial Training of Neural Networks},
+  journal = {Journal of Machine Learning Research},
+  volume  = {17},
+  number  = {59},
+  pages   = {1--35},
+  year    = {2016}
+}
+
+% UNVERIFIED: added from memory for Related Work (not in the T1 notes' BibTeX).
+@inproceedings{sun2016deep,
+  author    = {Sun, Baochen and Saenko, Kate},
+  title     = {Deep {CORAL}: Correlation Alignment for Deep Domain Adaptation},
+  booktitle = {European Conference on Computer Vision (ECCV) Workshops},
+  pages     = {443--450},
+  year      = {2016}
+}
+
+@article{lu2025harood,
+  author  = {Lu, Wang and Zhu, Yao and Wang, Jindong},
+  title   = {{HAROOD}: A Benchmark for Out-of-distribution Generalization in Sensor-based Human Activity Recognition},
+  journal = {arXiv preprint arXiv:2512.10807},
+  year    = {2025}
+}
+
+@article{cai2025generalizable,
+  author  = {Cai, Yize and Guo, Baoshen and Salim, Flora and Hong, Zhiqing},
+  title   = {Towards Generalizable Human Activity Recognition: A Survey},
+  journal = {arXiv preprint arXiv:2508.12213},
+  year    = {2025}
+}
+
+@article{chakma2023domain,
+  author  = {Chakma, Avijoy and Faridee, Abu Zaher Md and Ghosh, Indrajeet and Roy, Nirmalya},
+  title   = {Domain Adaptation for Inertial Measurement Unit-based Human Activity Recognition: A Survey},
+  journal = {arXiv preprint arXiv:2304.06489},
+  year    = {2023}
+}
+
+% UNVERIFIED: authors from memory (notes tag TableShift authors as [MEMORY]).
+@article{gardner2023tableshift,
+  title   = {Benchmarking Distribution Shift in Tabular Data with {TableShift}},
+  author  = {Gardner, Josh and Popovic, Zoran and Schmidt, Ludwig},
+  journal = {arXiv preprint arXiv:2312.07577},
+  year    = {2023}
+}
+
+% ------------------------------------------------------------------
+% Test-time adaptation
+% ------------------------------------------------------------------
+% UNVERIFIED: added from memory (AdaBN, arXiv:1603.04779 is cited in T1_deep_research.md; author list not checked).
+@article{li2016adabn,
+  author  = {Li, Yanghao and Wang, Naiyan and Shi, Jianping and Liu, Jiaying and Hou, Xiaodi},
+  title   = {Revisiting Batch Normalization For Practical Domain Adaptation},
+  journal = {arXiv preprint arXiv:1603.04779},
+  year    = {2016}
+}
+
+% UNVERIFIED: added from memory (TENT is named in the T1 plan but no BibTeX was given).
+@inproceedings{wang2021tent,
+  author    = {Wang, Dequan and Shelhamer, Evan and Liu, Shaoteng and Olshausen, Bruno and Darrell, Trevor},
+  title     = {Tent: Fully Test-Time Adaptation by Entropy Minimization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+
+% UNVERIFIED: NeurIPS 2022 venue from memory (arXiv:2208.05117 content was read).
+@inproceedings{gong2022note,
+  author    = {Gong, Taesik and Jeong, Jongheon and Kim, Taewon and Kim, Yewon and Shin, Jinwoo and Lee, Sung-Ju},
+  title     = {{NOTE}: Robust Continual Test-time Adaptation Against Temporal Correlation},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  note      = {arXiv:2208.05117}
+}
+
+@article{wang2023oftta,
+  author  = {Wang, Shuoyuan and Wang, Jindong and Xi, Huajun and Zhang, Bob and Zhang, Lei and Wei, Hongxin},
+  title   = {Optimization-Free Test-Time Adaptation for Cross-Person Activity Recognition},
+  journal = {Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies},
+  volume  = {7},
+  number  = {4},
+  pages   = {1--27},
+  year    = {2023},
+  doi     = {10.1145/3631450}
+}
+
+% ------------------------------------------------------------------
+% Sensor heterogeneity and calibration
+% ------------------------------------------------------------------
+% UNVERIFIED: page numbers from memory per t1_gap_novelty_gain.md; full text not retrieved.
+@inproceedings{stisen2015smart,
+  author    = {Stisen, Allan and Blunck, Henrik and Bhattacharya, Sourav and Prentow, Thor Siiger and Kj{\ae}rgaard, Mikkel Baun and Dey, Anind and Sonne, Tobias and Jensen, Mads M{\o}ller},
+  title     = {Smart Devices are Different: Assessing and Mitigating Mobile Sensing Heterogeneities for Activity Recognition},
+  booktitle = {Proceedings of the 13th ACM Conference on Embedded Networked Sensor Systems (SenSys)},
+  pages     = {127--140},
+  year      = {2015},
+  doi       = {10.1145/2809695.2809718}
+}
+
+@article{kos2016evaluation,
+  title   = {Evaluation of Smartphone Inertial Sensor Performance for Cross-Platform Mobile Applications},
+  author  = {Kos, Anton and Toma{\v{z}}i{\v{c}}, Sa{\v{s}}o and Umek, Anton},
+  journal = {Sensors},
+  volume  = {16},
+  number  = {4},
+  pages   = {477},
+  year    = {2016},
+  doi     = {10.3390/s16040477}
+}
+
+@article{das2015mitigate,
+  title   = {Exploring Ways To Mitigate Sensor-Based Smartphone Fingerprinting},
+  author  = {Das, Anupam and Borisov, Nikita and Caesar, Matthew},
+  journal = {arXiv preprint arXiv:1503.01874},
+  year    = {2015}
+}
+
+@misc{bosch2015bmi160,
+  title  = {{BMI160} Small, Low Power Inertial Measurement Unit, Data Sheet {BST-BMI160-DS000-07}, Rev. 0.8},
+  author = {{Bosch Sensortec}},
+  year   = {2015},
+  url    = {https://cdn.sparkfun.com/assets/3/f/e/0/7/bst-bmi160-ds000-07.pdf}
+}
+
+@misc{bosch2026bmi270,
+  title  = {{BMI270} Data Sheet, {BST-BMI270-DS000}, Rev. 1.6},
+  author = {{Bosch Sensortec}},
+  year   = {2026},
+  url    = {https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf}
+}
+
+@misc{st2015lsm6ds3,
+  title  = {{LSM6DS3} iNEMO Inertial Module Datasheet, {DocID026899} Rev 4},
+  author = {{STMicroelectronics}},
+  year   = {2015},
+  url    = {https://cdn.sparkfun.com/assets/learn_tutorials/4/1/6/DM00133076.pdf}
+}
+
+% UNVERIFIED: incomplete, publication year not stated in the extracted datasheet text.
+@misc{invensense_mpu9255,
+  title  = {{MPU-9255} Product Specification, {DS-000007} Rev. 1.0},
+  author = {{InvenSense}},
+  url    = {https://web.stanford.edu/class/ee267/misc/MPU-9255-Datasheet.pdf}
+}
+
+@article{arrotta2023selfact,
+  title   = {{SelfAct}: Personalized Activity Recognition based on Self-Supervised and Active Learning},
+  author  = {Arrotta, Luca and Civitarese, Gabriele and Valente, Samuele and Bettini, Claudio},
+  journal = {arXiv preprint arXiv:2304.09530},
+  year    = {2023}
+}
+
+@article{fomichev2019zis,
+  title   = {Zero-Interaction Security -- Towards Sound Experimental Validation},
+  author  = {Fomichev, Mikhail and Maass, Max and Hollick, Matthias},
+  journal = {arXiv preprint arXiv:1911.07486},
+  year    = {2019}
+}
+
+% ------------------------------------------------------------------
+% HAR datasets, classifiers, sitting/standing
+% ------------------------------------------------------------------
+@inproceedings{anguita2013public,
+  author    = {Anguita, Davide and Ghio, Alessandro and Oneto, Luca and Parra, Xavier and Reyes-Ortiz, Jorge L.},
+  title     = {A Public Domain Dataset for Human Activity Recognition Using Smartphones},
+  booktitle = {Proceedings of the 21st European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning (ESANN)},
+  pages     = {437--442},
+  address   = {Bruges, Belgium},
+  year      = {2013}
+}
+
+@article{bento2022comparing,
+  author  = {Bento, Nuno and Rebelo, Joana and Barandas, Mar{\'i}lia and Carreiro, Andr{\'e} V. and Campagner, Andrea and Cabitza, Federico and Gamboa, Hugo},
+  title   = {Comparing Handcrafted Features and Deep Neural Representations for Domain Generalization in Human Activity Recognition},
+  journal = {Sensors},
+  volume  = {22},
+  number  = {19},
+  pages   = {7324},
+  year    = {2022},
+  doi     = {10.3390/s22197324}
+}
+
+@article{cho2018divide,
+  author  = {Cho, Heeryon and Yoon, Sang Min},
+  title   = {Divide and Conquer-Based {1D} {CNN} Human Activity Recognition Using Test Data Sharpening},
+  journal = {Sensors},
+  volume  = {18},
+  number  = {4},
+  pages   = {1055},
+  year    = {2018},
+  doi     = {10.3390/s18041055}
+}
+
+@article{delrosario2019learning,
+  author  = {Del Rosario, Michael B. and Lovell, Nigel H. and Redmond, Stephen J.},
+  title   = {Learning the Orientation of a Loosely-Fixed Wearable {IMU} Relative to the Body Improves the Recognition Rate of Human Postures and Activities},
+  journal = {Sensors},
+  volume  = {19},
+  number  = {13},
+  pages   = {2845},
+  year    = {2019},
+  doi     = {10.3390/s19132845}
+}
+
+@article{scheurer2020using,
+  author  = {Scheurer, Sebastian and Tedesco, Salvatore and Brown, Kenneth N. and O'Flynn, Brendan},
+  title   = {Using Domain Knowledge for Interpretable and Competitive Multi-Class Human Activity Recognition},
+  journal = {Sensors},
+  volume  = {20},
+  number  = {4},
+  pages   = {1208},
+  year    = {2020},
+  doi     = {10.3390/s20041208}
+}
+
+@article{ravi2020stacked,
+  author  = {Ravi, Ambareesh},
+  title   = {Stacked Generalization for Human Activity Recognition},
+  journal = {arXiv preprint arXiv:2009.10312},
+  year    = {2020}
+}
+
+% UNVERIFIED: details from memory (notes: "not re-read this session").
+@article{dietterich1995ecoc,
+  author  = {Dietterich, Thomas G. and Bakiri, Ghulum},
+  title   = {Solving Multiclass Learning Problems via Error-Correcting Output Codes},
+  journal = {Journal of Artificial Intelligence Research},
+  volume  = {2},
+  pages   = {263--286},
+  year    = {1995},
+  doi     = {10.1613/jair.105}
+}
+
+% UNVERIFIED: details from memory (notes: "not re-read this session").
+@inproceedings{elkan2001foundations,
+  author    = {Elkan, Charles},
+  title     = {The Foundations of Cost-Sensitive Learning},
+  booktitle = {Proceedings of the 17th International Joint Conference on Artificial Intelligence (IJCAI)},
+  pages     = {973--977},
+  year      = {2001}
+}
+
+% ------------------------------------------------------------------
+% Augmentation and adversarial validation
+% ------------------------------------------------------------------
+% UNVERIFIED: ICMI proceedings number (19th) from memory; ICMI 2017 venue confirmed in notes.
+@inproceedings{um2017data,
+  author    = {Um, Terry Taewoong and Pfister, Franz Michael Josef and Pichler, Daniel and Endo, Satoshi and Lang, Muriel and Hirche, Sandra and Fietzek, Urban and Kuli{\'c}, Dana},
+  title     = {Data Augmentation of Wearable Sensor Data for {P}arkinson's Disease Monitoring using Convolutional Neural Networks},
+  booktitle = {Proceedings of the 19th ACM International Conference on Multimodal Interaction (ICMI)},
+  year      = {2017},
+  note      = {arXiv:1706.00527}
+}
+
+% UNVERIFIED: added from memory (arXiv:2004.03045 is cited in T1_deep_research.md; title/authors not checked).
+@article{pan2020adversarial,
+  author  = {Pan, Jing and Pham, Vincent and Dorairaj, Mohan and Chen, Huigang and Lee, Jeong-Yoon},
+  title   = {Adversarial Validation Approach to Concept Drift Problem in User Targeting Automation Systems at {Uber}},
+  journal = {arXiv preprint arXiv:2004.03045},
+  year    = {2020}
+}

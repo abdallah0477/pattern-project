@@ -1,0 +1,549 @@
+% =====================================================================
+% t1_sections.tex -- T1 report sections (Abstract, Introduction,
+% Related Work, Problem Analysis, Proposition + proof).
+% Paste the section bodies into the Overleaf course template.
+% This file has no \documentclass on purpose.
+%
+% ADD TO THE TEMPLATE PREAMBLE (if not already there):
+%   \usepackage{graphicx}
+%   \usepackage{amsmath,amssymb,amsthm}
+%   \usepackage{xcolor}
+%   \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+%   \newtheorem{proposition}{Proposition}
+%   \newtheorem{remark}{Remark}
+% and \bibliography{refs} (with refs.bib uploaded) at the end of the
+% document, with the template's bibliography style.
+%
+% FIGURES: upload research/figures/*.png into a folder named figures/
+% in the Overleaf project (paths below are figures/<name>.png).
+%
+% Numbering convention: feature indices are 0-based (column 0 is the
+% first of the 561 features), as in research/t1_findings.md.
+% All numbers below come from research/t1_findings.md and
+% research/t1_gap_sitstand_related.md (re-run by the coordinator), and
+% research/T1_decisions.md for the noise-block (label shortcut) finding.
+% Leak-free headline: centre cols 15-64 per row, drop cols 65-265,
+% StandardScaler+LR: 96.89% A->B (coordinator-verified); 96.95/96.53
+% A->B/B->A in the memo's quick check (B->A NOT independently re-run).
+% Results computed with cols 65-265 present (97.5, 98.8/99.0, the
+% confusion matrices and the stress test) are likely inflated by the
+% shortcut and are labelled as such below.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\begin{abstract}
+% ---------------------------------------------------------------------
+Human activity recognition (HAR) models trained on smartphone inertial
+features often fail when the phone changes. We study a six-class HAR
+task with 561 precomputed features recorded on two devices (A and B).
+A standard pipeline (feature standardization and logistic regression)
+reaches 93.6\% in within-device cross-validation but only 16.6\% (A$\rightarrow$B)
+and 17.3\% (B$\rightarrow$A) when tested on the other device, close to chance.
+A data-driven diagnosis (per-feature mean differences, an adversarial
+device classifier, and quantile-matched offset/gain fits) shows that the
+devices differ by one constant additive offset of about $-12.5$ on a
+contiguous block of 121 features (indices 15--135), with gain
+$\approx 1$. Per-row centering of that block, computed from the
+test sample alone, removes the device signal (device-classifier ROC-AUC
+drops from 1.00 to 0.49). A second injected artifact, which a device
+classifier cannot see, is a block of features (65--265) whose added
+noise grows with the class label on both devices; it is a label
+shortcut, and we exclude it. Centering the clean part of the offset
+block (15--64) and dropping the noise block raises cross-device
+accuracy of the same linear model to 96.9\% (A$\rightarrow$B) and
+96.5\% (B$\rightarrow$A). We justify the step with a
+known invariance property of per-sample normalization, and we evaluate
+robustness on synthetic unseen devices built with seeds disjoint from,
+and shift ranges wider than, the training augmentation. Our final system reaches
+\TODO{final cross-device / leaderboard accuracy} with
+\TODO{final model} at \TODO{per-sample latency}.
+\end{abstract}
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+% ---------------------------------------------------------------------
+Smartphone-based human activity recognition (HAR) maps short windows of
+accelerometer and gyroscope signals to activities such as walking,
+climbing stairs, sitting, standing and lying down. A widely used
+representation computes 561 time- and frequency-domain statistics per
+2.56\,s window~\cite{anguita2013public}; our data follows the same
+feature layout. Within one device these features are easy to classify:
+the original UCI-HAR study reported 96\% test accuracy with an
+RBF-SVM~\cite{anguita2013public}.
+
+The hard part is the device. Phones differ in sensor bias, sensitivity
+and sampling behaviour, and this heterogeneity is a documented cause of
+HAR degradation: Stisen et al.\ recorded 9 users with 36 devices of 13
+models from 4 manufacturers and reported that sensor heterogeneity
+impairs HAR performance significantly~\cite{stisen2015smart}. In this
+project the model is trained on two devices (A and B) and is ranked on
+data from a device it has never seen. Each test sample must be
+classified on its own; we do not pool statistics across test files.
+
+Our data shows how severe the problem is. A StandardScaler +
+logistic-regression (LR) pipeline reaches 93.6\% under within-device
+5-fold cross-validation, yet only 16.6\% (A$\rightarrow$B) and 17.3\%
+(B$\rightarrow$A) when trained on one device and tested on the other,
+about the 1/6 chance level for six balanced classes. Random-split
+validation therefore hides the failure completely. We trace the drop to
+a single shared additive offset on 121 of the 561 features. Removing it
+per sample, by subtracting the row's own median over the shifted block,
+raises cross-device accuracy to 94.3\% (A$\rightarrow$B). The data
+also contains a second, label-dependent artifact: on features 65--265
+both devices carry added noise whose magnitude grows with the class, so
+the noise level alone predicts the activity. A model that keeps these
+features can exploit that shortcut, which need not hold on a new
+device. Our leak-free pipeline centers features 15--64 per row and
+drops features 65--265; with StandardScaler + LR it reaches 96.9\%
+(A$\rightarrow$B) and 96.5\% (B$\rightarrow$A). Higher numbers obtained
+with the noise block kept (97.5\% for per-row standardization with LR,
+98.8\% / 99.0\% for an RBF-SVM) are likely inflated by the shortcut, and
+we do not use them as results.
+
+The invariance that makes this work is not new: per-sample
+normalization is invariant to a shift and a positive rescaling shared
+by all normalized units, as stated for Layer
+Normalization~\cite{ba2016layer} and used by Instance and Group
+Normalization~\cite{ulyanov2016instance,wu2018group}, by
+z-normalization in time-series mining~\cite{rakthanmanon2012searching},
+and by the Standard Normal Variate (SNV) transform in
+spectroscopy~\cite{barnes1989snv}. Our contributions are on how to
+find where to apply it and how to test it:
+\begin{itemize}
+  \item \textbf{A data-driven diagnosis of the device shift.} Using
+  per-feature standardized mean differences, an adversarial device
+  classifier with a permutation null, and class-matched quantile fits,
+  we show that the A/B difference is a pure, uniform additive offset
+  ($\approx -12.50$, gain $\approx 1$) confined to features 15--135, and
+  that no other feature group carries a detectable device signal. We
+  also document a class-dependent noise block (features 65--265) that is
+  shared by both devices, explain why device-shift diagnostics cannot
+  detect it, and exclude it as a label shortcut.
+  \item \textbf{A per-row block-standardization pipeline that needs no
+  test statistics.} The clean part of the shifted block is centered
+  (or standardized) with each sample's own statistics, the noise block
+  is dropped, and the result is fed to a standard classifier. The step is exactly invariant to any shared offset and
+  positive gain on the block (Proposition~\ref{prop:invariance}), runs
+  on a single sample, and needs no target data.
+  \item \textbf{A stress-test protocol for unseen devices.} We build
+  synthetic ``device C'' test sets from the held-out real device with
+  random block gains, offsets and noise, using seeds disjoint from and
+  ranges wider than the training augmentation, and we report mean and
+  worst-case accuracy rather than a single number.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+% ---------------------------------------------------------------------
+
+\paragraph{Domain generalization.}
+Domain generalization (DG) trains on several source domains and is
+evaluated on an unseen one. DomainBed re-implemented nine DG algorithms
+on seven datasets under common model selection and found that no method
+improves on the average performance of plain empirical risk
+minimization (ERM) by more than one point; with training-domain
+validation, ERM averaged 67.0\% against 67.2\% for the best method
+(CORAL) and 66.0\% for IRM~\cite{gulrajani2021search}. Feature-alignment
+methods such as DANN~\cite{ganin2016domain} and
+CORAL~\cite{sun2016deep} align source domains in a learned space.
+Invariant Risk Minimization has a structural limit that matters for us:
+in the linear setting the optimal invariant predictor is the IRM
+optimum only if the number of training environments exceeds the
+dimension of the spurious features~\cite{rosenfeld2021risks}. We have
+two environments and at least 121 shifted features. In sensor HAR the
+HAROOD benchmark (6 datasets, 16 DG algorithms) reports that no single
+method consistently outperforms the others~\cite{lu2025harood}. Surveys
+of generalizable and domain-adaptive IMU-based HAR list user,
+placement, environment and device as main shift
+sources~\cite{cai2025generalizable,chakma2023domain}.
+
+\paragraph{Test-time adaptation.}
+Test-time adaptation (TTA) uses unlabeled target data at inference.
+AdaBN replaces source batch-normalization statistics with target
+statistics~\cite{li2016adabn}, and TENT additionally updates
+normalization parameters by entropy minimization~\cite{wang2021tent}.
+These methods need batches from the target domain. On real HAR streams
+that are temporally correlated, naive test-batch statistics can be
+worse than no adaptation: on HARTH the error rose from 62.6\% (source
+model) to 68.6\% with test-batch BN statistics, while NOTE, which uses
+instance-aware batch normalization and needs only a single instance at
+inference, reduced it to 51.0\%~\cite{gong2022note}. OFTTA interpolates
+between source and test BN statistics without back-propagation and
+raised leave-one-group-out accuracy on UCI-HAR from 86.28\% (ERM) to
+91.26\%~\cite{wang2023oftta}. Because our test samples are processed
+one at a time, we avoid any method that needs target batch statistics.
+
+\paragraph{Sensor heterogeneity.}
+Stisen et al.\ built the HHAR dataset with 36 smartphones and
+smartwatches (13 models, 4 manufacturers, 9 users) and showed that
+sensor and sensor-handling heterogeneity, such as sampling rate, impair
+HAR, with an effect that depends on the device and the recognition
+method~\cite{stisen2015smart}.
+% NOTE: Stisen's accuracy numbers were not verified from the full text;
+% do not quote any percentage from that paper.
+Measured smartphone populations confirm that sensor bias varies widely
+between devices: across 116 phones the 95th percentile of absolute
+accelerometer bias was 44--71\,mg per axis~\cite{kos2016evaluation},
+and per-device gain and offset are distinguishable enough to
+fingerprint phones~\cite{das2015mitigate}.
+
+\paragraph{Per-sample normalization.}
+Layer Normalization computes the mean and standard deviation over all
+units of a single training case and is therefore invariant to
+re-scaling of that case and to a shift shared by all its
+units~\cite{ba2016layer}. Instance Normalization~\cite{ulyanov2016instance}
+and Group Normalization~\cite{wu2018group} apply the same operator per
+sample over a channel or a group of channels. In time-series mining,
+each subsequence is z-normalized individually because small offset and
+scale changes otherwise inflate error rates~\cite{rakthanmanon2012searching};
+RevIN applies per-instance normalization to counter distribution shift
+in forecasting~\cite{kim2022revin}. In chemometrics, the Standard Normal
+Variate transform standardizes each spectrum with its own mean and
+standard deviation to remove additive and multiplicative effects
+between samples and instruments~\cite{barnes1989snv}; it is the closest
+tabular, row-wise precedent of our preprocessing. In HAR, DisCovHAR adds
+an instance-normalization layer inside a contrastive transformer on raw
+windows~\cite{chen2025discovhar}. Our use differs in where the operator
+is applied: to one block of precomputed features, chosen by a
+device-shift diagnosis, before a classical classifier.
+
+\paragraph{HAR classifiers and the sitting/standing problem.}
+On UCI-HAR-style features, linear and kernel models are strong: the
+dataset authors reached 96\% with an RBF-SVM, and sitting had the lowest
+recall (88\%), with 57 of 491 sitting windows predicted as
+standing~\cite{anguita2013public}. Under growing distribution shift,
+handcrafted features with simple classifiers degrade less than deep
+representations~\cite{bento2022comparing}. Proposed fixes for the
+sitting/standing confusion include a static/dynamic hierarchy, which
+raised sitting recall to 92.46\% on UCI-HAR~\cite{cho2018divide}
+(with parameters partly tuned on test data, so the gain is optimistic),
+orientation-angle features, which raised standing sensitivity in
+cross-cohort tests from about 60--70\% to above
+80\%~\cite{delrosario2019learning}, and domain-knowledge expert
+hierarchies~\cite{scheurer2020using}. A stacked ensemble did not beat a
+single linear SVM on UCI-HAR~\cite{ravi2020stacked}.
+
+\paragraph{Data augmentation.}
+Um et al.\ evaluated augmentations for wearable accelerometer data and
+raised CNN accuracy from 77.54\% to 86.88\% with a combination of
+rotation, permutation and time warping~\cite{um2017data}. They also
+warned that scaling can change labels when classes differ by motion
+intensity, which is why we keep gain augmentation moderate.
+
+\paragraph{Adversarial validation.}
+Adversarial validation trains a classifier to separate training from
+test (here: device A from device B) and uses its importances to find
+shifted features~\cite{pan2020adversarial}. We use it twice: to locate
+the shift and to check that our preprocessing removes it, comparing the
+observed ROC-AUC with a label-permutation null.
+
+% ---------------------------------------------------------------------
+\section{Problem Analysis}
+\label{sec:analysis}
+% ---------------------------------------------------------------------
+
+\paragraph{Data.}
+Device A has 3604 and device B 3605 labelled windows, each with 561
+features and one of six classes (walking, upstairs, downstairs,
+sitting, standing, laying). The feature order matches the UCI-HAR
+\texttt{features.txt} list~\cite{anguita2013public}: for example
+column~0 behaves like \texttt{tBodyAcc-mean()-X} and columns 554--560
+like the \texttt{angle(\,$\cdot$\,,gravityMean)} features. We validate
+only across devices (train on A, test on B, and the reverse); random
+$k$-fold splits mix devices and overstate accuracy (93.6\% within
+device versus 16.6\% across devices for the same baseline).
+
+\paragraph{Where the shift is.}
+Figure~\ref{fig:smd} plots the standardized mean difference (SMD)
+between devices for each feature. The only contiguous run with
+$|\mathrm{SMD}|>1$ is features 15--135 (121 columns); the median
+$|\mathrm{SMD}|$ is 4.07 inside the block and 0.017 outside it. Inside
+the block, the column offsets $\bar{x}_B-\bar{x}_A$ have mean $-12.497$,
+standard deviation $0.053$ and range $0.356$, and the per-class offsets
+lie between $-12.486$ and $-12.515$. A two-segment fit barely lowers the
+squared error (0.3396 to 0.3355), so the offset has no sub-blocks: one
+constant per row explains the block. The block is not a natural feature
+family: its mean absolute within-block correlation is 0.082 and it
+spans 86 correlation clusters. It does have a scale sub-structure:
+columns 15--64 have a median standard deviation of 0.317, columns
+65--135 of 3.126. As shown next, the high variance of columns 65--135
+is not part of the device shift but a second, separate artifact.
+
+\begin{figure}[t]
+  \centering
+  % Upload research/figures/t1_smd_per_feature.png to figures/ in Overleaf.
+  \includegraphics[width=\linewidth]{figures/t1_smd_per_feature.png}
+  \caption{Per-feature standardized mean difference between devices A
+  and B, before (blue) and after (orange) per-row centering of features
+  15--135 (shaded). The shift is confined to the block and disappears
+  after centering.}
+  \label{fig:smd}
+\end{figure}
+
+\paragraph{Offset or gain?}
+For each feature we fit $q_B \approx a\,q_A + b$ on class-matched
+quantiles (5\% to 95\%). In the block, the gain $a$ has median 0.997
+(IQR 0.981--1.007), indistinguishable from a split of device A against
+itself (median 0.994, IQR 0.971--1.014); the offset $b$ has median
+$-12.43$. Allowing a gain improves the fit RMSE by only a factor of
+1.012, and the per-row block standard deviation has a B/A ratio of
+0.993. The real A/B shift is therefore a pure additive offset. Its size,
+4--35 feature standard deviations, is far larger than a physical
+accelerometer bias would produce, so we treat it as a synthetic,
+injected perturbation and expect the unseen device to carry a shift of
+possibly different type.
+
+\paragraph{Device classifier.}
+A classifier trained to predict the device from the features reaches
+5-fold ROC-AUC 1.000 (both LR and gradient boosting) on raw features.
+After per-row centering of the block it falls to 0.490 (LR) and 0.492
+(gradient boosting), inside the label-permutation null (LR null mean
+0.503, maximum 0.516 over 20 permutations). Dropping the block gives
+the same result (0.495 / 0.499). After centering, no single feature
+separates the devices (highest univariate AUC 0.520) and the largest
+$|\mathrm{SMD}|$ is 0.065, at the level of two random halves of device A
+(maximum 0.119). Figure~\ref{fig:pca} shows the same effect in PCA and
+t-SNE projections. We conclude that no other feature group needs
+device correction for A versus B. This test, however, only finds
+features that \emph{differ between devices}; it is blind to artifacts
+that both devices share, such as the one below.
+
+\paragraph{A second artifact: a class-dependent noise block.}
+Our teammates' exploratory analysis first found that features 65--265
+carry added noise on both devices, and that its size grows with the
+class label. The mean per-row standard deviation over columns 136--265
+(outside the offset block, so unaffected by it) is, for classes
+walking, upstairs, downstairs, sitting, standing and laying,
+0.44, 1.18, 2.07, 3.04, 3.97, 4.89 on device A and
+0.44, 1.18, 2.08, 3.03, 3.97, 4.93 on device B. This single number
+classifies the activity at 98.0\% A$\rightarrow$B. The pattern has no
+physical reason: a sensor's noise does not depend on what the user is
+doing in this way, so we treat it as an injected label shortcut that a
+new device need not reproduce. The device classifier could not detect
+it because it is \emph{identical} on A and B: adversarial validation
+measures what separates the two training domains, and a shortcut shared
+by all training domains looks like signal, not shift. Detecting it
+needed a different check, namely relating simple per-row statistics to
+the label. Two earlier observations are explained by it: the
+high-variance sub-block 65--135 is this noise, and per-row
+standardization of block 15--135 divides by a row standard deviation
+dominated by columns 65--135, which injects class information into the
+standardized features. We therefore drop columns 65--265 in our default
+pipeline and correct only the clean part of the offset block,
+columns 15--64. \TODO{add the noise-vs-class figure from the EDA
+(teammates' \texttt{03b\_noise\_vs\_class.png})}
+
+\begin{figure}[t]
+  \centering
+  % Upload research/figures/t1_pca_tsne_device.png to figures/ in Overleaf.
+  \includegraphics[width=0.85\linewidth]{figures/t1_pca_tsne_device.png}
+  \caption{PCA (all rows) and t-SNE (2400-row subsample) coloured by
+  device, before and after per-row centering of features 15--135. Raw
+  data forms two device clusters; after centering the devices overlap.}
+  \label{fig:pca}
+\end{figure}
+
+\paragraph{Cross-device accuracy.}
+Table~\ref{tab:xdev} summarizes the effect of the per-row block
+transforms. All transforms use only the sample being classified. The
+rows marked $\dagger$ keep the noise block and are likely inflated by
+the shortcut: the RBF-SVM can read the noise magnitude, which a linear
+model on standardized features cannot, and in a quick check its
+advantage over LR disappears once columns 65--265 are dropped
+(96.6\% / 97.0\%). % from research/T1_decisions.md [Q], not re-run independently
+Our reported result is the last row.
+
+\begin{table}[t]
+  \centering
+  \caption{Cross-device accuracy (\%), train on one device and test on
+  the other, StandardScaler before the classifier. $\dagger$: noise
+  block 65--265 kept; likely inflated by the class-dependent noise
+  shortcut, not used as a result.}
+  \label{tab:xdev}
+  \begin{tabular}{lllcc}
+    \hline
+    Per-row transform & Cols 65--265 & Classifier & A$\rightarrow$B & B$\rightarrow$A \\
+    \hline
+    none & kept & LR & 16.6 & 17.3 \\
+    centering of 15--135 & kept & LR & 94.3 & 93.6 \\
+    standardization of 15--135$^\dagger$ & kept & LR & 97.5 & 97.5 \\
+    centering of 15--135$^\dagger$ & kept & RBF-SVM ($C=10$) & 98.8 & 99.0 \\
+    \textbf{centering of 15--64} & \textbf{dropped} & \textbf{LR} & \textbf{96.9} & \textbf{96.5} \\
+    \hline
+  \end{tabular}
+  % B->A 96.5 is from the T1 memo's quick check (96.95/96.53); A->B was
+  % re-verified by the coordinator (96.89%). TODO: confirm B->A.
+\end{table}
+
+\paragraph{Error map.}
+\TODO{recompute the confusion matrices without columns 65--265; the
+numbers in this paragraph and in Figure~\ref{fig:confusion} keep the
+noise block.}
+With centering of 15--135 and LR, the remaining errors are concentrated on one
+pair (Figure~\ref{fig:confusion}): sitting$\leftrightarrow$standing
+accounts for 76\% (A$\rightarrow$B) and 82\% (B$\rightarrow$A) of all
+errors, with recalls of 0.85--0.90 for these two classes and above 0.96
+for the others. The posture information that separates them lies partly
+inside the shifted block (the gravity-mean features, columns 40--79) and
+partly outside it (the angle features, columns 554--560), so the block
+transform must preserve within-row structure, which per-row centering
+and standardization do. Dropping columns 65--265 also removes the
+gravity-mean features 65--79, so the remaining posture information is in
+columns 40--64 and 554--560. (An RBF-SVM with the noise block kept cuts
+the sitting/standing errors from 156 to 14, A$\rightarrow$B, but that
+gain is likely due to the noise shortcut.)
+
+\begin{figure}[t]
+  \centering
+  % Upload research/figures/t1_confusion_centered.png to figures/ in Overleaf.
+  \includegraphics[width=\linewidth]{figures/t1_confusion_centered.png}
+  \caption{Cross-device confusion matrices (A$\rightarrow$B and
+  B$\rightarrow$A) after per-row centering of features 15--135, with
+  StandardScaler + LR (noise block 65--265 kept).}
+  \label{fig:confusion}
+\end{figure}
+
+\paragraph{Stress test.}
+A single held-out device cannot tell us how a model reacts to a
+different shift. We therefore build synthetic ``device C'' test sets
+from the held-out real device: each seed applies one fixed transform to
+all rows, with 3 random contiguous blocks (length 10--120), gain
+log-uniform in $[0.5,2]$, offset uniform in $[-6,6]$ feature standard
+deviations, and Gaussian noise. The seeds are disjoint from the
+training augmentation and the ranges are wider (augmentation: 1--3 blocks of length 20--60, gain in
+$[0.8,1.25]$, offset in $[-3,3]$ standard deviations). We report mean
+and worst-case accuracy over 20 seeds (Figure~\ref{fig:stress}). When
+one gain and offset hit the whole block 15--135, per-row
+standardization loses nothing (97.4\% mean, 97.3\% worst,
+A$\rightarrow$C), while centering alone drops to a 64.1\% worst case.
+When shifts hit random blocks elsewhere, no per-row block transform
+helps (worst cases 17--31\%), and training-time augmentation is needed:
+median/IQR standardization with augmentation gives the best ``full''
+scenario result, 85.8\% mean / 47.1\% worst (A$\rightarrow$C) and
+83.6\% / 56.5\% (B$\rightarrow$C), at a cost of 0.3--3.3 points of clean
+accuracy. These stress-test runs kept columns 65--265, so their
+absolute numbers are affected by the noise shortcut; the qualitative
+comparison between centering and standardization on the offset block
+is what we take from them. \TODO{replace with T3's final robustness
+table, re-run without columns 65--265}
+
+\begin{figure}[t]
+  \centering
+  % Upload research/figures/t1_stress_test.png to figures/ in Overleaf.
+  \includegraphics[width=\linewidth]{figures/t1_stress_test.png}
+  \caption{Stress test on synthetic unseen devices: mean accuracy (bars)
+  and worst seed (ticks) over 20 seeds, per shift scenario and
+  preprocessing method, for both training directions. StandardScaler +
+  LR in all cases; columns 65--265 kept (see text).}
+  \label{fig:stress}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Invariance of Per-Row Block Normalization}
+\label{sec:proposition}
+% ---------------------------------------------------------------------
+Let $x\in\mathbb{R}^{561}$ be one feature vector and $G$ a set of $m\ge 2$
+feature indices (here $G=\{15,\dots,135\}$, $m=121$). Write
+$x_G\in\mathbb{R}^m$ for the sub-vector on $G$, $\mathbf{1}\in\mathbb{R}^m$
+for the all-ones vector, and
+\[
+  \mu(x_G)=\tfrac{1}{m}\textstyle\sum_{j\in G}x_j,\qquad
+  \sigma(x_G)=\Big(\tfrac{1}{m}\textstyle\sum_{j\in G}\big(x_j-\mu(x_G)\big)^2\Big)^{1/2}.
+\]
+Define per-row centering and per-row standardization of the block as
+\[
+  c(x_G)=x_G-\mu(x_G)\mathbf{1},\qquad
+  s(x_G)=\frac{x_G-\mu(x_G)\mathbf{1}}{\sigma(x_G)}\quad(\sigma(x_G)>0),
+\]
+and leave the features outside $G$ unchanged. The following property is
+the one stated for Layer Normalization, which is invariant to a shift
+shared by all units of one case and to re-scaling of a single
+case~\cite{ba2016layer}; we restate it for a feature block and include
+the short proof so that the report is self-contained.
+
+\begin{proposition}
+\label{prop:invariance}
+Let $b\in\mathbb{R}$ and $a>0$ be scalars.
+\begin{enumerate}
+  \item[(i)] $c(x_G+b\mathbf{1})=c(x_G)$.
+  \item[(ii)] If $\sigma(x_G)>0$, then $s(a\,x_G+b\mathbf{1})=s(x_G)$.
+\end{enumerate}
+Consequently, any classifier $f$ applied to $c(x_G)$ (respectively
+$s(x_G)$) and to the unchanged features outside $G$ gives the same
+prediction for $x$ and for its shifted version.
+\end{proposition}
+
+\begin{proof}
+The mean is affine-equivariant: $\mu(a\,x_G+b\mathbf{1})=a\,\mu(x_G)+b$
+for any $a,b\in\mathbb{R}$, because $\mu$ is linear and $\mu(\mathbf{1})=1$.
+\begin{enumerate}
+  \item[(i)] With $a=1$:
+  $c(x_G+b\mathbf{1})=x_G+b\mathbf{1}-(\mu(x_G)+b)\mathbf{1}=x_G-\mu(x_G)\mathbf{1}=c(x_G)$.
+  \item[(ii)] Let $y=a\,x_G+b\mathbf{1}$. Then
+  $y-\mu(y)\mathbf{1}=a\,x_G+b\mathbf{1}-(a\,\mu(x_G)+b)\mathbf{1}=a\,c(x_G)$,
+  so $\sigma(y)=\big(\tfrac1m\|a\,c(x_G)\|^2\big)^{1/2}=|a|\,\sigma(x_G)=a\,\sigma(x_G)>0$.
+  Hence $s(y)=a\,c(x_G)/(a\,\sigma(x_G))=s(x_G)$.
+\end{enumerate}
+The last statement follows because $f$ receives identical inputs.
+\end{proof}
+
+\begin{remark}[Median variant]
+Our pipeline uses the median instead of the mean as the location
+statistic, $\tilde c(x_G)=x_G-\mathrm{med}(x_G)\mathbf{1}$ and
+$\tilde s(x_G)=\tilde c(x_G)/\sigma(x_G)$, because it is less sensitive
+to single extreme features. The median is also affine-equivariant for
+$a>0$: $\mathrm{med}(a\,x_G+b\mathbf{1})=a\,\mathrm{med}(x_G)+b$, since
+an increasing affine map preserves the order of the entries. The proof
+above then holds word for word with $\mu$ replaced by $\mathrm{med}$.
+For the scale, the standard deviation (or the interquartile range,
+used in the stress test) satisfies $\sigma(a\,x_G+b\mathbf{1})=a\,\sigma(x_G)$
+for $a>0$, so $\tilde s$ is invariant to the same shifts.
+\end{remark}
+
+\paragraph{What the proposition does not cover.}
+The guarantee is exact only for the shift family $x_G\mapsto a\,x_G+b\mathbf{1}$
+with scalar $a>0$ and scalar $b$. In particular:
+\begin{itemize}
+  \item \emph{Column-wise different offsets.} For a general offset
+  vector $\beta\in\mathbb{R}^m$, $c(x_G+\beta)=c(x_G)+(\beta-\mu(\beta)\mathbf{1})$:
+  only the shared part $\mu(\beta)$ is removed, and the residual is the
+  deviation of $\beta$ from its own mean. On our data the column offsets
+  have a standard deviation of only 0.053 around $-12.50$, so the
+  residual is small, but a device with very different per-column
+  offsets would not be corrected.
+  \item \emph{Noise.} Additive noise that differs per column is not
+  removed; it also changes $\mu(x_G)$ and $\sigma(x_G)$.
+  \item \emph{Realistic sensor gain.} A gain $g$ on a raw sensor axis
+  does not act as one scalar on a block of derived features: means,
+  standard deviations and FFT magnitudes scale by $g$, energy features
+  by $g^2$, and correlation, skewness or autoregressive coefficients
+  not at all. A block that mixes such features therefore does not see
+  a single scalar $a$, and fixed min--max feature scaling would add a
+  per-column offset on top. Per-row standardization is then only
+  approximately invariant.
+  \item \emph{Negative or zero gain.} For $a<0$ the standardized block
+  changes sign, and $\sigma(x_G)=0$ (a constant block) is undefined; in
+  practice a small constant is added to $\sigma$.
+  \item \emph{Cost of the transform.} Centering removes the block's
+  level from every row, and the row statistic itself is noisy: the
+  per-row block median has a standard deviation of about 0.17 across
+  rows, which is large compared with the low-variance columns 15--64
+  (standard deviation as low as 0.064). Over block 15--135 the row
+  statistic is dominated by the high-variance (noise) columns 65--135
+  and adds row-level noise to the low-variance ones; restricting the
+  block to 15--64 avoids this.
+  \item \emph{Row statistics can carry label information.} The
+  proposition says what the transform removes, not what it adds. If the
+  row scale $\sigma(x_G)$ depends on the class, as it does when $G$
+  includes the class-dependent noise columns 65--135, dividing by it
+  injects label information into every standardized feature. The
+  invariance then holds, but the accuracy gain is a shortcut. The group
+  $G$ must therefore be chosen so that its row statistics are nuisance
+  only.
+  \item \emph{Unseen blocks.} The proposition only protects the block
+  it is applied to. A new device that shifts other features needs a
+  different defence; we use training-time augmentation for that and
+  measure it with the stress test.
+\end{itemize}
