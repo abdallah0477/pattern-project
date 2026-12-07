@@ -1,0 +1,94 @@
+{
+  "quality": {
+    "A": {
+      "rows": 3604,
+      "features": 561,
+      "nan_cells": 0,
+      "rows_with_nan": 0,
+      "inf_cells": 0,
+      "duplicate_rows": 0,
+      "constant_features": 0,
+      "min": -22.413524298944033,
+      "max": 32.61013379984306,
+      "frac_cells_outside_[-1,1]": 0.35171853021301347
+    },
+    "B": {
+      "rows": 3605,
+      "features": 561,
+      "nan_cells": 0,
+      "rows_with_nan": 0,
+      "inf_cells": 0,
+      "duplicate_rows": 0,
+      "constant_features": 0,
+      "min": -21.424693750481264,
+      "max": 20.879834711899797,
+      "frac_cells_outside_[-1,1]": 0.2093319587323014
+    }
+  },
+  "class_counts": {
+    "A": [
+      598,
+      524,
+      510,
+      623,
+      696,
+      653
+    ],
+    "B": [
+      597,
+      565,
+      508,
+      618,
+      614,
+      703
+    ]
+  },
+  "noise_leak": {
+    "in-device CV acc A": 0.9733629989212513,
+    "in-device CV acc B": 0.9800277392510403,
+    "A\u2192B acc": 0.9803051317614424
+  },
+  "outliers": {
+    "A": {
+      "frac_cells_|rz|>5": 0.017007246849905334,
+      "frac_cells_|rz|>10": 0.003886056491005241,
+      "rows_any_|rz|>10": 1890,
+      "max_|rz|": 298.2747097075544
+    },
+    "B": {
+      "frac_cells_|rz|>5": 0.017076203826632153,
+      "frac_cells_|rz|>10": 0.003552206407717544,
+      "rows_any_|rz|>10": 1808,
+      "max_|rz|": 257.09294484080186
+    }
+  },
+  "redundancy": {
+    "pairs_|r|>0.9": 3648,
+    "pairs_|r|>0.95": 1890,
+    "pairs_|r|>0.99": 1275
+  },
+  "cross_device_logreg": {
+    "all 561": {
+      "A\u2192B": 0.16560332871012481,
+      "B\u2192A": 0.17286348501664817
+    },
+    "all 561 + offset corrected": {
+      "A\u2192B": 0.9431345353675451,
+      "B\u2192A": 0.9306326304106548
+    },
+    "drop noise block (65\u2013265)": {
+      "A\u2192B": 0.16560332871012481,
+      "B\u2192A": 0.17286348501664817
+    },
+    "drop noise + offset blocks (15\u2013265)": {
+      "A\u2192B": 0.9642163661581137,
+      "B\u2192A": 0.9642064372918979
+    },
+    "drop noise block + offset corrected": {
+      "A\u2192B": 0.968377253814147,
+      "B\u2192A": 0.9675360710321864
+    }
+  },
+  "domain_auc": 0.9999815276907612,
+  "domain_auc_after_offset_fix_clean_feats": 0.5006419897140024
+}
