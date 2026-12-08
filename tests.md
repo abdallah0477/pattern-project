@@ -338,6 +338,44 @@ A variant only counts if its held-out noise score does not get worse.
 3. **Mix 1.0 gives the highest p5, but it is the most circular choice.** Its gain on held-out noise is smaller (+0.85), clean accuracy is lower, and it loses on S3 (gain+offset) and S7 (3 missing windows).
 4. **Mix 0.5 keeps clean accuracy and gives the biggest held-out noise gain** among the high-p5 options.
 
+### 3.9 RBF-SVM (research, grid search, variants, confirmation)
+**Research:** `reports/RBF-SVM research.md`, written by a research subagent. It covers Hsu, Chang & Lin's coarse-to-fine grid, virtual support vectors, support-vector count and latency, Nyström, and calibration.
+
+**Code** (all in `research/t3_models/`):
+- `svm_fast.py`: a numpy predictor, batched and single-row. Its labels are **identical to `SVC.predict`**: 3,604/3,604 rows, plus 2,000/2,000 in float32. Batched prediction is 10–15× faster.
+- `svm_search.py`: phases A and B.
+- `svm_variants.py`: C1–C4.
+- `svm_stageD.py`.
+- `svm_confirm.py`.
+
+Results are in `results/svm_*.md`. During screening the stress set was 13 scenarios × 3 seeds; the confirmation uses 10 seeds.
+
+| Step | What | Key result |
+|---|---|---|
+| A | No augmentation; log2 C −3…13 × log2 γ −15…−3 (63 cells) | Best clean of any model: **98.20** (C 2¹, γ 2⁻⁹, 1,271 SVs), but stress **p5 25**. Smaller γ is more robust (γ 2⁻¹³: p5 73, clean 97.6) |
+| B | base / mix 0.5 augmentation, 5×5 grid around A's best | mix 0.5 at C 2⁴, γ 2⁻⁹: clean 97.71, p5 77.1. Weak spot found: **spikes 5% at 66–78** (HGB about 91), because RBF uses squared distance, so one outlier cell dominates |
+| C1 | Squash the SVM input after the pipeline: clip 10/5/4/3, tanh 3/2 | **clip ±3: p5 77.4 → 85.4 (+7.9), spikes about 77 → 86, clean unchanged** |
+| C2–C4 | Extended and fine grid (C 2¹–2⁹, γ 2⁻¹³–2⁻⁷, clip 3/2.5/2/1.5) | Flat optimum (clean 97.8–97.96, p5 85–87). It peaks around clip 1.5–2, γ 2⁻⁸ to 2⁻⁷·⁵; γ 2⁻⁷ declines again (converged) |
+| D: noise | mix 0.3 / 1.0 / base vs mix 0.5 | mix 0.3: clean +0.14 (p=0.03) but p5 −1.5. mix 1.0: clean −0.15. base: p5 −4.2. **mix 0.5 kept** |
+| D: class weights | `class_weight="balanced"` | identical (classes are nearly balanced) |
+| D: virtual SVs | fit on clean data, augment only the 1,554 SVs, refit (8.3k rows instead of 14.4k) | clean 97.89 (p=0.20), p5 −1.0, held-out −0.6, **about 30% fewer SVs**. Faster, slightly less robust |
+| D: sit/stand | a second SVM for sitting/standing only | +0.07 (p=0.44): no gain |
+| D: Nyström + LR | 500 / 1,500 components | 95.95 / 96.48 (p<0.001): the approximation loses too much |
+
+**Confirmation:** 3 seeds; full stress (13 × 10 × 2) plus held-out noise; the same augmented data as the HGB.
+
+| Model | Clean | Stress mean | Stress p5 | Held-out noise | McNemar vs HGB | Latency per sample (1 thread) |
+|---|---|---|---|---|---|---|
+| HGB robust + mix 0.5 | 97.96 ± 0.08 | **95.18** | 84.70 | **94.03** | — | 7.6–7.7 ms |
+| **SVM: C 2³, γ 2⁻⁸, clip ±2, mix 0.5** | **97.91 ± 0.04** | 95.03 | **86.80** | 93.52 | p = 1.0 / 1.0 / 0.39 (equal) | **0.63 ms** (fast float32) |
+| SVM: C 2¹, γ 2⁻⁷·⁵, clip ±1.5, mix 0.5 | 97.74 ± 0.05 | 95.07 | 86.98 | 93.77 | p = 0.49 / 0.08 / 0.13 | 0.64 ms |
+
+**Summary:**
+- **Clean accuracy:** the best SVM (C 2³) is **statistically equal to HGB on clean data.**
+- **Robustness:** it is better on heavy noise (p5 +2.1), slightly worse on spikes and held-out noise (−0.5), and equal on everything else.
+- **Speed:** it is **about 12× faster per sample** (0.63 vs 7.7 ms, preprocessing included).
+- **Room for an ensemble:** SVM and HGB agree on 98.1% of rows, and each is right where the other is wrong about 65 times per seed.
+
 ---
 
 ## Summary: what was chosen and why

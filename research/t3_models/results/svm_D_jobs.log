@@ -1,0 +1,18 @@
+22:53:48 done aug base B->A fit 16s total 51s
+22:53:51 done aug base A->B fit 17s total 53s
+22:54:08 done aug mix0.3 B->A fit 29s total 71s
+22:54:13 done aug mix0.5 B->A fit 32s total 76s
+22:54:13 done aug mix0.3 A->B fit 31s total 76s
+22:54:17 done aug mix0.5 A->B fit 34s total 80s
+22:54:22 done aug mix1.0 B->A fit 40s total 85s
+22:54:26 done aug mix1.0 A->B fit 41s total 89s
+22:54:44 done Nystroem 500 A->B fit 6s total 21s
+22:54:47 done Nystroem 500 B->A fit 6s total 21s
+22:54:49 done VSV A->B fit 7s total 41s
+22:54:51 done VSV B->A fit 6s total 39s
+22:55:00 done class_weight balanced B->A fit 30s total 69s
+22:55:02 done class_weight balanced A->B fit 32s total 74s
+22:55:25 done Nystroem 1500 A->B fit 12s total 41s
+22:55:28 done Nystroem 1500 B->A fit 12s total 41s
+22:56:03 done sit/stand specialist B->A fit 36s total 106s
+22:56:08 done sit/stand specialist A->B fit 40s total 114s
