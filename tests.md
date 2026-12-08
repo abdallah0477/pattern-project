@@ -228,6 +228,118 @@ Script: `research/t2_fs/report_exp.py`. Results: `research/t2_fs/report_results.
 
 ---
 
+## Phase 3: model (T3)
+
+All T3 runs use `research/t3_models/harness.py`. The setup:
+- the final T2 pipeline, with noise augmentation 0.05;
+- both directions;
+- all 13 stress scenarios × 10 seeds;
+- latency = median single-row `predict` with 1 thread, on the A→B model.
+
+**Sanity check:** the harness reproduces the T2 numbers exactly (97.92 / 93.61 / 75.51).
+
+**How tree counts were tested:** curves were read with `staged_predict`. A model cut to k trees gives the same probabilities as one trained with `max_iter=k` (checked).
+
+Scripts: `research/t3_models/t3_hgb.py --stage …` and `summary.py`. Results: `research/t3_models/results/stage*.md` and `summary.md`.
+
+### 3.1 Step 1: how many trees (early stopping)
+| Option | Trees | Clean | Stress mean / p5 | Latency µs | Verdict vs R0 |
+|---|---|---|---|---|---|
+| R0: T2 baseline (`max_iter=300`, auto early stopping) | 169 / 100 | 97.92 | 93.61 / 75.51 | 4,758 | reference |
+| (a) no early stopping, 100 trees | 100 | 97.84 (p=0.52) | 93.35 / 75.05 | 2,922 | EQUIV, **chosen** (≥20% faster) |
+| (a) no early stopping, 200 trees | 200 | 98.00 | 93.73 / 75.61 | 5,809 | EQUIV |
+| (b) grouped early stopping, patience 10 | 80 / 82 | 97.59 (p=0.004) | 92.97 / 73.89 | 2,389 | WORSE |
+| (b) grouped early stopping, patience 30 | 100 / 102 | 97.71 (p=0.072) | 93.17 / 74.53 | 2,838 | WORSE |
+
+- **Finding:** sklearn turns early stopping on automatically, because 10,812 augmented rows is more than 10,000. It then validates on a random 10% of the augmented rows, so near-copies of training rows end up in its validation set, and it stopped at different points in the two directions (169 vs 100).
+- **Grouped early stopping** stops too early.
+- **Decision:** use a fixed number of trees, with early stopping off.
+
+### 3.2 Step 2a: learning rate × trees
+- lr 0.05 needs 200 or more trees to match.
+- **lr 0.2 with 50 trees** equals the reference: 97.86 clean, 93.35 / 75.10 stress, **1,531 µs** (twice as fast). It was chosen.
+- No setting raised p5 by 1 point.
+
+### 3.3 Step 2b: tree size
+- **Shallow trees (`max_depth=4`) are the first real robustness gain.**
+- **Chosen:** 7 leaves, depth 4, 200 trees. Clean 98.07 (p=0.13 vs reference), stress 94.06 / **76.99** (p5 +1.9). ADOPT.
+- **Latency depends on the number of trees (about 29 µs each), not on their size.**
+
+### 3.4 Step 2c: regularization
+- L2 = 10 is clearly worse (p ≤ 0.005). L2 = 1 is no better.
+- `min_samples_leaf` changes little.
+- **Chosen as equivalent and faster:** `min_samples_leaf=100` with 100 trees (97.91, 93.78 / 76.49, 2,934 µs).
+
+### 3.5 Step 2d: `max_bins` and `max_features`
+- **Both help robustness:** coarser bins (32/64), and random feature subsets per split (0.3/0.5).
+- **Chosen by the rule:** `max_features=0.3` with 250 trees. Clean 97.88, stress 94.25 / **78.13**, 7,068 µs.
+
+### 3.6 Finalists compared directly with R0 (`summary.md`)
+| Candidate | Clean (McNemar vs R0) | Stress mean / p5 | Latency µs | Verdict |
+|---|---|---|---|---|
+| R0 T2 baseline | 97.92 | 93.61 / 75.51 | 4,758 | reference |
+| lr 0.2, 50 trees | 97.86 (p=0.72) | 93.35 / 75.10 | 1,531 | EQUIV (3× faster) |
+| depth 4, 7 leaves, 200 trees | 98.07 (p=0.28) | 94.06 / 76.99 | 5,845 | ADOPT |
+| + `min_leaf=100`, `max_bins=64`, 100 trees | 97.85 (p=0.66) | 93.72 / 76.83 | 2,826 | ADOPT |
+| + `min_leaf=100`, `max_features=0.3`, 75 trees | 97.64 (p=0.054) | 93.66 / 77.20 | 2,197 | ADOPT (clean borderline) |
+| + `min_leaf=100`, `max_features=0.3`, 250 trees (end of the chain) | 97.88 (p=0.83) | 94.25 / **78.13** | 7,068 | ADOPT |
+
+**Caveats:**
+- 356 candidates were scored on the same two folds, so the winner's numbers are optimistic. p5 differences of about 0.5 are within noise.
+- Each candidate was trained with a single `random_state` and augmentation seed. That matters for `max_features`, which is random.
+
+### 3.7 Seed check of the finalists (`seed_check.py`, `results/seed_check.md`)
+Setup: 5 seeds. Each seed changes both the augmentation seed and the model `random_state`. Differences are paired with R0 trained on the same seed.
+
+| Model | Clean | Stress mean | p5 | Δp5 vs R0 (min..max) | Verdicts vs R0 |
+|---|---|---|---|---|---|
+| R0 T2 baseline | 97.87 ± 0.12 | 93.50 ± 0.13 | 75.54 ± 0.66 | — | — |
+| fast: lr 0.2, 50 trees | 97.76 ± 0.08 | 93.24 ± 0.07 | 75.63 ± 0.44 | +0.09 (−0.41..+0.87) | 3 EQUIV, 2 WORSE (stress mean −0.3 to −0.4) |
+| balanced: depth 4, `max_bins=64`, 100 trees | 97.87 ± 0.11 | 93.94 ± 0.15 | 77.60 ± 0.49 | **+2.06 (+1.32..+3.03)** | **5/5 ADOPT** |
+| robust: depth 4, `max_features=0.3`, 250 trees | 98.00 ± 0.13 | 94.42 ± 0.13 | 78.47 ± 0.25 | **+2.93 (+2.62..+3.92)** | 4 ADOPT, 1 "WORSE" |
+
+**How to read the results:**
+- **The robustness gains are real.** Every seed shows p5 at least 1.3 points higher for "balanced" and at least 2.6 higher for "robust".
+- **The one "WORSE" for robust is an artifact of the rule.** On seed 4 its clean accuracy was significantly **better** (+0.30, p = 0.02). The two-sided clean check counts any significant difference as a failure, even an improvement.
+- **The fast model only matches R0**: no robustness gain, at a third of the latency.
+
+### 3.8 Raising p5 with training noise (`p5_exp.py`, `results/p5_exp.md`)
+**Why:** p5 is set almost entirely by S5 noise 1.0, where the baseline scores 75.1 against 93.7–97.9 on the other scenarios. The training noise uses the same Gaussian generator as S5, so a gain on S5 could be circular.
+
+**Guard:** three noise types that are never used in training or tuning:
+- H1: Laplace noise, 0.5;
+- H2: Student-t noise with 3 degrees of freedom, 0.5;
+- H3: Gaussian noise 1.0 on a random 30% of the columns.
+
+A variant only counts if its held-out noise score does not get worse.
+
+**Setup:** 3 seeds, compared pairwise with "base" (noise 0.05) for the same model and seed.
+
+**Variants:**
+- noise 0.1 / 0.2 / 0.3 on both copies;
+- "mix": the 2 current copies plus 1 extra copy with heavy noise of 0.3 / 0.5 / 1.0.
+
+| robust model (depth 4, `max_features=0.3`, 250 trees) | Clean | Δclean | Stress mean | p5 (Δ) | Held-out noise (Δ) | Verdicts |
+|---|---|---|---|---|---|---|
+| base (noise 0.05) | 97.93 | — | 94.36 | 78.34 | 92.73 | — |
+| noise 0.2 | 98.04 | +0.11 | 94.90 | 82.26 (+3.9) | 93.86 (+1.13) | 3/3 ADOPT |
+| noise 0.3 | 98.01 | +0.08 | 94.98 | 83.50 (+5.2) | 94.06 (+1.33) | 3/3 ADOPT |
+| mix, noise 0.3 | 98.07 | +0.13 | 95.02 | 82.66 (+4.3) | 93.89 (+1.16) | 3/3 ADOPT |
+| **mix, noise 0.5** | **97.96** | +0.02 | **95.18** | **84.70 (+6.4)** | **94.03 (+1.30)** | 3/3 ADOPT |
+| mix, noise 1.0 | 97.79 | −0.15 | 95.04 | 86.17 (+7.8) | 93.58 (+0.85) | 3/3 ADOPT |
+
+**The balanced model behaves the same way, with slightly lower numbers:**
+- mix 0.5: clean −0.15, p5 83.76 (+6.4), held-out noise +1.39.
+- mix 1.0 and noise 0.3 each fail the rule on 1 of 3 seeds, because of clean accuracy.
+
+**Findings:**
+1. **More training noise now helps without costing clean accuracy.** In T2, with deep trees, noise 0.2 or more cost clean accuracy. With the new shallow trees it doesn't.
+2. **The gains also show on noise types never seen in training** (+0.85 to +1.4 on H1–H3), so they are not purely circular.
+3. **Mix 1.0 gives the highest p5, but it is the most circular choice.** Its gain on held-out noise is smaller (+0.85), clean accuracy is lower, and it loses on S3 (gain+offset) and S7 (3 missing windows).
+4. **Mix 0.5 keeps clean accuracy and gives the biggest held-out noise gain** among the high-p5 options.
+
+---
+
 ## Summary: what was chosen and why
 
 | Choice | Deciding evidence |
