@@ -1,0 +1,53 @@
+[0] A (3604, 561), B (3605, 561); noisy cols dropped: 65-265 (201 cols); kept 360
+
+[1] Layout hypothesis checks (UCI-HAR 561 layout; data are min-max scaled to [-1,1])
+  type L: n= 90 | frac col-min within 0.02 of -1: 1.00 | median of static-class (sit/stand/lay) median: -0.987 | frac static median < -0.9: 1.00
+  type E: n=139 | frac col-min within 0.02 of -1: 1.00 | median of static-class (sit/stand/lay) median: -1.000 | frac static median < -0.9: 1.00
+  type S: n=  9 | frac col-min within 0.02 of -1: 0.56 | median of static-class (sit/stand/lay) median: -0.017 | frac static median < -0.9: 0.11
+  type I: n= 72 | frac col-min within 0.02 of -1: 0.92 | median of static-class (sit/stand/lay) median: -0.595 | frac static median < -0.9: 0.22
+  degree slope of log(x+1) vs family log-std, type L: n= 90 median +0.90 IQR [+0.81, +1.05]
+  degree slope of log(x+1) vs family log-std, type E: n=139 median +1.79 IQR [+1.53, +2.13]
+  degree slope of log(x+1) vs family log-std, type S: n=  9 median -0.01 IQR [-0.65, +0.44]
+  degree slope of log(x+1) vs family log-std, type I: n= 65 median +0.20 IQR [-0.02, +0.35]
+  fBodyAcc: slope log(energyX+1) vs log(stdX+1) on dynamic rows = 1.90 (energy-type => ~2 if x+1 ∝ raw)
+  fBodyGyro: slope log(energyX+1) vs log(stdX+1) on dynamic rows = 1.84 (energy-type => ~2 if x+1 ∝ raw)
+  feature_blocks.csv clusters (size>=3, on clean cols): 11 clusters, size-weighted family purity 0.354, median #gain-types per cluster 1, largest cluster 224 cols
+  clusters touching clean cols: 46; singletons 20; frac cols in clusters of size<3 0.16
+[2] groups 'ft': 31 groups on 360 kept cols; sizes min/median/max 1/7/45; 4 groups with <3 cols
+[2] groups 'fam': 11 groups on 360 kept cols; sizes min/median/max 7/15/79; 0 groups with <3 cols
+[2] groups 'win': 13 groups on 360 kept cols; sizes min/median/max 10/30/30; 0 groups with <3 cols
+
+[6] running 8 jobs (20 seeds per scenario) ...
+    done in 49s total
+    (SVM rows: clean on the full held-out device; stress cells on a fixed stratified 1000-row subsample)
+
+[6a] Accuracy (%) per direction: clean, and mean/worst over seeds per scenario
+| pipeline | model | dir | clean | S1_phys mean/worst | S2_grp mean/worst | S2_win mean/worst | S3_grp mean/worst | S3_win mean/worst | S4_blk mean/worst | all-stress mean | all-stress worst |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1d std win (med/std) | LR C=0.1 | A->B | 97.09 | 97.03/96.75 | 96.13/92.51 | 93.45/84.13 | 89.64/69.63 | 85.68/62.58 | 97.09/97.09 | 93.17 | 62.58 |
+| P1d std win (med/std) | LR C=0.1 | B->A | 97.14 | 96.90/96.61 | 92.15/69.28 | 91.51/73.11 | 87.98/57.96 | 86.49/53.63 | 97.14/97.14 | 92.03 | 53.63 |
+| P1d std win (med/std) | HGB | A->B | 97.73 | 97.50/96.92 | 96.84/93.95 | 95.55/88.18 | 95.77/86.80 | 92.85/86.05 | 97.73/97.73 | 96.04 | 86.05 |
+| P1d std win (med/std) | HGB | B->A | 98.09 | 97.65/97.28 | 94.58/67.48 | 90.69/42.04 | 89.81/41.15 | 85.20/18.17 | 98.09/98.09 | 92.67 | 18.17 |
+| P3e P1d + aug | LR C=0.1 | A->B | 96.75 | 96.73/96.53 | 96.31/93.81 | 95.69/89.57 | 94.48/81.94 | 92.57/84.74 | 96.75/96.75 | 95.42 | 81.94 |
+| P3e P1d + aug | LR C=0.1 | B->A | 96.53 | 96.40/96.20 | 95.09/81.66 | 94.63/79.99 | 92.49/80.69 | 90.32/51.11 | 96.53/96.53 | 94.24 | 51.11 |
+| P3e P1d + aug | HGB | A->B | 97.67 | 97.50/97.25 | 97.19/95.42 | 96.96/95.12 | 96.95/94.90 | 95.74/92.40 | 97.67/97.67 | 97.00 | 92.40 |
+| P3e P1d + aug | HGB | B->A | 98.39 | 98.10/97.89 | 97.66/90.57 | 97.38/94.34 | 95.83/79.61 | 94.25/49.28 | 98.39/98.39 | 96.94 | 49.28 |
+
+[6b] Summary averaged over both directions (mean over directions; worst = min over directions and seeds)
+| pipeline | model | clean | S1_phys | S2_grp | S2_win | S3_grp | S3_win | S4_blk | stress mean | stress worst |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P3e P1d + aug | HGB | 98.03 | 97.80/97.25 | 97.42/90.57 | 97.17/94.34 | 96.39/79.61 | 95.00/49.28 | 98.03/97.67 | 96.97 | 49.28 |
+| P3e P1d + aug | LR C=0.1 | 96.64 | 96.57/96.20 | 95.70/81.66 | 95.16/79.99 | 93.49/80.69 | 91.45/51.11 | 96.64/96.53 | 94.83 | 51.11 |
+| P1d std win (med/std) | HGB | 97.91 | 97.57/96.92 | 95.71/67.48 | 93.12/42.04 | 92.79/41.15 | 89.02/18.17 | 97.91/97.73 | 94.35 | 18.17 |
+| P1d std win (med/std) | LR C=0.1 | 97.11 | 96.96/96.61 | 94.14/69.28 | 92.48/73.11 | 88.81/57.96 | 86.08/53.63 | 97.11/97.09 | 92.60 | 53.63 |
+
+[7] Per-sample inference (numpy, one row at a time, after warm-up; parity vs sklearn on held-out device)
+  P3e P1d + aug + LR C=0.1 (A->B model): median 288 us, p95 298 us per sample; #row-steps 13; parity with sklearn 100.00% of 2000 rows
+  P3e P1d + aug + HGB (A->B model, sklearn path incl. prep): median 10300 us, p95 11404 us per sample; parity row-wise vs batch 100.00% of 500; n_iter_ 300
+
+[8] Model fit times (s, A->B):
+  P3e P1d + aug | HGB: 19.8
+  P3e P1d + aug | LR C=0.1: 1.1
+
+Total runtime 68s
+saved research/t2_width/w30/results.json
