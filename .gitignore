@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 data/
+
+# fitted models are large binaries (README.md and *.json sidecars stay tracked)
+models/*.joblib
+
+# personal study material
+study/
