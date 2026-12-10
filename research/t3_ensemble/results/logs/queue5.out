@@ -1,0 +1,5 @@
+batch xgb2: 3 members ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3']
+batch xgb2 done in 532s
+batch xgb5: 4 members ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1']
+batch xgb5 done in 279s
+QUEUE5 DONE

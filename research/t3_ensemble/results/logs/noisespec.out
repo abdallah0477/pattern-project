@@ -1,0 +1,2 @@
+batch noisespec: 3 members ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0']
+batch noisespec done in 308s

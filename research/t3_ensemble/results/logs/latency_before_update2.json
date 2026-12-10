@@ -1,0 +1,215 @@
+{
+ "single:svm_C3_g-8_clip2_mix0.5": {
+  "total_us": 462.1300004146178,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 240.99099937302526
+  }
+ },
+ "single:hgb_final": {
+  "total_us": 4964.768500940409,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 4743.629499898816
+  }
+ },
+ "single:xgb_d4_n500": {
+  "total_us": 531.5304997566273,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 310.3914987150347
+  }
+ },
+ "single:xgb_d3_n500": {
+  "total_us": 493.0004997731885,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 271.86149873159593
+  }
+ },
+ "single:xgb_d4_n250": {
+  "total_us": 405.06150071450975,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 183.92249967291718
+  }
+ },
+ "single:svm_C3_g-8_clip2_noise1.0": {
+  "total_us": 518.9220000829664,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 297.78299904137384
+  }
+ },
+ "single:lr_C1_clip2": {
+  "total_us": 314.13050055562053,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 92.99149951402796
+  }
+ },
+ "single:hgb_final_noise1.0": {
+  "total_us": 4959.742999744776,
+  "parts": {
+   "transform_row": 221.13900104159256,
+   "model": 4738.603998703184
+  }
+ },
+ "soft_platt[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "n_preps": 1,
+  "parts": {
+   "svm_C3_g-8_clip2_mix0.5": 462.1300004146178,
+   "hgb_final": 4964.768500940409
+  }
+ },
+ "soft_platt[SVM+xgb_d4_n500]": {
+  "total_us": 890.5920003599022,
+  "n_preps": 1,
+  "parts": {
+   "svm_C3_g-8_clip2_mix0.5": 462.1300004146178,
+   "xgb_d4_n500": 531.5304997566273
+  }
+ },
+ "soft_platt_Jrob[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]": {
+  "total_us": 1828.102001127263,
+  "n_preps": 2,
+  "parts": {
+   "svm_C3_g-8_clip2_mix0.5": 462.1300004146178,
+   "xgb_d4_n500": 531.5304997566273,
+   "svm_C3_g-8_clip2_noise1.0": 518.9220000829664
+  }
+ },
+ "soft_platt_Jrob[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]": {
+  "total_us": 7206.188500276767,
+  "n_preps": 2,
+  "parts": {
+   "svm_C3_g-8_clip2_mix0.5": 462.1300004146178,
+   "hgb_final": 4964.768500940409,
+   "xgb_d4_n500": 531.5304997566273,
+   "svm_C3_g-8_clip2_noise1.0": 518.9220000829664
+  }
+ },
+ "soft_platt_Jrob[SVM+HGB+svm_C3_g-8_clip2_noise1.0]": {
+  "total_us": 6503.947999590309,
+  "n_preps": 2,
+  "parts": {
+   "svm_C3_g-8_clip2_mix0.5": 462.1300004146178,
+   "hgb_final": 4964.768500940409,
+   "svm_C3_g-8_clip2_noise1.0": 518.9220000829664
+  }
+ },
+ "soft_platt[SVM+HGB+xgb_d4_n500]": {
+  "total_us": 6135.590000667435,
+  "n_preps": 1,
+  "parts": {
+   "svm_C3_g-8_clip2_mix0.5": 462.1300004146178,
+   "hgb_final": 4964.768500940409,
+   "xgb_d4_n500": 531.5304997566273
+  }
+ },
+ "cal_single:svm_platt": {
+  "total_us": 462.1300004146178,
+  "note": "same members as single:svm_C3_g-8_clip2_mix0.5 (combiner cost negligible)"
+ },
+ "cal_single:svm_lrcal": {
+  "total_us": 462.1300004146178,
+  "note": "same members as single:svm_C3_g-8_clip2_mix0.5 (combiner cost negligible)"
+ },
+ "soft_lrcal[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "soft_equal[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "logsoft_platt[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "rank[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "stack_lr[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "stack_lr_cleanOOF[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "gate[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "soft_platt_cleanOOF[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "soft_platt_Jrob[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "gate_Jrob[SVM+HGB]": {
+  "total_us": 5526.798499886354,
+  "note": "same members as soft_platt[SVM+HGB] (combiner cost negligible)"
+ },
+ "soft_platt[SVM+HGB+svm_C3_g-8_clip2_noise1.0]": {
+  "total_us": 6503.947999590309,
+  "note": "same members as soft_platt_Jrob[SVM+HGB+svm_C3_g-8_clip2_noise1.0] (combiner cost negligible)"
+ },
+ "stack_lr[SVM+HGB+svm_C3_g-8_clip2_noise1.0]": {
+  "total_us": 6503.947999590309,
+  "note": "same members as soft_platt_Jrob[SVM+HGB+svm_C3_g-8_clip2_noise1.0] (combiner cost negligible)"
+ },
+ "stack_lr[SVM+xgb_d4_n500]": {
+  "total_us": 890.5920003599022,
+  "note": "same members as soft_platt[SVM+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "gate[SVM+xgb_d4_n500]": {
+  "total_us": 890.5920003599022,
+  "note": "same members as soft_platt[SVM+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "soft_equal[SVM+xgb_d4_n500]": {
+  "total_us": 890.5920003599022,
+  "note": "same members as soft_platt[SVM+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "logsoft_platt[SVM+xgb_d4_n500]": {
+  "total_us": 890.5920003599022,
+  "note": "same members as soft_platt[SVM+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "stack_lr[SVM+HGB+xgb_d4_n500]": {
+  "total_us": 6135.590000667435,
+  "note": "same members as soft_platt[SVM+HGB+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "gate[SVM+HGB+xgb_d4_n500]": {
+  "total_us": 6135.590000667435,
+  "note": "same members as soft_platt[SVM+HGB+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "soft_equal[SVM+HGB+xgb_d4_n500]": {
+  "total_us": 6135.590000667435,
+  "note": "same members as soft_platt[SVM+HGB+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "vote[SVM+HGB+xgb_d4_n500]": {
+  "total_us": 6135.590000667435,
+  "note": "same members as soft_platt[SVM+HGB+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "stack_lr[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]": {
+  "total_us": 1828.102001127263,
+  "note": "same members as soft_platt_Jrob[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0] (combiner cost negligible)"
+ },
+ "stack_lr[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]": {
+  "total_us": 7206.188500276767,
+  "note": "same members as soft_platt_Jrob[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0] (combiner cost negligible)"
+ },
+ "soft_platt_Jrob[SVM+HGB+xgb_d4_n500]": {
+  "total_us": 6135.590000667435,
+  "note": "same members as soft_platt[SVM+HGB+xgb_d4_n500] (combiner cost negligible)"
+ },
+ "soft_platt_Jrob[SVM+xgb_d4_n500]": {
+  "total_us": 890.5920003599022,
+  "note": "same members as soft_platt[SVM+xgb_d4_n500] (combiner cost negligible)"
+ }
+}

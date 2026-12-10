@@ -1,0 +1,2 @@
+soft_platt_Jrob[SVM+HGB]                                clean 98.17±0.00 (98.20/98.14) st 95.59 p5 87.23 hold 94.23 ['EQUIV'] [[28, 8, 0.001]] 5s
+gate_Jrob[SVM+HGB]                                      clean 98.17±0.00 (98.20/98.14) st 95.59 p5 87.23 hold 94.23 ['EQUIV'] [[28, 8, 0.001]] 7s

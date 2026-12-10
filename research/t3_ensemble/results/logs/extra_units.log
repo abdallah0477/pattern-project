@@ -1,0 +1,12 @@
+03:15:34 A->B s0 inner3 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 47s
+03:15:34 A->B s0 inner1 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 47s
+03:15:34 A->B s0 inner0 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 47s
+03:15:35 A->B s0 inner2 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 47s
+03:16:15 A->B s0 inner4 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 41s
+03:16:16 B->A s0 inner1 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 41s
+03:16:16 B->A s0 inner0 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 41s
+03:16:57 A->B s0 outer ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 130s
+03:17:23 B->A s0 inner4 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 68s
+03:17:26 B->A s0 inner3 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 70s
+03:17:27 B->A s0 inner2 ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 72s
+03:18:02 B->A s0 outer ['hgb_final_mix1.0', 'hgb_final_mix0.3'] 148s

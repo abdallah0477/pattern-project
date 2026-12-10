@@ -1,0 +1,57 @@
+{
+ "singles": [
+  "single:svm_C3_g-8_clip2_mix0.5",
+  "single:hgb_final",
+  "single:xgb_d4_n500",
+  "single:xgb_d3_n500",
+  "single:svm_C3_g-8_clip2_noise1.0",
+  "single:lr_C1_clip2",
+  "single:xgb_d4_cst0.3_n250"
+ ],
+ "ensembles": [
+  "soft_platt[SVM+HGB]",
+  "stack_lr[SVM+HGB]",
+  "gate[SVM+HGB]",
+  "stack_lr[SVM+HGB+LR]",
+  "stack_lr[SVM+HGB+xgb_d4_n500]",
+  "soft_platt_Jrob[SVM+HGB+svm_C3_g-8_clip2_noise1.0]",
+  "soft_platt_Jrob[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]",
+  "soft_platt_Jrob[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]",
+  "stack_lr[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]",
+  "stack_lr[SVM+svm_C3_g-8_clip2_noise1.0]",
+  "soft_equal[SVM+SVMmix1.0+HGB+HGBmix1.0]",
+  "stack_lr[SVM+xgb_d4_n500]",
+  "soft_platt_Jrob[SVM+xgb_d4_cst0.3_n250+svm_C3_g-8_clip2_noise1.0]",
+  "stack_lr[SVM+g-7+g-9+HGB+xgb_d4_n500]"
+ ],
+ "members_for_disagreement": {
+  "SVM": "svm_C3_g-8_clip2_mix0.5",
+  "HGB": "hgb_final",
+  "XGB d4": "xgb_d4_n500",
+  "SVM noise1.0": "svm_C3_g-8_clip2_noise1.0",
+  "LR": "lr_C1_clip2"
+ },
+ "all": [
+  "single:svm_C3_g-8_clip2_mix0.5",
+  "single:hgb_final",
+  "single:xgb_d4_n500",
+  "single:xgb_d3_n500",
+  "single:svm_C3_g-8_clip2_noise1.0",
+  "single:lr_C1_clip2",
+  "single:xgb_d4_cst0.3_n250",
+  "soft_platt[SVM+HGB]",
+  "stack_lr[SVM+HGB]",
+  "gate[SVM+HGB]",
+  "stack_lr[SVM+HGB+LR]",
+  "stack_lr[SVM+HGB+xgb_d4_n500]",
+  "soft_platt_Jrob[SVM+HGB+svm_C3_g-8_clip2_noise1.0]",
+  "soft_platt_Jrob[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]",
+  "soft_platt_Jrob[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]",
+  "stack_lr[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]",
+  "stack_lr[SVM+svm_C3_g-8_clip2_noise1.0]",
+  "soft_equal[SVM+SVMmix1.0+HGB+HGBmix1.0]",
+  "stack_lr[SVM+xgb_d4_n500]",
+  "soft_platt_Jrob[SVM+xgb_d4_cst0.3_n250+svm_C3_g-8_clip2_noise1.0]",
+  "stack_lr[SVM+g-7+g-9+HGB+xgb_d4_n500]"
+ ]
+}

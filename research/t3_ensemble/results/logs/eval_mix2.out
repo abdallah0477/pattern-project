@@ -1,0 +1,8 @@
+soft_platt_Jrob[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0] clean 98.03±0.00 (98.06/98.00) st 95.68 p5 88.07 hold 94.45 ['ADOPT'] [[35, 25, 0.245]] 14s
+soft_platt_Jrob[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0] clean 98.06±0.00 (98.06/98.06) st 95.63 p5 88.09 hold 94.43 ['ADOPT'] [[36, 24, 0.155]] 16s
+soft_platt_Jrob[SVM+HGB+hgb_final_noise1.0]             clean 98.10±0.00 (98.06/98.14) st 95.61 p5 87.86 hold 94.27 ['EQUIV'] [[29, 14, 0.032]] 8s
+soft_platt_Jrob[SVM+HGB+xgb_d4_n500]                    clean 98.16±0.00 (98.17/98.14) st 95.58 p5 87.30 hold 94.21 ['EQUIV'] [[27, 8, 0.002]] 7s
+soft_platt_Jrob[SVM+xgb_d4_n500]                        clean 98.09±0.00 (98.11/98.06) st 95.59 p5 87.50 hold 94.24 ['EQUIV'] [[27, 13, 0.038]] 4s
+stack_lr[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]     clean 98.10±0.00 (98.25/97.95) st 95.92 p5 88.12 hold 94.72 ['ADOPT'] [[46, 31, 0.11]] 169s
+stack_lr[SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0] clean 98.13±0.00 (98.22/98.03) st 95.91 p5 88.10 hold 94.77 ['ADOPT'] [[48, 31, 0.071]] 180s
+stack_lr[SVM+HGB+hgb_final_noise1.0]                    clean 98.18±0.00 (98.06/98.31) st 95.92 p5 88.05 hold 94.75 ['ADOPT'] [[48, 27, 0.02]] 102s

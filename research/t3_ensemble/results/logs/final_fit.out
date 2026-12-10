@@ -1,0 +1,7 @@
+inner OOF done 175s
+final members fitted 288s
+final_svm_ref: predict_row == predict on 100.00% of 2000 rows, latency 1678 µs, inner J 95.89989009464665, state {'J': 95.89989009464665}
+final_soft_platt_Jrob_SVM+XGB+SVMnoise1.0: predict_row == predict on 100.00% of 2000 rows, latency 4700 µs, inner J 96.25521516907286, state {'w': [0.2, 0.5, 0.3], 'J': 96.25521516907286, 'Jsel': 93.21361119113928}
+final_stack_lr_SVM+XGB: predict_row == predict on 100.00% of 2000 rows, latency 2399 µs, inner J 96.46062080519009, state {'C': 10.0, 'cv_acc': 0.9497255414858411, 'J': 96.46062080519009}
+total 328s
+FINAL DONE

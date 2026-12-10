@@ -1,0 +1,12 @@
+12:32:30 A->B s0 inner0 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 170s
+12:32:32 A->B s0 inner1 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 172s
+12:32:32 A->B s0 inner2 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 172s
+12:33:34 A->B s0 outer ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 234s
+12:35:39 A->B s0 inner3 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 188s
+12:35:44 A->B s0 inner4 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 192s
+12:36:13 B->A s0 outer ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 221s
+12:36:31 B->A s0 inner0 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 177s
+12:37:59 B->A s0 inner1 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 141s
+12:38:05 B->A s0 inner2 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 141s
+12:38:19 B->A s0 inner3 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 126s
+12:38:31 B->A s0 inner4 ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3'] 120s

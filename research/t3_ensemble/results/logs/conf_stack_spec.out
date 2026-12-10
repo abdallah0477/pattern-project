@@ -1,0 +1,3 @@
+stack_lr[SVM+HGB+svm_C3_g-8_clip2_noise1.0]             clean 98.10±0.06 (98.10/98.11) st 95.85 p5 87.46 hold 94.59 ['EQUIV', 'EQUIV', 'EQUIV'] [[47, 31, 0.089], [40, 33, 0.483], [52, 32, 0.038]] 250s
+stack_lr[SVM+svm_C3_g-8_clip2_noise1.0]                 clean 97.67±0.08 (97.58/97.77) st 95.12 p5 87.40 hold 93.61 ['EQUIV', 'WORSE', 'EQUIV'] [[18, 28, 0.184], [22, 47, 0.004], [21, 36, 0.063]] 232s
+stack_lr[SVM+HGB+hgb_final_noise1.0]                    clean 98.19±0.04 (98.10/98.27) st 95.91 p5 87.88 hold 94.68 ['EQUIV*', 'EQUIV', 'ADOPT'] [[48, 24, 0.006], [48, 30, 0.054], [49, 30, 0.042]] 190s

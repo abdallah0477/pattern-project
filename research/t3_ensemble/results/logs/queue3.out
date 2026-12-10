@@ -1,0 +1,9 @@
+batch confirm_misc: 4 members ['svm_C3_g-8_clip2_mix1.0', 'svm_C3_g-8_clip1.5_mix0.5', 'svm_C1_g-7.5_clip1.5_mix0.5', 'hgb_final_mix1.0']
+batch confirm_misc done in 1426s
+batch confirm_xgb: 2 members ['xgb_d3', 'xgb_d4']
+batch confirm_xgb done in 2093s
+batch xgb3: 10 members ['xgb_d4_cst0.3', 'xgb_d4_cst0.5', 'xgb_d4_csl0.3', 'xgb_d4_csl0.5', 'xgb_d4_csn0.1', 'xgb_d4_csn0.3', 'xgb_d4_csn0.5', 'xgb_d4_ss0.5', 'xgb_d4_ss0.8', 'xgb_d4_ss0.8_csn0.3']
+batch xgb3 done in 2115s
+batch xgb4: 10 members ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64']
+batch xgb4 done in 1519s
+batch xgb2: 3 members ['xgb_d4_lr0.05', 'xgb_d4_lr0.1', 'xgb_d4_lr0.3']

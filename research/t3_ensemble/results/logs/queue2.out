@@ -1,0 +1,4 @@
+batch svmdiv: 14 members ['svm_C3_g-10_clip2_mix0.5', 'svm_C3_g-9_clip2_mix0.5', 'svm_C3_g-7_clip2_mix0.5', 'svm_C1_g-8_clip2_mix0.5', 'svm_C5_g-8_clip2_mix0.5', 'svm_C3_g-8_clip1.5_mix0.5', 'svm_C3_g-8_clip3_mix0.5', 'svm_C1_g-7.5_clip1.5_mix0.5', 'svm_C5_g-9_clip2_mix0.5', 'svm_C1_g-9_clip2_mix0.5', 'svm_C3_g-8_clip2_base', 'svm_C3_g-8_clip2_mix1.0', 'svm_C3_g-8_clip2_mix0.3', 'svm_C3_g-8_clip2_noise0.2']
+batch svmdiv done in 674s
+batch svmbag: 7 members ['svm_C3_g-8_clip2_mix0.5_bag0', 'svm_C3_g-8_clip2_mix0.5_bag1', 'svm_C3_g-8_clip2_mix0.5_bag2', 'svm_C3_g-8_clip2_mix0.5_bag3', 'svm_C3_g-8_clip2_mix0.5_bag4', 'svm_C3_g-8_clip2_mix0.5_bag5', 'svm_C3_g-8_clip2_mix0.5_bag6']
+batch svmbag done in 430s

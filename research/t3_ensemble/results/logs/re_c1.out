@@ -1,0 +1,9 @@
+single:svm_C3_g-8_clip2_mix1.0                          clean 97.75±0.04 (97.76/97.73) st 94.85 p5 87.03 hold 93.11 ['EQUIV', 'EQUIV', 'EQUIV'] [[5, 18, 0.011], [3, 14, 0.013], [3, 13, 0.021]] 18s
+single:svm_C3_g-8_clip1.5_mix0.5                        clean 97.85±0.09 (97.79/97.92) st 95.08 p5 86.45 hold 93.64 ['EQUIV', 'EQUIV', 'EQUIV'] [[16, 13, 0.711], [10, 24, 0.024], [14, 14, 1.0]] 20s
+single:svm_C1_g-7.5_clip1.5_mix0.5                      clean 97.74±0.05 (97.62/97.85) st 95.07 p5 86.98 hold 93.77 ['EQUIV', 'EQUIV', 'EQUIV'] [[13, 23, 0.132], [13, 32, 0.007], [14, 21, 0.311]] 18s
+single:hgb_final_mix1.0                                 clean 97.74±0.02 (97.59/97.90) st 95.03 p5 86.07 hold 93.58 ['EQUIV', 'WORSE', 'EQUIV'] [[68, 78, 0.456], [66, 80, 0.282], [66, 77, 0.403]] 14s
+soft_equal[SVM+SVMmix1.0+HGB+HGBmix1.0]                 clean 98.04±0.03 (98.06/98.02) st 95.51 p5 87.70 hold 94.04 ['EQUIV', 'EQUIV', 'ADOPT'] [[24, 11, 0.041], [22, 16, 0.418], [20, 10, 0.099]] 42s
+soft_platt_Jrob[SVM+SVMmix1.0+HGB+HGBmix1.0]            clean 98.09±0.08 (98.10/98.09) st 95.55 p5 87.47 hold 94.13 ['EQUIV', 'EQUIV', 'EQUIV'] [[27, 15, 0.088], [34, 17, 0.024], [30, 19, 0.152]] 58s
+soft_platt[SVM+HGB+HGBmix1.0]                           clean 98.17±0.06 (98.10/98.23) st 95.68 p5 87.09 hold 94.35 ['EQUIV', 'EQUIV', 'EQUIV'] [[45, 25, 0.022], [38, 18, 0.01], [53, 36, 0.089]] 26s
+soft_platt[svm_C3_g-8_clip1.5_mix0.5+HGB]               clean 98.11±0.06 (98.07/98.16) st 95.61 p5 86.73 hold 94.31 ['EQUIV', 'EQUIV', 'EQUIV'] [[46, 26, 0.024], [36, 28, 0.382], [40, 23, 0.043]] 23s
+stack_lr[svm_C3_g-8_clip1.5_mix0.5+HGB]                 clean 98.16±0.06 (98.12/98.21) st 95.80 p5 87.01 hold 94.58 ['EQUIV', 'EQUIV', 'EQUIV'] [[46, 31, 0.11], [51, 31, 0.035], [50, 29, 0.024]] 179s

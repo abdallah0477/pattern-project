@@ -1,0 +1,12 @@
+03:22:50 A->B s0 outer ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 974s
+03:26:21 A->B s0 inner0 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 210s
+03:33:49 A->B s0 inner1 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 448s
+03:41:51 A->B s0 inner2 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 482s
+03:45:01 A->B s0 inner3 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 190s
+03:46:41 A->B s0 inner4 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 100s
+04:21:02 B->A s0 outer ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 2061s
+04:26:25 B->A s0 inner0 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 323s
+04:38:55 B->A s0 inner1 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 750s
+04:43:05 B->A s0 inner2 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 250s
+04:48:03 B->A s0 inner3 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 298s
+04:51:19 B->A s0 inner4 ['lapsvm_C3_g-9_clip2', 'lapsvm_C3_g-10_clip2'] 196s

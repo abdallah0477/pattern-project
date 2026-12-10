@@ -1,0 +1,12 @@
+02:39:07 A->B s0 inner2 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 1127s
+02:39:20 A->B s0 inner0 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 1140s
+02:39:59 A->B s0 inner1 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 1178s
+02:44:15 A->B s0 outer ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 1435s
+02:52:35 A->B s0 inner4 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 795s
+02:52:39 A->B s0 inner3 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 812s
+02:54:26 B->A s0 outer ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 867s
+02:55:12 B->A s0 inner0 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 657s
+03:03:34 B->A s0 inner2 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 654s
+03:03:57 B->A s0 inner1 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 682s
+03:04:28 B->A s0 inner3 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 603s
+03:04:51 B->A s0 inner4 ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31'] 580s

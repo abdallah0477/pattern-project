@@ -1,0 +1,12 @@
+05:08:19 A->B s0 inner2 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 637s
+05:08:27 A->B s0 inner1 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 645s
+05:08:57 A->B s0 inner0 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 675s
+05:11:01 A->B s0 outer ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 800s
+05:16:31 A->B s0 inner4 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 484s
+05:16:56 A->B s0 inner3 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 517s
+05:18:06 B->A s0 inner0 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 425s
+05:18:17 B->A s0 outer ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 560s
+05:22:08 B->A s0 inner1 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 337s
+05:22:18 B->A s0 inner2 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 322s
+05:22:48 B->A s0 inner3 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 282s
+05:22:58 B->A s0 inner4 ['xgb_d4_mcw5', 'xgb_d4_mcw20', 'xgb_d4_mcw50', 'xgb_d4_gam0.5', 'xgb_d4_gam2', 'xgb_d4_lam5', 'xgb_d4_lam20', 'xgb_d4_alpha1', 'xgb_d4_bin32', 'xgb_d4_bin64'] 281s

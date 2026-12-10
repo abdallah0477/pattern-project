@@ -1,0 +1,12 @@
+12:39:58 A->B s0 inner2 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 85s
+12:40:03 A->B s0 inner0 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 90s
+12:40:08 A->B s0 inner1 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 95s
+12:40:29 A->B s0 outer ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 116s
+12:41:25 A->B s0 inner3 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 87s
+12:41:32 A->B s0 inner4 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 89s
+12:41:49 B->A s0 outer ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 101s
+12:41:56 B->A s0 inner0 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 86s
+12:42:45 B->A s0 inner1 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 80s
+12:42:49 B->A s0 inner2 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 77s
+12:43:08 B->A s0 inner3 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 78s
+12:43:11 B->A s0 inner4 ['xgb_d4_dart0.1', 'xgb_d4_dart0.3', 'xgb_gblinear_lam0', 'xgb_gblinear_lam1'] 76s

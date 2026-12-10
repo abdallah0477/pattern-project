@@ -1,0 +1,19 @@
+stack_lr[SVM+HGB+3spec]                                 clean 98.10±0.00 (98.14/98.06) st 95.88 p5 87.94 hold 94.70 ['ADOPT'] [[49, 34, 0.124]] 166s
+Traceback (most recent call last):
+  File "/home/elhussienawad/HAR/research/t3_ensemble/evaluate_ens.py", line 48, in <module>
+    run(names, [int(s) for s in a.seeds.split(",")], a.nseeds, a.tag, a.curves)
+  File "/home/elhussienawad/HAR/research/t3_ensemble/evaluate_ens.py", line 24, in run
+    per = C.evaluate(rule, members, seeds=seeds, n_seeds=n_seeds)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/elhussienawad/HAR/research/t3_ensemble/ens_combine.py", line 250, in evaluate
+    D = Data(members, i, n_seeds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/elhussienawad/HAR/research/t3_ensemble/ens_combine.py", line 78, in __init__
+    S, sn, yt = E.load_outer(nm, d, i, n_seeds)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/elhussienawad/HAR/research/t3_ensemble/ens_core.py", line 360, in load_outer
+    z = np.load(score_path(name, d, i, "outer"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/elhussienawad/HAR/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 463, in load
+    raise EOFError("No data left in file")
+EOFError: No data left in file

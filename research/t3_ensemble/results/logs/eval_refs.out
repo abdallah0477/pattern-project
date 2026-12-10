@@ -1,0 +1,5 @@
+single:svm_C3_g-8_clip2_mix0.5                          clean 97.91±0.04 (97.86/97.95) st 95.03 p5 86.80 hold 93.52 ['EQUIV', 'EQUIV', 'EQUIV'] [[0, 0, 1.0], [0, 0, 1.0], [0, 0, 1.0]] 11s
+single:hgb_final                                        clean 97.97±0.08 (97.84/98.10) st 95.23 p5 84.78 hold 94.05 ['WORSE', 'WORSE', 'WORSE'] [[76, 68, 0.56], [65, 59, 0.654], [69, 69, 1.0]] 10s
+single:lr_C1_clip2                                      clean 96.58±0.09 (96.63/96.53) st 92.01 p5 78.96 hold 90.20 ['WORSE', 'WORSE', 'WORSE'] [[28, 127, 0.0], [29, 120, 0.0], [32, 129, 0.0]] 10s
+cal_single:svm_platt                                    clean 97.89±0.04 (97.86/97.91) st 95.02 p5 86.67 hold 93.52 ['EQUIV', 'EQUIV', 'EQUIV'] [[0, 1, 1.0], [0, 1, 1.0], [0, 2, 0.5]] 15s
+cal_single:svm_lrcal                                    clean 97.72±0.02 (97.62/97.82) st 95.10 p5 86.90 hold 93.56 ['EQUIV', 'EQUIV', 'EQUIV'] [[18, 31, 0.085], [22, 37, 0.067], [20, 32, 0.126]] 22s

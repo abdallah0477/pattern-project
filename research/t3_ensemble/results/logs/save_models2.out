@@ -1,0 +1,6 @@
+xgb_d4_n500_AB.joblib: clean 97.92, agreement with study 100.00% (0s)
+xgb_d4_n500_BA.joblib: clean 98.11, agreement with study 100.00% (1s)
+soft_platt_Jrob_SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0_AB.joblib: clean 98.06, agreement with study 100.00% (8s)
+soft_platt_Jrob_SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0_BA.joblib: clean 98.00, agreement with study 100.00% (8s)
+soft_platt_Jrob_SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0_AB.joblib: clean 98.06, agreement with study 100.00% (9s)
+soft_platt_Jrob_SVM+HGB+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0_BA.joblib: clean 98.06, agreement with study 100.00% (10s)

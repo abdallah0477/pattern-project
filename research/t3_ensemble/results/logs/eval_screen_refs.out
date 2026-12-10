@@ -1,0 +1,42 @@
+single:svm_C3_g-8_clip2_mix0.5                          clean 97.89±0.00 (97.92/97.86) st 95.02 p5 86.93 hold 93.46 ['EQUIV'] [[0, 0, 1.0]] 3s
+single:hgb_final                                        clean 98.00±0.00 (97.92/98.09) st 95.22 p5 85.08 hold 94.14 ['WORSE'] [[76, 68, 0.56]] 2s
+single:lr_C1_clip2                                      clean 96.52±0.00 (96.67/96.37) st 92.03 p5 79.77 hold 90.22 ['WORSE'] [[28, 127, 0.0]] 2s
+skip single:svm_C3_g-8_clip2_mix0.5_bag0: missing scores (/home/elhussienawad/HAR/research/t3_ensemble/results/scores/svm_C3_g-8_clip2_mix0.5_bag0/AB_s0_outer.npz)
+skip single:svm_C3_g-8_clip2_mix0.5_bag1: missing scores (/home/elhussienawad/HAR/research/t3_ensemble/results/scores/svm_C3_g-8_clip2_mix0.5_bag1/AB_s0_outer.npz)
+skip single:svm_C3_g-8_clip2_mix0.5_bag2: missing scores (/home/elhussienawad/HAR/research/t3_ensemble/results/scores/svm_C3_g-8_clip2_mix0.5_bag2/AB_s0_outer.npz)
+skip single:svm_C3_g-8_clip2_mix0.5_bag3: missing scores (/home/elhussienawad/HAR/research/t3_ensemble/results/scores/svm_C3_g-8_clip2_mix0.5_bag3/AB_s0_outer.npz)
+skip single:svm_C3_g-8_clip2_mix0.5_bag4: missing scores (/home/elhussienawad/HAR/research/t3_ensemble/results/scores/svm_C3_g-8_clip2_mix0.5_bag4/AB_s0_outer.npz)
+skip single:svm_C3_g-8_clip2_mix0.5_bag5: missing scores (/home/elhussienawad/HAR/research/t3_ensemble/results/scores/svm_C3_g-8_clip2_mix0.5_bag5/AB_s0_outer.npz)
+skip single:svm_C3_g-8_clip2_mix0.5_bag6: missing scores (/home/elhussienawad/HAR/research/t3_ensemble/results/scores/svm_C3_g-8_clip2_mix0.5_bag6/AB_s0_outer.npz)
+cal_single:svm_platt                                    clean 97.88±0.00 (97.92/97.84) st 95.02 p5 86.98 hold 93.47 ['EQUIV'] [[0, 1, 1.0]] 3s
+cal_single:svm_lrcal                                    clean 97.71±0.00 (97.59/97.84) st 95.11 p5 87.77 hold 93.55 ['EQUIV'] [[18, 31, 0.085]] 5s
+soft_platt[SVM+HGB]                                     clean 98.11±0.00 (98.09/98.14) st 95.59 p5 86.95 hold 94.31 ['EQUIV'] [[37, 21, 0.048]] 2s
+soft_lrcal[SVM+HGB]                                     clean 98.04±0.00 (98.03/98.06) st 95.74 p5 87.71 hold 94.54 ['EQUIV'] [[39, 28, 0.222]] 7s
+soft_equal[SVM+HGB]                                     clean 98.17±0.00 (98.20/98.14) st 95.59 p5 87.23 hold 94.23 ['EQUIV'] [[28, 8, 0.001]] 4s
+logsoft_platt[SVM+HGB]                                  clean 98.16±0.00 (98.09/98.22) st 95.63 p5 87.20 hold 94.38 ['EQUIV'] [[45, 26, 0.032]] 5s
+rank[SVM+HGB]                                           clean 97.95±0.00 (97.78/98.11) st 95.45 p5 87.03 hold 94.09 ['EQUIV'] [[68, 64, 0.794]] 6s
+stack_lr[SVM+HGB]                                       clean 98.13±0.00 (98.11/98.14) st 95.80 p5 87.23 hold 94.59 ['EQUIV'] [[44, 27, 0.057]] 50s
+stack_lr_cleanOOF[SVM+HGB]                              clean 98.16±0.00 (98.11/98.20) st 95.20 p5 86.02 hold 94.26 ['EQUIV'] [[55, 36, 0.059]] 6s
+gate[SVM+HGB]                                           clean 98.17±0.00 (98.20/98.14) st 95.59 p5 87.23 hold 94.23 ['EQUIV'] [[28, 8, 0.001]] 5s
+soft_platt_cleanOOF[SVM+HGB]                            clean 98.20±0.00 (98.14/98.25) st 95.61 p5 86.76 hold 94.36 ['EQUIV*'] [[43, 21, 0.008]] 3s
+soft_platt[SVM+LR]                                      clean 97.88±0.00 (97.92/97.84) st 95.02 p5 87.01 hold 93.46 ['EQUIV'] [[0, 1, 1.0]] 1s
+soft_lrcal[SVM+LR]                                      clean 97.71±0.00 (97.59/97.84) st 95.09 p5 87.57 hold 93.55 ['EQUIV'] [[18, 31, 0.085]] 6s
+soft_equal[SVM+LR]                                      clean 97.74±0.00 (97.78/97.70) st 94.34 p5 85.21 hold 92.78 ['WORSE'] [[5, 16, 0.027]] 4s
+logsoft_platt[SVM+LR]                                   clean 97.88±0.00 (97.92/97.84) st 94.99 p5 86.99 hold 93.46 ['EQUIV'] [[0, 1, 1.0]] 5s
+rank[SVM+LR]                                            clean 97.13±0.00 (97.17/97.09) st 94.45 p5 86.76 hold 93.13 ['WORSE'] [[19, 74, 0.0]] 6s
+stack_lr[SVM+LR]                                        clean 97.77±0.00 (97.59/97.95) st 95.14 p5 87.48 hold 93.63 ['EQUIV'] [[20, 29, 0.253]] 60s
+stack_lr_cleanOOF[SVM+LR]                               clean 97.66±0.00 (97.73/97.59) st 93.98 p5 82.18 hold 92.71 ['WORSE'] [[15, 32, 0.019]] 7s
+gate[SVM+LR]                                            clean 97.89±0.00 (97.92/97.86) st 95.02 p5 86.93 hold 93.46 ['EQUIV'] [[0, 0, 1.0]] 3s
+soft_platt_cleanOOF[SVM+LR]                             clean 97.88±0.00 (97.92/97.84) st 95.01 p5 86.95 hold 93.46 ['EQUIV'] [[0, 1, 1.0]] 4s
+soft_platt[SVM+HGB+LR]                                  clean 98.11±0.00 (98.09/98.14) st 95.59 p5 86.95 hold 94.31 ['EQUIV'] [[37, 21, 0.048]] 6s
+soft_lrcal[SVM+HGB+LR]                                  clean 98.04±0.00 (98.03/98.06) st 95.74 p5 87.71 hold 94.54 ['EQUIV'] [[39, 28, 0.222]] 8s
+soft_equal[SVM+HGB+LR]                                  clean 97.91±0.00 (97.89/97.92) st 95.17 p5 86.47 hold 93.67 ['EQUIV'] [[16, 15, 1.0]] 5s
+logsoft_platt[SVM+HGB+LR]                               clean 98.17±0.00 (98.09/98.25) st 95.64 p5 87.11 hold 94.44 ['EQUIV'] [[48, 28, 0.029]] 3s
+rank[SVM+HGB+LR]                                        clean 97.99±0.00 (97.75/98.22) st 95.36 p5 86.70 hold 93.96 ['EQUIV'] [[65, 58, 0.589]] 7s
+stack_lr[SVM+HGB+LR]                                    clean 98.25±0.00 (98.28/98.22) st 95.93 p5 87.29 hold 94.67 ['EQUIV*'] [[46, 20, 0.002]] 56s
+stack_lr_cleanOOF[SVM+HGB+LR]                           clean 98.22±0.00 (98.25/98.20) st 94.81 p5 84.71 hold 93.65 ['WORSE'] [[52, 28, 0.01]] 8s
+gate[SVM+HGB+LR]                                        clean 97.89±0.00 (97.92/97.86) st 95.10 p5 87.01 hold 93.52 ['EQUIV'] [[2, 2, 1.0]] 5s
+soft_platt_cleanOOF[SVM+HGB+LR]                         clean 98.28±0.00 (98.14/98.42) st 95.62 p5 86.82 hold 94.39 ['EQUIV*'] [[52, 24, 0.002]] 5s
+vote[SVM+HGB+LR]                                        clean 97.86±0.00 (97.86/97.86) st 95.13 p5 86.40 hold 93.60 ['EQUIV'] [[20, 22, 0.878]] 5s
+soft_platt_Jrob[SVM+HGB]                                clean 98.17±0.00 (98.20/98.14) st 95.59 p5 87.23 hold 94.23 ['EQUIV'] [[28, 8, 0.001]] 4s
+gate_Jrob[SVM+HGB]                                      clean 98.17±0.00 (98.20/98.14) st 95.59 p5 87.23 hold 94.23 ['EQUIV'] [[28, 8, 0.001]] 3s

@@ -1,0 +1,12 @@
+03:19:34 A->B s0 inner1 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 80s
+03:19:49 A->B s0 inner0 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 95s
+03:19:49 A->B s0 inner2 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 95s
+03:20:55 A->B s0 inner3 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 80s
+03:21:01 A->B s0 inner4 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 72s
+03:21:47 B->A s0 inner0 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 52s
+03:21:51 B->A s0 inner1 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 51s
+03:22:40 A->B s0 outer ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 267s
+03:22:41 B->A s0 inner2 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 53s
+03:22:42 B->A s0 inner3 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 50s
+03:23:17 B->A s0 inner4 ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 37s
+03:23:19 B->A s0 outer ['svm_C3_g-8_clip2_noise1.0', 'svm_C3_g-9_clip2_noise1.0', 'hgb_final_noise1.0'] 209s

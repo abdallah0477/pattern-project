@@ -1,0 +1,2 @@
+batch xgb1: 10 members ['xgb_d2', 'xgb_d3', 'xgb_d4', 'xgb_d5', 'xgb_d6', 'xgb_d8', 'xgb_lg4', 'xgb_lg7', 'xgb_lg15', 'xgb_lg31']
+batch xgb1 done in 2673s
