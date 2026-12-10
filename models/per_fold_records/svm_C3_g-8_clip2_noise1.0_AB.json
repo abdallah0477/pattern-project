@@ -1,0 +1,112 @@
+{
+ "config": "single:svm_C3_g-8_clip2_noise1.0",
+ "rule": {
+  "kind": "single"
+ },
+ "members": [
+  "svm_C3_g-8_clip2_noise1.0"
+ ],
+ "member_specs": [
+  {
+   "name": "svm_C3_g-8_clip2_noise1.0",
+   "kind": "svm",
+   "aug": [
+    "noise",
+    1.0
+   ],
+   "clip": 2,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "C": 8.0,
+    "gamma": 0.00390625
+   }
+  }
+ ],
+ "direction": "A->B",
+ "train_device": "A",
+ "test_device": "B",
+ "outer_seed": 0,
+ "training_data": "device A (all rows) + augmentation per member spec, aug seed 12345",
+ "combiner_fitted_on": "inner 5-fold OOF over original rows of the training device (clean + 13 stress)",
+ "combiner_state": {
+  "J": 95.94040809357125
+ },
+ "clean_acc_this_fold": 97.5866851595007,
+ "reproduces_study_predictions": 1.0,
+ "study_metrics": {
+  "clean": [
+   97.61409601393223,
+   0.05001992057315735
+  ],
+  "clean_AB": [
+   97.5959315765141,
+   0.01601526405517944
+  ],
+  "clean_BA": [
+   97.63226045135035,
+   0.08919395820377249
+  ],
+  "st_mean": [
+   94.6197890572803,
+   0.04302925784477076
+  ],
+  "st_p5": [
+   87.67958265922232,
+   0.07572718541797231
+  ],
+  "hold": [
+   93.17796774324312,
+   0.03700206655260102
+  ],
+  "verdicts": [
+   "WORSE",
+   "WORSE",
+   "WORSE"
+  ],
+  "mcnemar": [
+   [
+    16,
+    35,
+    0.011
+   ],
+   [
+    13,
+    41,
+    0.0
+   ],
+   [
+    17,
+    33,
+    0.033
+   ]
+  ],
+  "prec": [
+   99.02506008918927,
+   99.29228694977752,
+   98.60447245213265,
+   93.9055994549136,
+   95.33433337169907,
+   99.87718005404078
+  ],
+  "rec": [
+   99.13528591352859,
+   98.7756351392715,
+   99.47609692206942,
+   94.76228847703464,
+   94.09669211195929,
+   99.95083579154375
+  ],
+  "f1": [
+   99.08009230146467,
+   99.03322626029319,
+   99.03830427839996,
+   94.33167419239037,
+   94.71110217480059,
+   99.91399434820003
+  ]
+ },
+ "study_tag": "confirm3x10",
+ "latency_us": 518.9220000829664,
+ "load": "joblib.load(path).predict(X_raw)  # needs research/t3_ensemble and research/t3_models on sys.path"
+}

@@ -1,0 +1,130 @@
+{
+ "config": "stack_lr[SVM+HGB]",
+ "rule": {
+  "kind": "stack"
+ },
+ "members": [
+  "svm_C3_g-8_clip2_mix0.5",
+  "hgb_final"
+ ],
+ "member_specs": [
+  {
+   "name": "svm_C3_g-8_clip2_mix0.5",
+   "kind": "svm",
+   "aug": "mix0.5",
+   "clip": 2,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "C": 8.0,
+    "gamma": 0.00390625
+   }
+  },
+  {
+   "name": "hgb_final",
+   "kind": "hgb",
+   "aug": "mix0.5",
+   "clip": null,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "learning_rate": 0.2,
+    "max_leaf_nodes": 7,
+    "max_depth": 4,
+    "min_samples_leaf": 100,
+    "l2_regularization": 0.0,
+    "max_features": 0.3,
+    "max_iter": 250,
+    "early_stopping": false
+   }
+  }
+ ],
+ "direction": "B->A",
+ "train_device": "B",
+ "test_device": "A",
+ "outer_seed": 0,
+ "training_data": "device B (all rows) + augmentation per member spec, aug seed 12346",
+ "combiner_fitted_on": "inner 5-fold OOF over original rows of the training device (clean + 13 stress)",
+ "combiner_state": {
+  "C": 1.0,
+  "cv_acc": 0.9592233009708738,
+  "J": 96.90814040328604
+ },
+ "clean_acc_this_fold": 98.14095449500554,
+ "reproduces_study_predictions": 1.0,
+ "study_metrics": {
+  "clean": [
+   98.17358249399778,
+   0.040044825758426175
+  ],
+  "clean_AB": [
+   98.15071659731854,
+   0.0320305281103835
+  ],
+  "clean_BA": [
+   98.19644839067705,
+   0.048059123406468854
+  ],
+  "st_mean": [
+   95.8382483194639,
+   0.021613427871266144
+  ],
+  "st_p5": [
+   87.24247432990416,
+   0.18053816137605608
+  ],
+  "hold": [
+   94.5925595676385,
+   0.04658546512598155
+  ],
+  "verdicts": [
+   "EQUIV",
+   "EQUIV",
+   "WORSE"
+  ],
+  "mcnemar": [
+   [
+    44,
+    27,
+    0.057
+   ],
+   [
+    48,
+    30,
+    0.054
+   ],
+   [
+    51,
+    28,
+    0.013
+   ]
+  ],
+  "prec": [
+   99.44267852122069,
+   99.66137613460374,
+   99.1540258151216,
+   94.7884415730358,
+   96.3603276490302,
+   100.0
+  ],
+  "rec": [
+   99.5258019525802,
+   99.05111723293543,
+   99.77079240340538,
+   96.2395917271018,
+   94.98727735368958,
+   99.92625368731564
+  ],
+  "f1": [
+   99.48417652039943,
+   99.3552201438444,
+   99.46141613072201,
+   95.50849477421927,
+   95.66885391290025,
+   99.96311324234598
+  ]
+ },
+ "study_tag": "confirm3x10",
+ "latency_us": 5526.798499886354,
+ "load": "joblib.load(path).predict(X_raw)  # needs research/t3_ensemble and research/t3_models on sys.path"
+}

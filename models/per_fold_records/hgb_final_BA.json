@@ -1,0 +1,115 @@
+{
+ "config": "single:hgb_final",
+ "rule": {
+  "kind": "single"
+ },
+ "members": [
+  "hgb_final"
+ ],
+ "member_specs": [
+  {
+   "name": "hgb_final",
+   "kind": "hgb",
+   "aug": "mix0.5",
+   "clip": null,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "learning_rate": 0.2,
+    "max_leaf_nodes": 7,
+    "max_depth": 4,
+    "min_samples_leaf": 100,
+    "l2_regularization": 0.0,
+    "max_features": 0.3,
+    "max_iter": 250,
+    "early_stopping": false
+   }
+  }
+ ],
+ "direction": "B->A",
+ "train_device": "B",
+ "test_device": "A",
+ "outer_seed": 0,
+ "training_data": "device B (all rows) + augmentation per member spec, aug seed 12346",
+ "combiner_fitted_on": "inner 5-fold OOF over original rows of the training device (clean + 13 stress)",
+ "combiner_state": {
+  "J": 96.33841886269072
+ },
+ "clean_acc_this_fold": 98.08546059933407,
+ "reproduces_study_predictions": 1.0,
+ "study_metrics": {
+  "clean": [
+   97.97014849171029,
+   0.08126421059077799
+  ],
+  "clean_AB": [
+   97.83633841886268,
+   0.19417475728155661
+  ],
+  "clean_BA": [
+   98.1039585645579,
+   0.032039415604307106
+  ],
+  "st_mean": [
+   95.23306780967634,
+   0.05019313281997367
+  ],
+  "st_p5": [
+   84.7822196839901,
+   0.13023945893602823
+  ],
+  "hold": [
+   94.05499240668364,
+   0.02005973827222412
+  ],
+  "verdicts": [
+   "WORSE",
+   "WORSE",
+   "WORSE"
+  ],
+  "mcnemar": [
+   [
+    76,
+    68,
+    0.56
+   ],
+   [
+    65,
+    59,
+    0.654
+   ],
+   [
+    69,
+    69,
+    1.0
+   ]
+  ],
+  "prec": [
+   99.19298175762708,
+   99.38425445989589,
+   98.69583535487247,
+   95.22722184809378,
+   95.64241020773711,
+   99.97543601080815
+  ],
+  "rec": [
+   99.4142259414226,
+   98.77563513927151,
+   99.11591355599212,
+   95.35320977706151,
+   95.49618320610686,
+   99.97541789577188
+  ],
+  "f1": [
+   99.30343066286844,
+   99.07897732341773,
+   98.90520207678422,
+   95.28963854203369,
+   95.56867183976784,
+   99.97541789242962
+  ]
+ },
+ "study_tag": "confirm3x10",
+ "latency_us": 4964.768500940409,
+ "load": "joblib.load(path).predict(X_raw)  # needs research/t3_ensemble and research/t3_models on sys.path"
+}

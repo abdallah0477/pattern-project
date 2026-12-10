@@ -1,0 +1,109 @@
+{
+ "config": "final_svm_ref",
+ "rule": {
+  "kind": "single"
+ },
+ "members": [
+  "svm_C3_g-8_clip2_mix0.5"
+ ],
+ "member_specs": [
+  {
+   "name": "svm_C3_g-8_clip2_mix0.5",
+   "kind": "svm",
+   "aug": "mix0.5",
+   "clip": 2,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "C": 8.0,
+    "gamma": 0.00390625
+   }
+  }
+ ],
+ "training_data": "devices A + B, all 7,209 labelled rows, + each member's augmentation (seed 2468)",
+ "combiner_fitted_on": "inner stratified (class x device) 5-fold OOF over the original A+B rows, clean + 13 stress scenarios; augmentation inside inner-train folds only",
+ "combiner_state": {
+  "J": 95.89989009464665
+ },
+ "inner_oof_J": 95.89989009464665,
+ "predict_row_equals_predict": 1.0,
+ "rows_checked": 2000,
+ "latency_us_predict_row_1thread": 1407.0965000883007,
+ "performance": "no unseen device remains; use the leave-one-device-out study numbers (research/t3_ensemble/results/SUMMARY.md) for this configuration",
+ "load": "sys.path += ['research/t3_ensemble', 'research/t3_models']; m = joblib.load(path); m.predict(X_raw) or m.predict_row(x_raw_561)",
+ "latency_note": "median of 1000 raw rows, 1 thread, quiet machine (final_latency.py)",
+ "study_config": "single:svm_C3_g-8_clip2_mix0.5",
+ "study_metrics": {
+  "clean": [
+   97.90540176502914,
+   0.03669339981878591
+  ],
+  "clean_AB": [
+   97.86407766990293,
+   0.12091259205383889
+  ],
+  "clean_BA": [
+   97.94672586015538,
+   0.0832408435072125
+  ],
+  "st_mean": [
+   95.03056551435374,
+   0.05713144476979823
+  ],
+  "st_p5": [
+   86.7950084228599,
+   0.1650524114568054
+  ],
+  "hold": [
+   93.52167584381253,
+   0.05196446738128037
+  ],
+  "verdicts": [
+   "EQUIV",
+   "EQUIV",
+   "EQUIV"
+  ],
+  "mcnemar": [
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0,
+    1.0
+   ],
+   [
+    0,
+    0,
+    1.0
+   ]
+  ],
+  "prec": [
+   99.13842515303283,
+   99.50728476670486,
+   99.15211496984638,
+   94.3662126833018,
+   95.77448694467493,
+   99.90181639666177
+  ],
+  "rec": [
+   99.49790794979081,
+   98.89807162534434,
+   99.54158480681075,
+   95.38006983615365,
+   94.58015267175573,
+   100.0
+  ],
+  "f1": [
+   99.317825913612,
+   99.20173818675158,
+   99.34640478900731,
+   94.8703790618702,
+   95.17351294689122,
+   99.9508720216163
+  ]
+ },
+ "study_tag": "confirm3x10"
+}

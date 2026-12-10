@@ -1,0 +1,114 @@
+{
+ "config": "single:xgb_d4_n500",
+ "rule": {
+  "kind": "single"
+ },
+ "members": [
+  "xgb_d4_n500"
+ ],
+ "member_specs": [
+  {
+   "name": "xgb_d4",
+   "kind": "xgb",
+   "aug": "mix0.5",
+   "clip": null,
+   "sub": null,
+   "stages": [
+    100,
+    250,
+    500
+   ],
+   "params": {
+    "max_depth": 4,
+    "learning_rate": 0.2,
+    "max_bin": 256
+   }
+  }
+ ],
+ "direction": "A->B",
+ "train_device": "A",
+ "test_device": "B",
+ "outer_seed": 0,
+ "training_data": "device A (all rows) + augmentation per member spec, aug seed 12345",
+ "combiner_fitted_on": "inner 5-fold OOF over original rows of the training device (clean + 13 stress)",
+ "combiner_state": {
+  "J": 96.16131648595578
+ },
+ "clean_acc_this_fold": 97.91955617198336,
+ "reproduces_study_predictions": 1.0,
+ "study_metrics": {
+  "clean": [
+   97.98402709682519,
+   0.05605009168021053
+  ],
+  "clean_AB": [
+   97.79935275080906,
+   0.1423467805671834
+  ],
+  "clean_BA": [
+   98.16870144284128,
+   0.048059123406468854
+  ],
+  "st_mean": [
+   95.1904327331846,
+   0.01763281366034494
+  ],
+  "st_p5": [
+   84.2936154311514,
+   0.268336065174603
+  ],
+  "hold": [
+   94.02740482527507,
+   0.03459191952793729
+  ],
+  "verdicts": [
+   "WORSE",
+   "WORSE",
+   "WORSE"
+  ],
+  "mcnemar": [
+   [
+    72,
+    63,
+    0.491
+   ],
+   [
+    72,
+    67,
+    0.735
+   ],
+   [
+    75,
+    72,
+    0.869
+   ]
+  ],
+  "prec": [
+   98.94330784564971,
+   99.13782472696995,
+   98.59706871724417,
+   95.84002976731364,
+   95.64365958599042,
+   99.97543601080815
+  ],
+  "rec": [
+   99.24686192468619,
+   98.53076216712581,
+   98.95219384413883,
+   95.29948965887725,
+   96.08142493638677,
+   100.0
+  ],
+  "f1": [
+   99.0948255864438,
+   98.83330029269462,
+   98.77421214286106,
+   95.56892217050556,
+   95.86197803115346,
+   99.98771347831429
+  ]
+ },
+ "study_tag": "confirm3x10",
+ "latency_us": 531.5304997566273,
+ "load": "joblib.load(path).predict(X_raw)  # needs research/t3_ensemble and research/t3_models on sys.path"
+}

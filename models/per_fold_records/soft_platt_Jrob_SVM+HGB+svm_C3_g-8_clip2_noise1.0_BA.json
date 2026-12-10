@@ -1,0 +1,152 @@
+{
+ "config": "soft_platt_Jrob[SVM+HGB+svm_C3_g-8_clip2_noise1.0]",
+ "rule": {
+  "kind": "soft",
+  "cal": "platt",
+  "obj": "Jrob"
+ },
+ "members": [
+  "svm_C3_g-8_clip2_mix0.5",
+  "hgb_final",
+  "svm_C3_g-8_clip2_noise1.0"
+ ],
+ "member_specs": [
+  {
+   "name": "svm_C3_g-8_clip2_mix0.5",
+   "kind": "svm",
+   "aug": "mix0.5",
+   "clip": 2,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "C": 8.0,
+    "gamma": 0.00390625
+   }
+  },
+  {
+   "name": "hgb_final",
+   "kind": "hgb",
+   "aug": "mix0.5",
+   "clip": null,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "learning_rate": 0.2,
+    "max_leaf_nodes": 7,
+    "max_depth": 4,
+    "min_samples_leaf": 100,
+    "l2_regularization": 0.0,
+    "max_features": 0.3,
+    "max_iter": 250,
+    "early_stopping": false
+   }
+  },
+  {
+   "name": "svm_C3_g-8_clip2_noise1.0",
+   "kind": "svm",
+   "aug": [
+    "noise",
+    1.0
+   ],
+   "clip": 2,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "C": 8.0,
+    "gamma": 0.00390625
+   }
+  }
+ ],
+ "direction": "B->A",
+ "train_device": "B",
+ "test_device": "A",
+ "outer_seed": 0,
+ "training_data": "device B (all rows) + augmentation per member spec, aug seed 12346",
+ "combiner_fitted_on": "inner 5-fold OOF over original rows of the training device (clean + 13 stress)",
+ "combiner_state": {
+  "w": [
+   0.1,
+   0.5,
+   0.4
+  ],
+  "J": 96.79825029339592,
+  "Jsel": 94.98026245599061
+ },
+ "clean_acc_this_fold": 98.05771365149833,
+ "reproduces_study_predictions": 1.0,
+ "study_metrics": {
+  "clean": [
+   98.08571715918463,
+   0.048044681575618045
+  ],
+  "clean_AB": [
+   98.15071659731854,
+   0.1121068483863352
+  ],
+  "clean_BA": [
+   98.02071772105069,
+   0.04238416292041941
+  ],
+  "st_mean": [
+   95.58503496654203,
+   0.13214624919871773
+  ],
+  "st_p5": [
+   87.79578079628993,
+   0.15048378056568673
+  ],
+  "hold": [
+   94.2903215019903,
+   0.14257334895803164
+  ],
+  "verdicts": [
+   "ADOPT",
+   "EQUIV",
+   "EQUIV"
+  ],
+  "mcnemar": [
+   [
+    38,
+    22,
+    0.052
+   ],
+   [
+    39,
+    27,
+    0.175
+   ],
+   [
+    23,
+    12,
+    0.09
+   ]
+  ],
+  "prec": [
+   99.30334844452517,
+   99.63019981628865,
+   98.92790619917793,
+   95.13551143842933,
+   95.85536726389194,
+   100.0
+  ],
+  "rec": [
+   99.38633193863319,
+   98.95928986838078,
+   99.70530451866405,
+   95.56809024979856,
+   95.31806615776081,
+   100.0
+  ],
+  "f1": [
+   99.34478817518085,
+   99.29357853901008,
+   99.31506837605053,
+   95.35063464376803,
+   95.5852807532306,
+   100.0
+  ]
+ },
+ "study_tag": "confirm3x10",
+ "latency_us": 6503.947999590309,
+ "load": "joblib.load(path).predict(X_raw)  # needs research/t3_ensemble and research/t3_models on sys.path"
+}

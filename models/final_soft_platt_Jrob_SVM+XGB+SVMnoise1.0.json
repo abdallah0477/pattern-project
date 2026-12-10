@@ -1,0 +1,151 @@
+{
+ "config": "final_soft_platt_Jrob_SVM+XGB+SVMnoise1.0",
+ "rule": {
+  "kind": "soft",
+  "cal": "platt",
+  "obj": "Jrob"
+ },
+ "members": [
+  "svm_C3_g-8_clip2_mix0.5",
+  "xgb_d4_n500",
+  "svm_C3_g-8_clip2_noise1.0"
+ ],
+ "member_specs": [
+  {
+   "name": "svm_C3_g-8_clip2_mix0.5",
+   "kind": "svm",
+   "aug": "mix0.5",
+   "clip": 2,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "C": 8.0,
+    "gamma": 0.00390625
+   }
+  },
+  {
+   "name": "xgb_d4",
+   "kind": "xgb",
+   "aug": "mix0.5",
+   "clip": null,
+   "sub": null,
+   "stages": [
+    100,
+    250,
+    500
+   ],
+   "params": {
+    "max_depth": 4,
+    "learning_rate": 0.2,
+    "max_bin": 256
+   }
+  },
+  {
+   "name": "svm_C3_g-8_clip2_noise1.0",
+   "kind": "svm",
+   "aug": [
+    "noise",
+    1.0
+   ],
+   "clip": 2,
+   "sub": null,
+   "stages": null,
+   "params": {
+    "C": 8.0,
+    "gamma": 0.00390625
+   }
+  }
+ ],
+ "training_data": "devices A + B, all 7,209 labelled rows, + each member's augmentation (seed 2468)",
+ "combiner_fitted_on": "inner stratified (class x device) 5-fold OOF over the original A+B rows, clean + 13 stress scenarios; augmentation inside inner-train folds only",
+ "combiner_state": {
+  "w": [
+   0.2,
+   0.5,
+   0.3
+  ],
+  "J": 96.25521516907286,
+  "Jsel": 93.21361119113928
+ },
+ "inner_oof_J": 96.25521516907286,
+ "predict_row_equals_predict": 1.0,
+ "rows_checked": 2000,
+ "latency_us_predict_row_1thread": 4026.7059998768673,
+ "performance": "no unseen device remains; use the leave-one-device-out study numbers (research/t3_ensemble/results/SUMMARY.md) for this configuration",
+ "load": "sys.path += ['research/t3_ensemble', 'research/t3_models']; m = joblib.load(path); m.predict(X_raw) or m.predict_row(x_raw_561)",
+ "latency_note": "median of 1000 raw rows, 1 thread, quiet machine (final_latency.py)",
+ "study_config": "soft_platt_Jrob[SVM+xgb_d4_n500+svm_C3_g-8_clip2_noise1.0]",
+ "study_metrics": {
+  "clean": [
+   97.98400015804087,
+   0.042374925338639666
+  ],
+  "clean_AB": [
+   97.99352750809061,
+   0.06980891757069646
+  ],
+  "clean_BA": [
+   97.97447280799112,
+   0.0277469478357375
+  ],
+  "st_mean": [
+   95.5536695479127,
+   0.11247112655696177
+  ],
+  "st_p5": [
+   87.93949228344938,
+   0.28078444338516284
+  ],
+  "hold": [
+   94.27845979938047,
+   0.13908083263648138
+  ],
+  "verdicts": [
+   "ADOPT",
+   "ADOPT",
+   "ADOPT"
+  ],
+  "mcnemar": [
+   [
+    35,
+    25,
+    0.245
+   ],
+   [
+    20,
+    20,
+    1.0
+   ],
+   [
+    22,
+    15,
+    0.324
+   ]
+  ],
+  "prec": [
+   99.16542717033336,
+   99.66026488545135,
+   98.79989062173492,
+   95.07004486102267,
+   95.5593326136643,
+   100.0
+  ],
+  "rec": [
+   99.35843793584378,
+   98.74502601775329,
+   99.63981663392273,
+   95.29948965887725,
+   95.26717557251908,
+   100.0
+  ],
+  "f1": [
+   99.2615353509154,
+   99.20052026114918,
+   99.21760005142725,
+   95.18437285195823,
+   95.41283454682456,
+   100.0
+  ]
+ },
+ "study_tag": "confirm3x10"
+}
