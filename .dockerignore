@@ -1,0 +1,16 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+data
+study
+eda
+report
+reports
+research
+research_notes
+tests
+models/*.joblib
+models/per_fold_records
+*.zip
+*.pdf

@@ -3,8 +3,13 @@ __pycache__/
 *.pyc
 data/
 
-# fitted models are large binaries (README.md and *.json sidecars stay tracked)
+# fitted models are large binaries (README.md and *.json sidecars stay tracked; rebuild model.pkl with tools/export_model.py)
 models/*.joblib
+models/model.pkl
 
 # personal study material
 study/
+
+# infer.py outputs
+results.txt
+time.txt
