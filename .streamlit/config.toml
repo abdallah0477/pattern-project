@@ -1,0 +1,6 @@
+[server]
+maxUploadSize = 5          # MB per file
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
