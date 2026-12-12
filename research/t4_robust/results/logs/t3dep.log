@@ -1,0 +1,32 @@
+30 units
+[   475s] T3dep__ens__AB__F3__s0.npz w=[0.1, 0.5, 0.4] 473s
+[   586s] T3dep__ens__BA__F1__s0.npz w=[0.2, 0.4, 0.4] 584s
+[   586s] T3dep__ens__AB__F1__s0.npz w=[0.2, 0.5, 0.3] 584s
+[   632s] T3dep__ens__AB__F5__s0.npz w=[0.3, 0.5, 0.2] 630s
+[   635s] T3dep__ens__AB__F4__s0.npz w=[0.4, 0.5, 0.1] 632s
+[   762s] T3dep__ens__BA__F3__s0.npz w=[0.0, 0.5, 0.5] 287s
+[   787s] T3dep__ens__BA__full__s0.npz w=[0.0, 0.5, 0.5] 785s
+[   811s] T3dep__ens__AB__full__s0.npz w=[0.3, 0.5, 0.2] 809s
+[   992s] T3dep__ens__BA__F5__s0.npz w=[0.0, 0.5, 0.5] 405s
+[   997s] T3dep__ens__BA__F4__s0.npz w=[0.0, 0.5, 0.5] 410s
+[  1003s] T3dep__ens__AB__F1__s1.npz w=[0.2, 0.4, 0.4] 368s
+[  1038s] T3dep__ens__AB__F3__s1.npz w=[0.5, 0.5, 0.0] 277s
+[  1195s] T3dep__ens__AB__F4__s1.npz w=[0.1, 0.5, 0.4] 408s
+[  1209s] T3dep__ens__AB__F5__s1.npz w=[0.1, 0.5, 0.4] 398s
+[  1213s] T3dep__ens__AB__full__s1.npz w=[0.1, 0.5, 0.4] 581s
+[  1259s] T3dep__ens__BA__F3__s1.npz w=[0.0, 0.6, 0.4] 257s
+[  1377s] T3dep__ens__BA__F1__s1.npz w=[0.1, 0.5, 0.4] 380s
+[  1439s] T3dep__ens__BA__F4__s1.npz w=[0.1, 0.5, 0.4] 401s
+[  1537s] T3dep__ens__AB__F3__s2.npz w=[0.0, 0.5, 0.5] 278s
+[  1565s] T3dep__ens__BA__full__s1.npz w=[0.1, 0.5, 0.4] 574s
+[  1575s] T3dep__ens__BA__F5__s1.npz w=[0.1, 0.5, 0.4] 380s
+[  1591s] T3dep__ens__AB__F1__s2.npz w=[0.2, 0.5, 0.3] 378s
+[  1803s] T3dep__ens__AB__F4__s2.npz w=[0.5, 0.5, 0.0] 426s
+[  1808s] T3dep__ens__AB__full__s2.npz w=[0.5, 0.5, 0.0] 599s
+[  1841s] T3dep__ens__BA__F3__s2.npz w=[0.4, 0.6, 0.0] 266s
+[  1861s] T3dep__ens__AB__F5__s2.npz w=[0.1, 0.5, 0.4] 422s
+[  1916s] T3dep__ens__BA__F1__s2.npz w=[0.3, 0.5, 0.2] 350s
+[  1951s] T3dep__ens__BA__F4__s2.npz w=[0.5, 0.5, 0.0] 360s
+[  2033s] T3dep__ens__BA__full__s2.npz w=[0.5, 0.5, 0.0] 496s
+[  2058s] T3dep__ens__BA__F5__s2.npz w=[0.5, 0.5, 0.0] 255s
+done

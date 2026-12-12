@@ -6,6 +6,7 @@ data/
 # fitted models are large binaries (README.md and *.json sidecars stay tracked; rebuild model.pkl with tools/export_model.py)
 models/*.joblib
 models/model.pkl
+models/model_robust.pkl
 
 # personal study material
 study/
@@ -13,3 +14,10 @@ study/
 # infer.py outputs
 results.txt
 time.txt
+
+# bulky experiment outputs (regenerable from the scripts; tables/summaries stay tracked)
+research/t3_ensemble/results/scores/
+research/t4_robust/results/units/
+research/t4_robust/results/logs/mix2.log
+pattern_lgbm/*.pkl
+*.npz

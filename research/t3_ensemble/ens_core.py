@@ -167,6 +167,31 @@ def ovr_from_ovo(dec):
     return votes + conf / (3 * (np.abs(conf) + 1))
 
 
+def chi2_dist(A, B, jobs=1):
+    """Chi-squared distance sum_k (a_k - b_k)^2 / (a_k + b_k) between rows of A and B (non-negative inputs)."""
+    from sklearn.metrics.pairwise import additive_chi2_kernel
+    A, B = np.ascontiguousarray(A, np.float64), np.ascontiguousarray(B, np.float64)
+    if jobs == 1 or len(A) < 2000:
+        return -additive_chi2_kernel(A, B)
+    from joblib import Parallel, delayed
+    f = lambda a, b: -additive_chi2_kernel(np.array(a), np.array(b))  # noqa: E731 (copy: memmaps are read-only)
+    return np.vstack(Parallel(n_jobs=jobs)(delayed(f)(A[i], B) for i in np.array_split(np.arange(len(A)), 4 * jobs)))
+
+
+def ovo_W(svc):
+    """libsvm OvO decision weights for a fitted SVC: dec = W @ k(x, SV) + b (same construction as FastSVC)."""
+    start = np.concatenate([[0], np.cumsum(svc.n_support_)])
+    dual = svc._dual_coef_ if hasattr(svc, "_dual_coef_") else svc.dual_coef_
+    rows = []
+    for i in range(6):
+        for j in range(i + 1, 6):
+            w = np.zeros(dual.shape[1])
+            w[start[i]:start[i + 1]] = dual[j - 1, start[i]:start[i + 1]]
+            w[start[j]:start[j + 1]] = dual[i, start[j]:start[j + 1]]
+            rows.append(w)
+    return np.array(rows), np.asarray(svc._intercept_, np.float64)
+
+
 def l1_kernel_fn(gamma):
     def k(A, B):
         from sklearn.metrics.pairwise import manhattan_distances
@@ -175,16 +200,22 @@ def l1_kernel_fn(gamma):
 
 
 class Member:
-    """name, kind in {svm, lapsvm, hgb, xgb, lr}, aug, params, clip (SVM/LR input clip), sub (bagging)."""
+    """name, kind in {svm, lapsvm, chi2svm, hgb, xgb, lr}, aug, params, clip (SVM/LR input clip), sub (bagging)."""
 
     def __init__(self, name, kind, aug="mix0.5", clip=None, sub=None, stages=None, **params):
         self.name, self.kind, self.aug, self.clip, self.sub, self.params = name, kind, aug, clip, sub, params
         self.stages = stages          # xgb only: also store scores after each of these tree counts
 
     def out_names(self):
+        if self.kind == "chi2svm":        # one fit of the chi2 distance matrix, a (C, gamma) grid of SVMs on it
+            return [f"{self.name}_C{lc:g}_g{lg:g}" for lc, lg in self.params["grid"]]
         return [f"{self.name}_n{k}" for k in self.stages] if self.stages else [self.name]
 
     def score_all(self, Z):
+        if self.kind == "chi2svm":
+            # chi2 needs non-negative input: clip to +-clip, then shift by +clip -> [0, 2 clip]
+            D = chi2_dist(self._in(Z) + self.clip, self.sv, jobs=int(os.environ.get("CHI2_JOBS", "1")))
+            return {n: np.exp(-g * D[:, idx]) @ W.T + b for n, (g, idx, W, b) in self.models.items()}
         if not self.stages:
             return {self.name: self.score(Z)}
         Z = self._in(Z)
@@ -220,6 +251,28 @@ class Member:
             svc.fit(G, y)
             self.sv = Z[svc.support_].copy()
             self.model = svc
+        elif k == "chi2svm":
+            # exponential chi2 kernel exp(-gamma * chi2(x, y)) on the clipped input shifted by +clip (>= 0)
+            from sklearn.svm import SVC
+            A = Z + self.clip
+            D = chi2_dist(A, A, jobs=int(os.environ.get("CHI2_JOBS", "1")))
+            fitted, used = {}, set()
+            for (lc, lg), n in zip(p["grid"], self.out_names()):
+                g = 2.0 ** lg
+                G = np.exp(-g * D)
+                svc = SVC(C=2.0 ** lc, kernel="precomputed", cache_size=600).fit(G, y)
+                W, b = ovo_W(svc)
+                chk = np.random.default_rng(0).choice(len(A), 300, replace=False)   # self-check vs libsvm predict
+                dec = G[np.ix_(chk, svc.support_)] @ W.T + b
+                assert (ovo_vote(dec) == svc.predict(G[chk])).all(), "chi2svm decision mismatch"
+                fitted[n] = (g, svc.support_, W, b)
+                used.update(svc.support_.tolist())
+                del G
+            u = np.array(sorted(used))                       # score against the union of all support vectors
+            pos = {s: k for k, s in enumerate(u)}
+            self.sv = A[u].copy()
+            self.models = {n: (g, np.array([pos[s] for s in sup]), W, b) for n, (g, sup, W, b) in fitted.items()}
+            self.model = None
         elif k == "hgb":
             from sklearn.ensemble import HistGradientBoostingClassifier
             self.model = HistGradientBoostingClassifier(**p, random_state=rs).fit(Z, y)
@@ -254,7 +307,7 @@ class Member:
         return self.model.predict_proba(Z)
 
     def is_ovo(self):
-        return self.kind in ("svm", "lapsvm")
+        return self.kind in ("svm", "lapsvm", "chi2svm")
 
 
 def pred_from(scores, ovo):
@@ -326,7 +379,7 @@ def run_unit(members, d, i, part, n_seeds=3, save_models=False, log=None):
                     _savez(p, scores=np.stack([a[n].astype(np.float32) for a in al]), va=va, yv=ys[va],
                                         fit_s=tf[m.name], spec=json.dumps(m.spec()))
         for m in ms:                       # free memory
-            for a in ("model", "fast", "sv"):
+            for a in ("model", "fast", "sv", "models"):
                 if hasattr(m, a) and not save_models:
                     delattr(m, a)
     if log:

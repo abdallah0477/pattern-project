@@ -296,7 +296,15 @@ injected perturbation and expect the unseen device to carry a shift of
 possibly different type.
 
 \paragraph{Device classifier.}
-A classifier trained to predict the device from the features reaches
+To measure the device signal directly, we train a classifier to predict
+which device (A or B) a row came from. Its ROC-AUC is the probability
+that it ranks a random device-B row above a random device-A row: 1.0
+means the devices are perfectly separable, and 0.5 means the classifier
+does no better than chance, so the features carry no device information.
+For our purposes an AUC near 0.5 after preprocessing is the desired
+outcome, because the model must then rely on the activity rather than on
+a device fingerprint.
+This classifier reaches
 5-fold ROC-AUC 1.000 (both LR and gradient boosting) on raw features.
 After per-row centering of the block it falls to 0.490 (LR) and 0.492
 (gradient boosting), inside the label-permutation null (LR null mean

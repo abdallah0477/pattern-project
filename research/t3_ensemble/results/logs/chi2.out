@@ -1,0 +1,5 @@
+batch chi2_ref: 1 members ['svm_C3_g-8_clip2_mix0.5']
+batch chi2_ref done in 58s
+batch chi2: 2 members ['chi2svm_clip2', 'chi2svm_clip3']
+batch chi2 done in 3490s
+QUEUE8 DONE

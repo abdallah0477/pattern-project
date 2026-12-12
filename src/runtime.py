@@ -76,6 +76,15 @@ class Platt:
         return p / p.sum(1, keepdims=True)
 
 
+class Softmax:
+    """Softmax of the OvR SVM scores (the untuned SVM probabilities of the robust equal-weight ensemble)."""
+
+    def __call__(self, dec):
+        o = ovr_from_ovo(dec)
+        e = np.exp(o - o.max(1, keepdims=True))
+        return e / e.sum(1, keepdims=True)
+
+
 class Identity:
     def __call__(self, p):
         return np.clip(p, EPS, 1)
@@ -97,6 +106,12 @@ class HARModel:
         x = np.asarray(x, np.float64).ravel()
         Z = {k: p.transform_row(x)[None] for k, p in self.preps.items()}
         return int(self._proba(Z).argmax(-1)[0])
+
+    def predict_proba_row(self, x):
+        """One raw 561-vector -> (6,) class probabilities (the vote the label is the argmax of)."""
+        x = np.asarray(x, np.float64).ravel()
+        p = self._proba({k: p.transform_row(x)[None] for k, p in self.preps.items()})[0]
+        return p / p.sum()
 
     def predict(self, X, chunk=1024):
         """Batch of raw rows (n, 561) -> (n,) labels."""

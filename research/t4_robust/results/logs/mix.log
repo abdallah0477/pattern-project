@@ -1,0 +1,21 @@
+PREREG sha256 169d7c0fb441d6dd34a9a3b7a975b6472c235e40af187bcb6a4faefbdcef8a67
+18 units, 8 jobs x 2 threads
+[    111s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__F1__s0.npz
+[    118s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__F3__s0.npz
+[    219s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__F1__s0.npz
+[    223s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__F3__s0.npz
+[    349s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__full__s0.npz
+[    350s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__full__s2.npz
+[    351s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__full__s2.npz
+[    359s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__full__s0.npz
+[    360s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__full__s1.npz
+[    363s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__full__s1.npz
+[    364s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__F3__s1.npz
+[    366s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__F1__s1.npz
+[    433s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__F3__s1.npz
+[    442s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__F1__s1.npz
+[    445s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__F1__s2.npz
+[    446s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__F3__s2.npz
+[    446s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__AB__F3__s2.npz
+[    448s] /home/elhussienawad/HAR/research/t4_robust/results/units/confirm/MIX__ens__BA__F1__s2.npz
+done

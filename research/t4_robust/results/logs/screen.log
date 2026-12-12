@@ -1,0 +1,181 @@
+PREREG sha256 02bd3255cc261837ba61864625c0c842f3d18fa5aa988cc63a2ad8b5213f8795
+146 units, 7 jobs x 2 threads
+[     86s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__svm__AB__full__s0.npz
+[    152s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E6__sub__BA__F3__s0.npz
+[    169s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E6__sub__AB__F3__s0.npz
+[    237s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__svm__BA__full__s0.npz
+[    243s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E6__sub__BA__F1__s0.npz
+[    247s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E6__sub__AB__F1__s0.npz
+[    287s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__xgb__AB__full__s0.npz
+[    296s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__xgb__BA__full__s0.npz
+[    397s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__AB__full__s0.npz
+[    418s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__BA__full__s0.npz
+[    421s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__AB__full__s0.npz
+[    443s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__BA__full__s0.npz
+[    445s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__svm__AB__full__s0.npz
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[    545s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__svm__BA__full__s0.npz
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[    555s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__xgb__AB__full__s0.npz
+[    558s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__xgb__BA__full__s0.npz
+[    635s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__svm__BA__full__s0.npz
+[    642s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__svm__AB__full__s0.npz
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[    739s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__xgb__AB__full__s0.npz
+[    740s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__AB__full__s0.npz
+[    751s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__xgb__BA__full__s0.npz
+[    763s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E6__sub__BA__full__s0.npz
+[    795s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E6__sub__AB__full__s0.npz
+[    798s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__AB__full__s0.npz
+[    801s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__BA__full__s0.npz
+[    882s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__xgb__AB__full__s0.npz
+[    897s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__BA__full__s0.npz
+[    899s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__svm__AB__full__s0.npz
+[    905s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__svm__BA__full__s0.npz
+[    909s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__xgb__BA__full__s0.npz
+[    983s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__BA__full__s0.npz
+[    990s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__AB__full__s0.npz
+[   1032s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__AB__full__s0.npz
+[   1044s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__BA__full__s0.npz
+[   1058s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__AB__full__s0.npz
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[   1096s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__AB__full__s0.npz
+[   1099s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__BA__full__s0.npz
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[   1129s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__BA__full__s0.npz
+[   1133s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__svm__AB__full__s0.npz
+[   1170s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__svm__BA__full__s0.npz
+[   1179s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__xgb__AB__full__s0.npz
+[   1188s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__xgb__BA__full__s0.npz
+[   1209s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__svm__AB__F3__s0.npz
+[   1208s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__svm__AB__F1__s0.npz
+[   1225s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__svm__BA__F1__s0.npz
+[   1236s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__svm__BA__F3__s0.npz
+[   1245s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__BA__full__s0.npz
+[   1251s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__AB__full__s0.npz
+[   1271s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__AB__full__s0.npz
+[   1277s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__BA__full__s0.npz
+[   1291s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__xgb__AB__F1__s0.npz
+[   1292s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__xgb__AB__F3__s0.npz
+[   1308s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__xgb__BA__F3__s0.npz
+[   1313s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/R0__xgb__BA__F1__s0.npz
+[   1313s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__AB__F1__s0.npz
+[   1326s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__AB__F2__s0.npz
+[   1331s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__AB__F3__s0.npz
+[   1340s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__BA__F2__s0.npz
+[   1351s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__BA__F1__s0.npz
+[   1361s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__svm__BA__F3__s0.npz
+[   1416s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__svm__AB__F1__s0.npz
+[   1426s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__AB__F2__s0.npz
+[   1437s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__AB__F1__s0.npz
+[   1438s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__AB__F3__s0.npz
+[   1446s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__BA__F2__s0.npz
+[   1450s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__BA__F1__s0.npz
+[   1460s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1__xgb__BA__F3__s0.npz
+[   1461s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__svm__AB__F3__s0.npz
+[   1468s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__svm__BA__F1__s0.npz
+[   1475s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__svm__BA__F3__s0.npz
+[   1509s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__svm__AB__F1__s0.npz
+[   1513s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__svm__AB__F3__s0.npz
+[   1523s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__xgb__AB__F1__s0.npz
+[   1524s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__svm__BA__F1__s0.npz
+[   1543s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__xgb__AB__F3__s0.npz
+[   1546s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__xgb__BA__F1__s0.npz
+[   1553s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__svm__BA__F3__s0.npz
+[   1557s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E2__xgb__BA__F3__s0.npz
+[   1595s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__AB__F3__s0.npz
+[   1596s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__AB__F1__s0.npz
+[   1600s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__xgb__AB__F1__s0.npz
+[   1605s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__xgb__AB__F3__s0.npz
+[   1613s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__xgb__BA__F1__s0.npz
+[   1619s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3__xgb__BA__F3__s0.npz
+[   1628s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__AB__F4__s0.npz
+[   1631s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__BA__F3__s0.npz
+[   1645s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__BA__F1__s0.npz
+[   1680s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__svm__BA__F4__s0.npz
+[   1722s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__AB__F1__s0.npz
+[   1723s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__AB__F3__s0.npz
+[   1742s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__BA__F3__s0.npz
+[   1740s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__svm__AB__F1__s0.npz
+[   1750s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__BA__F1__s0.npz
+[   1754s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__svm__AB__F3__s0.npz
+[   1756s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__AB__F4__s0.npz
+[   1777s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__svm__BA__F3__s0.npz
+[   1777s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__svm__BA__F1__s0.npz
+[   1780s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4__xgb__BA__F4__s0.npz
+[   1826s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__xgb__AB__F3__s0.npz
+[   1825s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__xgb__BA__F3__s0.npz
+[   1826s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__xgb__AB__F1__s0.npz
+[   1833s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__AB__F3__s0.npz
+[   1833s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__AB__F2__s0.npz
+[   1839s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__AB__F1__s0.npz
+[   1843s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E5__xgb__BA__F1__s0.npz
+[   1877s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__BA__F2__s0.npz
+[   1878s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__BA__F3__s0.npz
+[   1887s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__svm__BA__F1__s0.npz
+[   1941s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__AB__F2__s0.npz
+[   1945s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__AB__F3__s0.npz
+[   1949s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__AB__F1__s0.npz
+[   1961s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__BA__F1__s0.npz
+[   1964s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__AB__F1__s0.npz
+[   1978s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__BA__F2__s0.npz
+[   1980s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1r__xgb__BA__F3__s0.npz
+[   1992s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__AB__F2__s0.npz
+[   1998s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__AB__F3__s0.npz
+[   2006s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__BA__F2__s0.npz
+[   2013s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__BA__F1__s0.npz
+[   2015s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__svm__BA__F3__s0.npz
+[   2067s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__svm__AB__F1__s0.npz
+[   2086s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__AB__F2__s0.npz
+[   2100s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__AB__F1__s0.npz
+[   2105s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__svm__AB__F3__s0.npz
+[   2113s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__BA__F2__s0.npz
+[   2114s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__AB__F3__s0.npz
+[   2126s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__BA__F1__s0.npz
+[   2127s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E1g__xgb__BA__F3__s0.npz
+[   2132s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__svm__BA__F1__s0.npz
+[   2133s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__svm__BA__F3__s0.npz
+[   2173s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__AB__F3__s0.npz
+[   2182s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__AB__F1__s0.npz
+[   2184s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__AB__F4__s0.npz
+[   2186s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__xgb__AB__F3__s0.npz
+[   2189s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__xgb__AB__F1__s0.npz
+[   2197s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__xgb__BA__F3__s0.npz
+[   2199s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E3m__xgb__BA__F1__s0.npz
+[   2217s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__BA__F3__s0.npz
+[   2226s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__BA__F1__s0.npz
+[   2234s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__svm__BA__F4__s0.npz
+[   2291s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__AB__F3__s0.npz
+[   2297s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__AB__F1__s0.npz
+[   2298s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__AB__F4__s0.npz
+[   2309s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__BA__F1__s0.npz
+[   2313s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__BA__F3__s0.npz
+[   2316s] /home/elhussienawad/HAR/research/t4_robust/results/units/screen/E4m__xgb__BA__F4__s0.npz
+done

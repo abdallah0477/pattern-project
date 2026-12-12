@@ -1,0 +1,35 @@
+# HAR inference HTTP API (FastAPI + uvicorn). One model per image, chosen at build time.
+# Build:  docker build -f Dockerfile.api -t har-api .                                   (robust T4 model)
+#         docker build -f Dockerfile.api --build-arg MODEL_FILE=model.pkl -t har-api-base .  (base T3 model)
+# Run:    docker run --rm -p 8000:8000 har-api      -> http://localhost:8000/docs
+FROM python:3.12-slim
+
+ARG MODEL_FILE=model_robust.pkl
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    OMP_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    HAR_MODEL=/app/models/${MODEL_FILE}
+
+WORKDIR /app
+
+# xgboost-cpu is the same library as xgboost without the ~300 MB CUDA/NCCL dependency
+COPY requirements.txt requirements-api.txt ./
+RUN grep -v '^xgboost' requirements.txt > /tmp/req.txt \
+ && pip install -r /tmp/req.txt xgboost-cpu==3.4.1 $(grep -E '^(fastapi|uvicorn|python-multipart)==' requirements-api.txt) \
+ && rm /tmp/req.txt \
+ && useradd --system --no-create-home har
+
+COPY src/ src/
+COPY api/ api/
+COPY infer.py .
+COPY models/${MODEL_FILE} models/${MODEL_FILE}
+
+USER har
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+CMD ["uvicorn", "api.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]

@@ -1,0 +1,624 @@
+18 units
+[   337s] AB F1 s0 336s
+[   618s] AB F3 s0 281s
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[   907s] BA F1 s0 288s
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[  1207s] BA F3 s0 300s
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:66: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(V, 1, keepdims=True)
+/home/elhussienawad/HAR/research/t4_robust/prep.py:67: RuntimeWarning: All-NaN slice encountered
+  mad = 1.4826 * np.nanmedian(np.abs(V - med), 1, keepdims=True)
+[  1520s] BA None s2 1518s
+[  1522s] AB F1 s1 315s
+[  1525s] BA None s0 1524s
+[  1554s] BA None s1 1552s
+[  1720s] AB None s0 1719s
+[  1724s] AB None s1 1723s
+[  1728s] AB None s2 1727s
+[  1759s] BA F3 s1 234s
+[  1773s] AB F3 s1 253s
+[  1786s] BA F1 s1 263s
+[  1829s] AB F1 s2 275s
+[  1928s] BA F3 s2 200s
+[  1945s] AB F3 s2 225s
+[  1950s] BA F1 s2 226s
+done

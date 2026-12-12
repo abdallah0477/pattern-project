@@ -1,0 +1,302 @@
+<title>HAR project progress</title>
+<meta name="claude:search" content="A progress report for a robust human activity recognition project. It covers preprocessing, feature selection, data augmentation, hyperparameter tuning and a model leaderboard, with a scatter chart of clean accuracy against worst-case stress accuracy. Reads like a research status report with tables and one chart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research status report to scan
+   IDEA an annual-report page: finding first, then the evidence by stage
+   PICTURE scatter of every confirmed model, clean accuracy vs stress p5, ADOPT zone shaded
+   COLOUR white, black ink, vermilion for the winner and the ADOPT zone
+   TYPE Sofia Sans Condensed 800 + Instrument Sans
+   LAYOUT laptop: title + key figures left, chart right; then full-width sections. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141414,#f2ece8);--mute:light-dark(#5d5d5d,#b3a9a3);--rule:light-dark(#e3e3e3,#33292500);--line:light-dark(#dedede,#3a302b);--acc:light-dark(#e8401a,#ff6a45);--accbg:light-dark(#fff0eb,#2a1712);--panel:light-dark(#f6f6f6,#1c1512);--good:light-dark(#1f6f4a,#5fcf98);--bad:light-dark(#8a8a8a,#857a74)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px}
+h3{font-size:21px;margin:26px 0 8px}
+p{margin:8px 0;max-width:72ch}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.top{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px;margin-top:22px}
+.kpi{border-top:2px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font:800 clamp(30px,4vw,40px)/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.hi{border-color:var(--acc)}.kpi.hi b{color:var(--acc)}
+.fig{position:relative;min-height:400px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+.sec{border-top:1px solid var(--line)}
+.sub{color:var(--mute);margin-bottom:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 4px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.win td{background:var(--accbg)}
+tr.win td:first-child{box-shadow:inset 3px 0 var(--acc)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.ADOPT{background:var(--acc);color:#fff}.EQUIV{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.WORSE{color:var(--bad);border:1px solid var(--line)}.REF{background:var(--ink);color:var(--bg)}
+.two{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:12px 0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font:800 22px/1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+.steps b{display:block}
+.steps small{color:var(--mute);font-size:14px}
+.no{color:var(--mute)}
+.note{background:var(--panel);padding:14px 16px;border-radius:4px;font-size:15px}
+.heat td{text-align:center;font-variant-numeric:tabular-nums;font-size:14px;padding:6px 4px}
+.heat td.h{text-align:left;color:var(--mute);font-size:13px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:14px}
+.timeline div{border-top:3px solid var(--ink);padding:8px 12px 8px 0;font-size:14px}
+.timeline div.now{border-color:var(--acc)}
+.timeline b{display:block;font-size:15px}
+.todo li{margin:6px 0}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{min-height:330px}}
+</style>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>A three-model soft vote is the deployed model</h1>
+    <p class="lead">Two RBF-SVMs plus XGBoost passed the pre-registered ADOPT rule on 3 of 3 seeds. The model is packaged in Docker and tested.</p>
+    <div class="kpis">
+      <div class="kpi"><b>97.98%</b><span>clean, unseen device</span></div>
+      <div class="kpi"><b>95.55%</b><span>mean over 13 stress tests</span></div>
+      <div class="kpi hi"><b>87.94%</b><span>stress p5 (SVM alone: 86.80)</span></div>
+      <div class="kpi"><b>94.28%</b><span>held-out noise types</span></div>
+      <div class="kpi"><b>4.3 ms</b><span>per row, 1 thread</span></div>
+    </div>
+    <div class="timeline">
+      <div><b>T1 · EDA</b>Device shift, noise leak found</div>
+      <div><b>T2 · Preprocessing</b>Pipeline fixed 8 Dec</div>
+      <div><b>T3 · Models</b>HGB, SVM, XGB tuned</div>
+      <div><b>T3 · Ensembles</b>~300 configs screened</div>
+      <div class="now"><b>Now</b>Docker done; chi² tested</div>
+    </div>
+  </div>
+  <div>
+    <div class="fig" id="sc"></div>
+    <p class="cap">Every model confirmed on 3 seeds × 10 stress seeds. Shaded band: p5 at least 1 point above the SVM reference, which the ADOPT rule requires. LR (96.58 / 78.96) is off the chart.</p>
+  </div>
+</div></header>
+
+<section class="band sec"><div class="wrap">
+  <h2>Preprocessing: cancel the device, drop the leak</h2>
+  <p class="sub">Chosen with leave-one-device-out testing (train on A, test on B, and the reverse). Random K-fold was never used for decisions.</p>
+  <div class="two">
+    <div>
+      <ol class="steps">
+        <li><div><b>Drop columns 65–265</b><small>201 columns of injected noise whose level grows with the class. It predicts the label at 98% on its own, so it is a shortcut that won't hold on a new device.</small></div></li>
+        <li><div><b>Per-row standardisation in windows of 20 columns</b><small>Subtract the row median and divide by the row std inside each window. This cancels any offset or gain a device adds. Naive cross-device accuracy was 16.6%; the device classifier's AUC fell from 1.0 to 0.49.</small></div></li>
+        <li class="no" style="display:block;counter-increment:none"><div class="note"><b>What the AUC test shows.</b> A classifier was trained to tell device A rows from device B rows. AUC (area under the ROC curve) measures how well it separates them: 1.0 is perfect separation and 0.5 is a coin flip. On raw features it scored 1.0, because every row carried a device fingerprint (the −12.5 offset on columns 15–135). After per-row standardisation it scored 0.49, so the features no longer reveal the device and the model has to rely on the activity. Here an AUC near 0.5 is the good result.</div></li>
+        <li><div><b>StandardScaler, then clip to ±10</b><small>The SVMs clip harder, to ±2 (see tuning).</small></div></li>
+        <li><div><b>NaN and inf guard</b><small>Bad cells are skipped in the window statistics, then set to the training mean.</small></div></li>
+        <li><div><b>Keep all 360 remaining features</b><small>No selection, no projection (below).</small></div></li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Window width (HGB)</h3>
+      <div class="scroll"><table>
+        <tr><th>Width</th><th class="n">Clean</th><th class="n">Stress mean</th><th class="n">Stress worst</th></tr>
+        <tr><td>10</td><td class="n">97.71</td><td class="n">97.06</td><td class="n">61.88</td></tr>
+        <tr class="win"><td>20 (chosen)</td><td class="n">97.96</td><td class="n">97.23</td><td class="n">68.73</td></tr>
+        <tr><td>30</td><td class="n">98.03</td><td class="n">96.97</td><td class="n">49.28</td></tr>
+        <tr><td>40</td><td class="n">98.06</td><td class="n">96.73</td><td class="n">18.78</td></tr>
+      </table></div>
+      <h3>Rejected alternatives</h3>
+      <div class="scroll"><table>
+        <tr><th>Option</th><th>Result</th></tr>
+        <tr><td>Keep noisy columns</td><td>98.8 clean, but 56% once the noise is equalised</td></tr>
+        <tr><td>MAD or IQR spread</td><td>Significantly worse clean (p &lt; 0.01)</td></tr>
+        <tr><td>Remove outliers (IsolationForest)</td><td>Never helps (1%: 97.86, 5%: 97.68)</td></tr>
+        <tr><td>Clip raw values first</td><td>78.8%: it clips the other device's offset block</td></tr>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Feature extraction: none needed, selection didn't help</h2>
+  <p class="sub">The 561 features come precomputed with the data. The work went into choosing which to keep and how to normalise them.</p>
+  <div class="two">
+    <div class="scroll"><table>
+      <tr><th>Tried (inside each fold)</th><th>Outcome</th></tr>
+      <tr><td>ANOVA-F, mutual information, k = 30–200</td><td>Often worse than random columns: they pick near-duplicates</td></tr>
+      <tr><td>L1-logistic, k = 150</td><td>Ties all 360 (97.96, p = 1.0) but isn't faster. Not adopted</td></tr>
+      <tr><td>mRMR</td><td>No gain over all 360</td></tr>
+      <tr><td>PCA alone (10–100 components)</td><td>Worse: 92.2–95.6</td></tr>
+      <tr><td>PCA or LDA appended</td><td>Neutral or worse</td></tr>
+    </table></div>
+    <div class="note">
+      <b>Sanity check.</b> Training on shuffled labels gives 15–20%, which is chance (16.7%; largest class 19.5%), so the pipeline doesn't leak.
+      <p>An inner CV that leaves augmented copies on both sides inflates accuracy to 98.95%. The grouped split gives 97.86%, which matches the true cross-device result.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Augmentation: more noise buys worst-case accuracy</h2>
+  <p class="sub">Training only. Each copy gets random gains (0.67–1.5) and offsets (±2 std) on 1–3 column groups, plus Gaussian noise.</p>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">HGB, 3 seeds</h3>
+      <div class="scroll"><table>
+        <tr><th>Recipe</th><th class="n">Clean</th><th class="n">Stress mean</th><th class="n">p5</th></tr>
+        <tr><td>base: 2 copies, noise 0.05</td><td class="n">97.93</td><td class="n">94.36</td><td class="n">78.34</td></tr>
+        <tr><td>noise 0.2</td><td class="n">98.04</td><td class="n">94.90</td><td class="n">82.26</td></tr>
+        <tr class="win"><td>mix0.5: base + 1 copy at noise 0.5</td><td class="n">97.96</td><td class="n">95.18</td><td class="n">84.70</td></tr>
+        <tr><td>mix1.0: base + 1 copy at noise 1.0</td><td class="n">97.79</td><td class="n">95.04</td><td class="n">86.17</td></tr>
+      </table></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">RBF-SVM</h3>
+      <div class="scroll"><table>
+        <tr><th>Recipe</th><th class="n">Clean</th><th class="n">p5</th><th>Use</th></tr>
+        <tr><td>base</td><td class="n">97.92</td><td class="n">83.05</td><td>—</td></tr>
+        <tr><td>mix0.3</td><td class="n">97.89</td><td class="n">85.79</td><td>—</td></tr>
+        <tr class="win"><td>mix0.5</td><td class="n">97.75</td><td class="n">87.26</td><td>Main SVM</td></tr>
+        <tr><td>mix1.0</td><td class="n">97.60</td><td class="n">87.12</td><td>—</td></tr>
+        <tr class="win"><td>noise1.0 (both copies)</td><td class="n">97.61</td><td class="n">87.68</td><td>Noise specialist</td></tr>
+      </table></div>
+      <p class="cap">SVM rows: stage D screen at C 2¹, γ 2⁻⁷·⁵. The noise specialist is worse alone but adds the last point of p5 in the ensemble.</p>
+    </div>
+  </div>
+  <p>It's allowed: the brief permits synthetic training data (FAQ 2, §2.1), and augmentation happens inside every CV fold, so test rows never feed it.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Leaderboard: ensembles win on robustness, not on clean accuracy</h2>
+  <p class="sub">Confirmed on 3 outer seeds × 10 stress seeds, both directions. Verdicts are against SVM_REF on the same seed. ADOPT needs clean accuracy no worse, stress mean no lower, and p5 at least 1 point higher.</p>
+  <div class="scroll"><table>
+    <tr><th>Model</th><th class="n">Clean</th><th class="n">Stress</th><th class="n">p5</th><th class="n">Held-out</th><th class="n">ms</th><th>Verdict</th></tr>
+    <tr class="win"><td>Soft vote: SVM + XGB + SVM noise1.0 <b>(deployed)</b></td><td class="n">97.98</td><td class="n">95.55</td><td class="n">87.94</td><td class="n">94.28</td><td class="n">1.8</td><td><span class="tag ADOPT">ADOPT ×3</span></td></tr>
+    <tr><td>Soft vote: SVM + HGB + XGB + SVM noise1.0</td><td class="n">98.03</td><td class="n">95.59</td><td class="n">87.90</td><td class="n">94.30</td><td class="n">7.2</td><td><span class="tag ADOPT">ADOPT ×3</span></td></tr>
+    <tr><td>Soft vote: SVM + XGB(colsample 0.3) + SVM noise1.0</td><td class="n">98.03</td><td class="n">95.60</td><td class="n">87.84</td><td class="n">94.36</td><td class="n">1.6</td><td><span class="tag ADOPT">ADOPT ×3</span></td></tr>
+    <tr><td>Stack: 3 SVMs + HGB + XGB (highest clean)</td><td class="n">98.23</td><td class="n">96.04</td><td class="n">87.44</td><td class="n">94.87</td><td class="n">6.9</td><td><span class="tag EQUIV">EQUIV*</span></td></tr>
+    <tr><td>Stack: SVM + HGB + XGB</td><td class="n">98.17</td><td class="n">95.94</td><td class="n">87.29</td><td class="n">94.78</td><td class="n">6.1</td><td><span class="tag EQUIV">EQUIV</span></td></tr>
+    <tr><td>Stack: SVM + XGB</td><td class="n">98.16</td><td class="n">95.90</td><td class="n">87.24</td><td class="n">94.74</td><td class="n">0.9</td><td><span class="tag EQUIV">EQUIV</span></td></tr>
+    <tr><td>Soft vote: SVM + HGB</td><td class="n">98.14</td><td class="n">95.61</td><td class="n">87.02</td><td class="n">94.29</td><td class="n">5.5</td><td><span class="tag EQUIV">EQUIV</span></td></tr>
+    <tr><td>SVM_REF: RBF, C 2³, γ 2⁻⁸, clip ±2, mix0.5</td><td class="n">97.91</td><td class="n">95.03</td><td class="n">86.80</td><td class="n">93.52</td><td class="n">0.5</td><td><span class="tag REF">reference</span></td></tr>
+    <tr><td>XGBoost, depth 4, 500 trees</td><td class="n">97.98</td><td class="n">95.19</td><td class="n">84.29</td><td class="n">94.03</td><td class="n">0.5</td><td><span class="tag WORSE">WORSE</span></td></tr>
+    <tr><td>HGB (tuned)</td><td class="n">97.97</td><td class="n">95.23</td><td class="n">84.78</td><td class="n">94.05</td><td class="n">5.0</td><td><span class="tag WORSE">WORSE</span></td></tr>
+    <tr><td>SVM noise1.0 alone</td><td class="n">97.61</td><td class="n">94.62</td><td class="n">87.68</td><td class="n">93.18</td><td class="n">0.5</td><td><span class="tag WORSE">WORSE</span></td></tr>
+    <tr><td>Logistic regression</td><td class="n">96.58</td><td class="n">92.01</td><td class="n">78.96</td><td class="n">90.20</td><td class="n">0.3</td><td><span class="tag WORSE">WORSE</span></td></tr>
+  </table></div>
+  <p class="cap">ms = per-fold latency per row. The deployed A+B model runs at 4.3 ms because the full-data SVMs have about twice as many support vectors. EQUIV* means clean accuracy is significantly better, but p5 misses the +1 bar.</p>
+  <p><b>Honest reading:</b> the gains are small (clean +0.1 to +0.3, p5 +0.5 to +1.1). The ADOPT margin is thin, at about +0.1 above the bar. Sitting vs Standing causes about 95% of all errors for every model.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Hyperparameter tuning: small γ, hard clipping, shallow trees</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">RBF-SVM: stress p5 over C and γ (clip ±2, mix0.5)</h3>
+      <div class="scroll"><table class="heat" id="heat"></table></div>
+      <p class="cap">Larger γ gives higher p5. γ 2⁻⁷ collapses to about 82. C barely matters. Chosen: C 2³, γ 2⁻⁸.</p>
+      <h3>Input squashing for the SVM (averaged over 3 settings)</h3>
+      <div class="scroll"><table>
+        <tr><th>Squash</th><th class="n">Clean</th><th class="n">p5</th></tr>
+        <tr><td>clip ±10</td><td class="n">97.43</td><td class="n">77.43</td></tr>
+        <tr><td>clip ±5</td><td class="n">97.43</td><td class="n">82.25</td></tr>
+        <tr><td>clip ±3</td><td class="n">97.49</td><td class="n">85.37</td></tr>
+        <tr><td>tanh 2</td><td class="n">97.34</td><td class="n">85.34</td></tr>
+        <tr class="win"><td>clip ±2 (later stage)</td><td class="n">97.89</td><td class="n">86.93</td></tr>
+      </table></div>
+      <p class="cap">Search path: a wide grid (A) → a fine grid (B) → squash type (C1) → clip ±3 / ±2 / ±1.5 (C2–C4) → variants (D: class weights, virtual SVs, sit/stand specialist, Nyström). Nothing in D beat mix0.5.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">HGB: staged search, 356 candidates</h3>
+      <ol class="steps">
+        <li><div><b>Trees and early stopping</b><small>No early stopping. 100 trees ties the 300-tree baseline at 40% lower latency.</small></div></li>
+        <li><div><b>Learning rate 0.2</b><small>Same accuracy with half the trees.</small></div></li>
+        <li><div><b>7 leaves, depth 4</b><small>Shallow trees: ADOPT, with p5 +1.5.</small></div></li>
+        <li><div><b>min_samples_leaf 100, no L2</b></div></li>
+        <li><div><b>max_features 0.3, 250 trees</b><small>Column sampling gave the best p5 (78.1 vs 75.5).</small></div></li>
+      </ol>
+      <h3>XGBoost sweeps (selected by inner J)</h3>
+      <div class="scroll"><table>
+        <tr><th>Sweep</th><th>Finding</th></tr>
+        <tr><td>X1 depth and leaves</td><td>Depth 3–4 at 500 trees is best; depth 8 is worst</td></tr>
+        <tr><td>X2 learning rate × trees</td><td>Smaller learning rates need 2× the trees for nothing</td></tr>
+        <tr><td>X3 row and column sampling</td><td>colsample 0.3 is a little more robust; confirmed as a tie</td></tr>
+        <tr><td>X4 regularisation</td><td>Every regulariser underfits; max_bin 32 is a free saving</td></tr>
+        <tr><td>X5 dart, gblinear</td><td>No gain; gblinear is far worse</td></tr>
+      </table></div>
+      <h3>Other kernels</h3>
+      <div class="scroll"><table>
+        <tr><th>Kernel</th><th class="n">Clean</th><th class="n">p5</th><th>Verdict</th></tr>
+        <tr><td>RBF (reference, screen)</td><td class="n">97.89</td><td class="n">86.93</td><td><span class="tag REF">ref</span></td></tr>
+        <tr><td>Chi² (48-setting grid, today)</td><td class="n">97.74</td><td class="n">87.03</td><td><span class="tag EQUIV">EQUIV</span></td></tr>
+        <tr><td>Laplacian (L1)</td><td class="n">97.68</td><td class="n">85.99</td><td><span class="tag EQUIV">EQUIV</span></td></tr>
+      </table></div>
+      <p class="cap">Chi² ties RBF (McNemar p = 0.18) and γ ≥ 2⁻⁵ collapses under stress. RBF stays.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap two">
+  <div>
+    <h2>Evaluation protocol</h2>
+    <p><b>Outer:</b> leave one device out (A→B, B→A). <b>Inner:</b> stratified 5-fold on the training device's original rows, with augmentation inside each fold. Every weight, calibrator and hyperparameter is chosen on inner out-of-fold scores, using J = 0.5 · clean + 0.5 · stress mean.</p>
+    <p><b>Stress:</b> 13 scenarios: gain, offset, noise 0.1–1.0, spikes and missing cells or windows. <b>Held-out:</b> Laplace, Student-t and partial noise, never used for any choice.</p>
+  </div>
+  <div>
+    <h2>Still open</h2>
+    <ul class="todo">
+      <li>Commit the chi² code and write-up (score cache stays out of git)</li>
+      <li>Push the deployment commit (5605bd2 is local only)</li>
+      <li>MLP experiment: deferred, mainly of value for the report</li>
+      <li>Optional Hugging Face Space for the bonus</li>
+    </ul>
+  </div>
+</div></section>
+
+<script>
+{
+const pts=[
+ ["SVM_REF",97.91,86.80,"REF"],["HGB",97.97,84.78,"WORSE"],["XGB d4",97.98,84.29,"WORSE"],["XGB cs0.3",97.97,85.12,"WORSE"],
+ ["SVM noise1.0",97.61,87.68,"WORSE"],["SVM+HGB soft",98.14,87.02,"EQUIV"],["Stack SVM+XGB",98.16,87.24,"EQUIV"],
+ ["Stack SVM+HGB+XGB",98.17,87.29,"EQUIV"],["Stack 5 models",98.23,87.44,"EQUIV"],["+HGB, ADOPT",98.03,87.90,"ADOPT"],
+ ["cs0.3, ADOPT",98.03,87.84,"ADOPT"],["Deployed",97.98,87.94,"WIN"],["SVM+HGB+SVMn1",98.09,87.80,"EQUIV"]];
+const lab=new Set(["SVM_REF","HGB","XGB d4","SVM noise1.0","Stack 5 models","Deployed","Stack SVM+XGB"]);
+const s=document.getElementById("sc");
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,m={l:48,r:18,t:16,b:44};
+ const x0=97.5,x1=98.3,y0=84,y1=88.4;
+ const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>m.t+(y1-v)/(y1-y0)*(H-m.t-m.b);
+ let g="";
+ g+=`<rect x="${m.l}" y="${Y(y1)}" width="${W-m.l-m.r}" height="${Y(87.8)-Y(y1)}" fill="var(--accbg)"/>`;
+ g+=`<text x="${m.l+8}" y="${Y(y1)+18}" fill="var(--acc)">ADOPT zone: p5 ≥ 87.8</text>`;
+ const xs=W<520?[97.6,97.8,98.0,98.2]:[97.5,97.6,97.7,97.8,97.9,98.0,98.1,98.2,98.3];
+ xs.forEach(v=>{g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v.toFixed(1)}</text>`});
+ [84,85,86,87,88].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`});
+ g+=`<text x="${W-m.r}" y="${H-6}" text-anchor="end" fill="var(--mute)">clean accuracy, % →</text>`;
+ g+=`<text transform="translate(13 ${(H-m.b)/2+m.t}) rotate(-90)" text-anchor="middle" fill="var(--mute)">stress p5, %</text>`;
+ pts.forEach(([n,cx,cy,v])=>{
+  const px=X(cx),py=Y(cy);
+  const f=v==="WIN"?"var(--acc)":v==="ADOPT"?"var(--acc)":v==="REF"?"var(--ink)":v==="EQUIV"?"var(--mute)":"var(--bg)";
+  const st=v==="WORSE"?"var(--bad)":v==="ADOPT"?"var(--acc)":"none";
+  const r=v==="WIN"?8:5.5;
+  g+=`<circle cx="${px}" cy="${py}" r="${r}" fill="${v==="ADOPT"?"var(--bg)":f}" stroke="${v==="ADOPT"?"var(--acc)":st}" stroke-width="2"/>`;
+  if(lab.has(n)){const left=px>W*0.7;g+=`<text x="${px+(left?-10:10)}" y="${py+4}" text-anchor="${left?"end":"start"}" ${v==="WIN"?'style="font-weight:600" fill="var(--acc)"':""}>${n}</text>`}
+ });
+ s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Clean accuracy versus stress p5 for confirmed models">${g}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const gs=["-9.5","-9","-8.5","-8"],cs=[3,4,5,6,7,8];
+const p5={3:[85.59,86.05,86.66,86.93],4:[85.38,85.99,86.53,86.73],5:[85.15,85.75,86.37,86.74],6:[85.05,85.73,86.18,86.55],7:[85.07,85.50,86.04,86.49],8:[84.68,85.40,86.04,86.49]};
+let h=`<tr><td class="h">log₂C \\ log₂γ</td>${gs.map(g=>`<td class="h" style="text-align:center">${g}</td>`).join("")}</tr>`;
+cs.forEach(c=>{h+=`<tr><td class="h">${c}</td>${p5[c].map((v,i)=>{const t=(v-84.6)/(86.95-84.6);const sel=c===3&&i===3;return `<td style="background:color-mix(in srgb,var(--acc) ${Math.round(t*70)}%,var(--bg));${t>0.6?"color:#fff;":""}${sel?"outline:2px solid var(--ink);outline-offset:-2px;font-weight:600":""}">${v.toFixed(1)}</td>`}).join("")}</tr>`});
+document.getElementById("heat").innerHTML=h;
+}
+</script>

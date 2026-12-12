@@ -72,3 +72,10 @@ def get(name):
 
 # X3 winners on inner J (beat xgb_d4_n500 96.22): confirm on outer seeds 0,1,2
 B["confirm_xgb3"] = [m for m in B["xgb3"] if m.name in ("xgb_d4_csn0.1", "xgb_d4_cst0.3")]
+
+# C1 chi-squared kernel SVM: exp(-gamma * sum (x-y)^2/(x+y)) on the clipped input shifted by +clip (chi2 needs x >= 0).
+# One chi2 distance matrix per fold, a (C, gamma) grid of SVMs on it. gamma grid spans gamma * median chi2 distance
+# from ~0.2 to ~7 (median ~117 at clip 2, ~81 at clip 3; the RBF reference sits at gamma * median sq. dist ~1.7).
+CHI2_GRID = [(lc, lg) for lc in (1, 3, 5, 7) for lg in (-9, -8, -7, -6, -5, -4)]
+B["chi2"] = [Member(f"chi2svm_clip{c:g}", "chi2svm", clip=c, grid=CHI2_GRID) for c in (2, 3)]
+B["chi2_ref"] = [m for m in B["refs"] if m.name == "svm_C3_g-8_clip2_mix0.5"]

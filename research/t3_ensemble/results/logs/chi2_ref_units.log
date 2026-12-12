@@ -1,0 +1,12 @@
+15:06:14 A->B s0 inner1 ['svm_C3_g-8_clip2_mix0.5'] 11s
+15:06:14 A->B s0 inner0 ['svm_C3_g-8_clip2_mix0.5'] 11s
+15:06:14 A->B s0 inner2 ['svm_C3_g-8_clip2_mix0.5'] 11s
+15:06:26 A->B s0 inner3 ['svm_C3_g-8_clip2_mix0.5'] 12s
+15:06:26 A->B s0 inner4 ['svm_C3_g-8_clip2_mix0.5'] 12s
+15:06:33 A->B s0 outer ['svm_C3_g-8_clip2_mix0.5'] 30s
+15:06:34 B->A s0 inner0 ['svm_C3_g-8_clip2_mix0.5'] 8s
+15:06:35 B->A s0 inner1 ['svm_C3_g-8_clip2_mix0.5'] 9s
+15:06:43 B->A s0 outer ['svm_C3_g-8_clip2_mix0.5'] 29s
+15:06:44 B->A s0 inner3 ['svm_C3_g-8_clip2_mix0.5'] 10s
+15:06:44 B->A s0 inner2 ['svm_C3_g-8_clip2_mix0.5'] 12s
+15:06:45 B->A s0 inner4 ['svm_C3_g-8_clip2_mix0.5'] 10s

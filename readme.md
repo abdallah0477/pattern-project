@@ -33,13 +33,40 @@ docker build -t har .
 mkdir -p out
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/data:/data:ro" -v "$PWD/out:/out" har /data
 # -> out/results.txt, out/time.txt
+
+# the robust T4 model has its own image
+docker build -f Dockerfile.robust -t har-robust .
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/data:/data:ro" -v "$PWD/out:/out" har-robust /data
 ```
 
 `--user` makes the output files belong to you instead of root (Linux/WSL; leave it out on Windows PowerShell).
 Create `out/` first, so Docker doesn't create it as root.
 
-The image contains only `infer.py`, `src/` and `models/model.pkl`, on `python:3.12-slim` with the pinned
+Each image contains only `infer.py`, `src/` and its own model file (`har`: `models/model.pkl`; `har-robust`:
+`models/model_robust.pkl`), on `python:3.12-slim` with the pinned
 `requirements.txt` (using `xgboost-cpu`, the same library without the CUDA dependency).
+
+## Choosing a model
+
+Two models ship side by side. `infer.py` picks one with the environment variable `HAR_MODEL`:
+
+| `HAR_MODEL` | file | model |
+|---|---|---|
+| `base` (default) | `models/model.pkl` | T3 soft-vote ensemble: SVM + XGBoost + noise SVM (below) |
+| `robust` | `models/model_robust.pkl` | T4 ensemble: SVM + XGBoost with flag → KNN imputation and calibration augmentation (see [The robust model](#the-robust-model-t4)) |
+| a path | any `.pkl` | a model exported the same way |
+
+Locally: `HAR_MODEL=robust python infer.py data/`. In Docker, each model has its own image (`har`, `har-robust`).
+Both use the same CSV reader and the same fallbacks.
+
+### HTTP API
+
+`api/app.py` serves either model over HTTP (FastAPI): single rows, batches and CSV uploads, with optional class
+probabilities. Spec and run instructions: [`api/README.md`](api/README.md).
+
+```bash
+docker build -f Dockerfile.api -t har-api . && docker run --rm -p 8000:8000 har-api   # -> localhost:8000/docs
+```
 
 ## The model
 
@@ -91,6 +118,37 @@ python tools/export_model.py                                                  # 
 research code. It checks that the exported model gives the same label as the original on all 7,209 A+B rows and on
 2,000 stressed rows (including NaN cells), for both the single-row and batch paths.
 
+## The robust model (T4)
+
+`models/model_robust.pkl` comes from the corruption-robustness study `research/t4_robust/` (pre-registration
+`PREREG.md`). Six candidate changes were tested one at a time against a plain SVM + XGBoost ensemble. A candidate
+counted only if it improved accuracy on corruption families it had **not** been trained on (leave one corruption
+family out; a sixth family stayed sealed until the final check). Two were adopted:
+
+- **Flag → KNN impute** (`src/robust_prep.py`, `RobustPreprocessor`). Per row, a cell whose robust window score
+  ((value − window median) / MAD) falls outside the training range (0.05–99.95% quantiles, widened by 25%) is set
+  to missing, as are NaN, infinite and absurd values. Missing cells are then filled with the mean of the 10 most
+  similar training rows, measured on the cells that are present. Clean rows take a fast path.
+- **Physical calibration augmentation.** One extra training copy has per-column offsets, per-sensor gain (×0.5 to
+  ×2, applied the way gain affects each feature type) and accelerometer axis bias, plus mild noise.
+
+The model is an equal-weight average of an RBF-SVM (softmax of its one-vs-rest scores) and XGBoost (500 rounds,
+depth 4), with no tuned weights. Same-protocol comparison (train on one device, test on the other, 3 seeds; each
+family scored by a model that never saw it):
+
+| | clean | calibration | geometry | noise | missing | impulse | sealed | unseen mean |
+|---|---|---|---|---|---|---|---|---|
+| robust (`model_robust.pkl`) | 98.16 | 88.7 | 52.3 | **92.1** | **86.7** | **86.1** | 95.2 | **81.2** |
+| base (`model.pkl` recipe) | 98.09 | **89.5** | 52.6 | 88.0 | 78.3 | 81.4 | 95.1 | 78.0 |
+
+These numbers are lower than the stress numbers above because the T4 test is much harsher (unseen families only,
+higher severities, axis swaps). Neither model handles swapped or flipped axes well (geometry ≈ 52%). The base
+model has a better worst 5% (p5 25 vs 14), driven by the harshest axis swaps. Inference: about 2–3 ms per clean
+sample, about 12 ms for a sample with missing or flagged cells (KNN search).
+
+Rebuild: `python tools/export_robust.py` (fits on A+B, checks the preprocessor and predictions against the research
+code on clean and corrupted rows, writes `models/model_robust.pkl`, 46 MB, not tracked in git).
+
 ### Testing the pipeline end to end
 
 ```bash
@@ -105,10 +163,12 @@ The fake rows come from the training devices, so accuracy here only checks the p
 
 | path | content |
 |---|---|
-| `infer.py` | inference entry point |
+| `infer.py` | inference entry point (batch of CSV files) |
+| `api/` | HTTP inference API (FastAPI) and its spec |
+| `Dockerfile`, `Dockerfile.robust`, `Dockerfile.api` | images: base model, robust model, HTTP API |
 | `src/` | data loading, preprocessing, stress scenarios, inference runtime |
-| `models/` | `model.pkl` (deployed), JSON records of the final and per-fold models, `README.md` |
-| `research/` | T1–T3 studies: decisions, scripts, results, figures; `t3_ensemble/` holds the final model study |
+| `models/` | `model.pkl` (default) and `model_robust.pkl` (robust T4 model), JSON records of the final and per-fold models, `README.md` |
+| `research/` | T1–T4 studies: decisions, scripts, results, figures; `t3_ensemble/` holds the base model study, `t4_robust/` the robust model study |
 | `eda/` | exploratory notebooks |
 | `tests/`, `tests.md` | unit tests and the experiment log |
 | `tools/` | model export, fake test folder, output checker, notebook builders |

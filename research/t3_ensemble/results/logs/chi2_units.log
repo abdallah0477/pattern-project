@@ -1,0 +1,12 @@
+15:23:25 A->B s0 outer ['chi2svm_clip2', 'chi2svm_clip3'] 998s
+15:24:42 A->B s0 inner0 ['chi2svm_clip3'] 78s
+15:27:23 A->B s0 inner1 ['chi2svm_clip2', 'chi2svm_clip3'] 161s
+15:30:06 A->B s0 inner2 ['chi2svm_clip2', 'chi2svm_clip3'] 162s
+15:32:52 A->B s0 inner3 ['chi2svm_clip2', 'chi2svm_clip3'] 166s
+15:35:41 A->B s0 inner4 ['chi2svm_clip2', 'chi2svm_clip3'] 169s
+15:51:45 B->A s0 outer ['chi2svm_clip2', 'chi2svm_clip3'] 964s
+15:54:24 B->A s0 inner0 ['chi2svm_clip2', 'chi2svm_clip3'] 159s
+15:57:08 B->A s0 inner1 ['chi2svm_clip2', 'chi2svm_clip3'] 164s
+15:59:45 B->A s0 inner2 ['chi2svm_clip2', 'chi2svm_clip3'] 157s
+16:02:23 B->A s0 inner3 ['chi2svm_clip2', 'chi2svm_clip3'] 157s
+16:04:57 B->A s0 inner4 ['chi2svm_clip2', 'chi2svm_clip3'] 154s

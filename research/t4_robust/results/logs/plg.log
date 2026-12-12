@@ -1,0 +1,31 @@
+recipe reproduces pickle: True
+{
+ "recipe_reproduces_pickle": true,
+ "block_checks": {
+  "A->B_s0": {
+   "L2": true,
+   "flat": true
+  },
+  "B->A_s0": {
+   "L2": true,
+   "flat": true
+  },
+  "A->B_s1": {
+   "L2": true,
+   "flat": true
+  },
+  "B->A_s1": {
+   "L2": true,
+   "flat": true
+  },
+  "A->B_s2": {
+   "L2": true,
+   "flat": true
+  },
+  "B->A_s2": {
+   "L2": true,
+   "flat": true
+  }
+ },
+ "latency_ms": 0.37308749597286806
+}
