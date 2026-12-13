@@ -1,0 +1,12 @@
+{
+ "LG_m": {
+  "AB": {
+   "num_leaves": 15,
+   "colsample_bytree": 0.5
+  },
+  "BA": {
+   "num_leaves": 31,
+   "colsample_bytree": 0.5
+  }
+ }
+}

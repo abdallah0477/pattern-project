@@ -1,4 +1,4 @@
-"""Fit and export the robust T4 model (C_ens) to models/model_robust.pkl, and verify it. models/model.pkl is untouched.
+"""Fit and export the submitted model C_ens to models/model.pkl, and verify it.
 
 C_ens (research/t4_robust, PREREG addenda 2-3): equal-weight soft vote of
   * RBF SVM (C=8, gamma=2^-8, input clip +-2), probabilities = softmax of its one-vs-rest scores;
@@ -29,10 +29,10 @@ from t4h import COMBOS, Ens, build_train  # noqa: E402
 
 from src.data import load_device  # noqa: E402
 from src.robust_prep import RobustPreprocessor  # noqa: E402
-from src.runtime import HARModel, Identity, Softmax, SVMScorer, XGBScorer  # noqa: E402
+from src.runtime import HARModel, Identity, NumpyXGBScorer, Softmax, SVMScorer  # noqa: E402
 
 SEED = 2468
-OUT = ROOT / "models/model_robust.pkl"
+OUT = ROOT / "models/model.pkl"
 recipe, pkw, _ = COMBOS["C_ens"]
 assert pkw == {"flag": 0.25, "impute": "knn"}, pkw
 
@@ -56,7 +56,7 @@ f = ens.svm.fast
 model = HARModel(
     preps={"robust": rp},
     members=[("robust", SVMScorer(f.gamma, f.sv, f.W, f.b, ens.svm.clip), Softmax()),
-             ("robust", XGBScorer(ens.xgb.m.get_booster(), 500, None), Identity())],
+             ("robust", NumpyXGBScorer(ens.xgb.m.get_booster(), 500, None), Identity())],
     weights=[0.5, 0.5], warmup_row=XA[0],
     meta={"config": "C_ens: equal-weight SVM + XGB on E2 (calibration aug) + E3 (flag -> KNN impute)",
           "trained_on": f"devices A + B, all 7,209 labelled rows + augmentation (seed {SEED})",

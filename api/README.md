@@ -7,24 +7,23 @@ interactive version at `/docs`.
 ## Running it
 
 ```bash
-# Docker (one model per image; the robust T4 model by default)
+# Docker
 docker build -f Dockerfile.api -t har-api .
-docker build -f Dockerfile.api --build-arg MODEL_FILE=model.pkl -t har-api-base .   # base T3 model
 docker run --rm -p 8000:8000 har-api                                                  # -> http://localhost:8000/docs
 
 # Local
 pip install -r requirements-api.txt
-HAR_MODEL=robust uvicorn api.app:app --host 0.0.0.0 --port 8000
+uvicorn api.app:app --host 0.0.0.0 --port 8000
 ```
 
 | setting | meaning | default |
 |---|---|---|
-| `HAR_MODEL` | `base` (`models/model.pkl`), `robust` (`models/model_robust.pkl`) or a path to a `.pkl` | `base` locally; the baked-in file in Docker |
+| `HAR_MODEL` | path to another `.pkl` exported the same way (optional) | `models/model.pkl` (C_ens) |
 | `HAR_MAX_BATCH` | maximum rows per batch request | `10000` |
 
 The model is loaded and warmed up once at startup. The service runs one worker on one thread per request
 (prediction is CPU-bound and takes about 2–5 ms). For more throughput, run more containers or `--workers N`;
-each worker holds its own copy of the model (about 50–75 MB).
+each worker holds its own copy of the model (about 45 MB).
 
 ## Labels
 
@@ -40,7 +39,7 @@ each worker holds its own copy of the model (about 50–75 MB).
 ## Endpoints
 
 ### `GET /health`
-`200 {"status": "ok", "model": "robust"}`. Use it for liveness and readiness checks; the Docker image has a
+`200 {"status": "ok", "model": "C_ens"}`. Use it for liveness and readiness checks; the Docker image has a
 built-in HEALTHCHECK on it.
 
 ### `GET /v1/model`
@@ -87,8 +86,7 @@ If the file has several data rows, the first is used. The response is the same a
 | input | handling |
 |---|---|
 | `null`, NaN, ±inf, \|x\| ≥ 1000 | treated as a missing cell |
-| robust model: cells far outside the training range of their window | flagged as missing, then filled from the 10 nearest training rows |
-| base model: missing cells | ignored by the window standardization, then set to the training mean |
+| cells far outside the training range of their window | flagged as missing, then filled from the 10 nearest training rows |
 | a row that is under 20% present, or constant | `fallback: true`, label 5 (training-majority class), no `proba` |
 
 ## Errors
@@ -101,10 +99,10 @@ If the file has several data rows, the first is used. The response is the same a
 ## Guarantees and limits
 
 - **Same predictions as offline.** For the same model file, `/v1/predict` and `/v1/predict/batch` return exactly
-  `model.predict`'s labels. `tests/test_api.py` checks this on both models, along with missing cells, invalid
-  values, dead rows, CSV layouts and error codes. Run it with `HAR_MODEL=robust python -m pytest tests/test_api.py`.
+  `model.predict`'s labels. `tests/test_api.py` checks this, along with missing cells, invalid
+  values, dead rows, CSV layouts and error codes. Run it with `python -m pytest tests/test_api.py`.
 - **Stateless.** Nothing about a request is stored or logged beyond uvicorn's access log.
 - **No authentication or TLS.** Put the service behind a reverse proxy or gateway before exposing it outside a
   trusted network.
 - **Expected accuracy** is the offline estimate in the main readme (leave one device out). On a new device or
-  corrupted input it is lower; see the robust model section.
+  corrupted input it is lower; see "Robustness" in the main readme.

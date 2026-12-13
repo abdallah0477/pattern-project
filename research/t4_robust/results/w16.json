@@ -1,0 +1,34 @@
+{
+ "choice": "C3inv",
+ "cands": {
+  "C3inv": {
+   "pass": true,
+   "lofo": 86.7083365018475,
+   "lat": 7.018506992608309,
+   "gate": {
+    "clean": true,
+    "sit/stand": true,
+    "mean F1-F5'": true,
+    "p5": true,
+    "latency": true,
+    "leak": true,
+    "members reproduce C_ens": true
+   }
+  },
+  "C3spec": {
+   "pass": true,
+   "lofo": 85.37825903274542,
+   "lat": 6.204847508342937,
+   "gate": {
+    "clean": true,
+    "sit/stand": true,
+    "mean F1-F5'": true,
+    "p5": true,
+    "latency": true,
+    "leak": true,
+    "members reproduce C_ens": true
+   }
+  }
+ },
+ "lat_C_ens": 15.304057509638369
+}

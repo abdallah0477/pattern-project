@@ -1,4 +1,4 @@
-# Robust HAR inference image.
+# Robust HAR inference image (model: models/model.pkl, C_ens).
 # Build:  docker build -t har .
 # Run:    mkdir -p out && docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/data:/data:ro" -v "$PWD/out:/out" har /data
 #         -> out/results.txt and out/time.txt

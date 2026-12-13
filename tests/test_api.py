@@ -1,4 +1,4 @@
-"""API tests: python -m pytest tests/test_api.py  (HAR_MODEL=base|robust, default robust here).
+"""API tests: python -m pytest tests/test_api.py  (model: models/model.pkl, or HAR_MODEL=<path to .pkl>).
 
 The rows come from the training devices, so these check the plumbing (API == model.predict), not accuracy.
 """
@@ -12,7 +12,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-os.environ.setdefault("HAR_MODEL", "robust")
 
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -32,13 +31,12 @@ def client():
 
 @pytest.fixture(scope="module")
 def model():
-    path = infer.MODELS.get(os.environ["HAR_MODEL"], Path(os.environ["HAR_MODEL"]))
-    with open(path, "rb") as fh:
+    with open(infer.MODEL_PATH, "rb") as fh:
         return pickle.load(fh)
 
 
 def test_health_and_info(client):
-    assert client.get("/health").json() == {"status": "ok", "model": os.environ["HAR_MODEL"]}
+    assert client.get("/health").json() == {"status": "ok", "model": "C_ens"}
     info = client.get("/v1/model").json()
     assert info["classes"] == CLASSES and info["n_features"] == 561
 

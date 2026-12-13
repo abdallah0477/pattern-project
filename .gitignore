@@ -21,3 +21,4 @@ research/t4_robust/results/units/
 research/t4_robust/results/logs/mix2.log
 pattern_lgbm/*.pkl
 *.npz
+external_data/

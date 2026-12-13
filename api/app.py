@@ -1,9 +1,9 @@
-"""HTTP inference API for the HAR models (FastAPI).
+"""HTTP inference API for the HAR model C_ens (FastAPI).
 
-Run:   HAR_MODEL=robust uvicorn api.app:app --host 0.0.0.0 --port 8000
+Run:   uvicorn api.app:app --host 0.0.0.0 --port 8000
 Docs:  /docs (Swagger UI), /openapi.json; written spec in api/README.md.
 
-The model (HAR_MODEL = base | robust | path to a .pkl, as for infer.py) is loaded once at startup. Every row is
+The model (models/model.pkl, or the .pkl named by HAR_MODEL, as for infer.py) is loaded once at startup. Every row is
 handled on its own with the same rules as infer.py: inf / |x| >= 1e3 -> missing, missing cells are handled by the
 model's preprocessor, a row that is empty or constant gets the fallback label. Nothing about a request is stored.
 """
@@ -79,15 +79,14 @@ STATE = {}
 
 
 def load_model():
-    choice = os.environ.get("HAR_MODEL", "base")
-    path = infer.MODELS.get(choice, Path(choice))
+    path = infer.MODEL_PATH
     with open(path, "rb") as fh:
         model = pickle.load(fh)
     model.set_threads(1)
     for _ in range(20):                    # warm-up: one-off allocation / lazy-init costs
         model.predict_row(model.warmup_row)
     prep = next(iter(model.preps.values()))
-    name = choice if choice in infer.MODELS else {"model": "base", "model_robust": "robust"}.get(path.stem, path.stem)
+    name = "C_ens" if path.name == "model.pkl" else path.stem
     STATE.update(model=model, prep=prep, keep=prep.keep_, name=name, path=path)
 
 

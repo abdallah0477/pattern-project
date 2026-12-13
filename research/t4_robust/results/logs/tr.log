@@ -1,0 +1,13 @@
+PREREG sha256 9e82f26c94bb855df90ef5811534adfe3955b8d332871915bf0a4128bedb261c
+clean predictions reproduce stored confirm units (MIX2, C_ens, LGf): True
+alpha chosen: A->B s0: 0.462, B->A s0: 0.474, A->B s1: 0.462, B->A s1: 0.474, A->B s2: 0.462, B->A s2: 0.474
+
+(a) switch firing, max over units: clean 0.000 %; worst F1-F5 level F4_l4 21.088 %
+    per family max: F1 1.61 %, F2 0.00 %, F3 0.03 %, F4 21.09 %, F5 0.03 %
+Traceback (most recent call last):
+  File "/home/elhussienawad/HAR/research/t4_robust/tr.py", line 142, in <module>
+    main()
+  File "/home/elhussienawad/HAR/research/t4_robust/tr.py", line 118, in main
+    r2 = {c: np.mean([res[u]["r2"][str(c)] for u in units]) for c in range(6)}
+                      ~~~~~~~~~~~~^^^^^^^^
+KeyError: '0'

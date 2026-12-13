@@ -5,10 +5,9 @@ selected model, and writes to the current working directory:
   results.txt  one integer label 0..5 per line
   time.txt     seconds per sample (3 decimals), timed from after the CSV is loaded to after the prediction
 
-Model: environment variable HAR_MODEL (default "base"):
-  base    models/model.pkl         T3 soft-vote ensemble (SVM + XGB + noise SVM)
-  robust  models/model_robust.pkl  T4 ensemble (SVM + XGB, calibration augmentation, flag -> KNN impute)
-  or a path to a .pkl file
+Model: models/model.pkl, C_ens: equal-weight RBF-SVM + XGBoost (XGBoost trees as NumPy arrays) on per-row window
+standardized features, trained with calibration augmentation, with outlier flag -> KNN imputation at test time.
+The environment variable HAR_MODEL may name another .pkl exported the same way (optional).
 """
 import os
 
@@ -25,11 +24,9 @@ from pathlib import Path  # noqa: E402
 import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))  # model.pkl references src.preprocess and src.runtime
+sys.path.insert(0, str(ROOT))  # model.pkl references src.robust_prep and src.runtime
 
-MODELS = {"base": ROOT / "models" / "model.pkl", "robust": ROOT / "models" / "model_robust.pkl"}
-_choice = os.environ.get("HAR_MODEL", "base")
-MODEL_PATH = MODELS.get(_choice, Path(_choice))
+MODEL_PATH = Path(os.environ.get("HAR_MODEL", ROOT / "models" / "model.pkl"))
 N_FEATURES = 561
 FEATURE_NAMES = [str(i) for i in range(N_FEATURES)]
 

@@ -1,0 +1,379 @@
+% =====================================================================
+% Team 13 -- Robust Human Activity Recognition Across Unseen Devices
+% Overleaf project: upload this folder (main.tex + figures/) and compile
+% with pdfLaTeX. If the course template differs, paste the section
+% bodies below into it (sections follow the project document, Sec. 5).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ra}{$\rightarrow$}
+
+\title{\textbf{Robust Human Activity Recognition Across Unseen Devices}\\[4pt]
+\large Pattern Recognition and Neural Networks --- Final Project Report, Team 13}
+\author{Cairo University, Faculty of Engineering, Computer Engineering Department\\[6pt]
+\begin{tabular}{lll}
+\TODO{Name 1} & \TODO{ID} & T1 --- research and problem analysis\\
+\TODO{Name 2} & \TODO{ID} & T2 --- data analysis and preprocessing\\
+\TODO{Name 3} & \TODO{ID} & T3 --- modelling, validation and tuning\\
+\TODO{Name 4} & \TODO{ID} & T4 --- robustness, inference and deployment
+\end{tabular}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small Code: \texttt{code\_13.zip} (\texttt{infer.py}, \texttt{models/model\_robust.pkl}, \texttt{Dockerfile}, \texttt{readme.md}, \texttt{requirements.txt})\\
+Live demo: \url{https://t13pattern1220257.streamlit.app/}
+\end{center}
+
+% =====================================================================
+\begin{abstract}
+Human activity recognition (HAR) models trained on smartphone inertial features often fail when the phone changes. We study a six-class HAR task with 561 precomputed features recorded on two devices (A and B) and ranked on a third device we never see. A standard pipeline (StandardScaler and logistic regression) reaches 93.6\% in within-device cross-validation but only 16.6\% (A\ra B) and 17.3\% (B\ra A) across devices. A data-driven diagnosis shows that the devices differ by one constant additive offset of about $-12.5$ on features 15--135, and it uncovers a second, injected artefact: on features 65--265 both devices carry noise whose size grows with the class label, so the noise level alone predicts the activity at 98\%. We drop that label shortcut and replace the offset with per-row window standardization, which is exactly invariant to any offset and positive gain shared by a window and needs only the test row.
+
+On this preprocessing we compared logistic regression, RBF-SVM, gradient-boosted trees, LightGBM and about 300 ensembles under nested, device-grouped cross-validation with pre-registered decision rules, and scored every robustness defence on corruption types it never saw in training (leave-one-family-out), plus five sealed corruption families opened once. The submitted model, C\_ens, is an equal-weight ensemble of an RBF-SVM and XGBoost with physical-calibration augmentation and outlier-flag $\rightarrow$ KNN imputation. It reaches \textbf{98.16\%} cross-device accuracy on clean data and \textbf{83.0\%} mean accuracy on corruption families it never saw (+3.9 points over the same ensemble without the two defences), at about \textbf{3\,ms per sample} on one CPU thread. An extra member on axis-invariant features (C3inv) passed our pre-registered rule and is much better on axis swaps, but it costs 0.19 points of clean accuracy and does not help on the shifts the project lists, so we submit C\_ens and report both. We also report a bug we found in our own corruption generator and how it changed our conclusions.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+Smartphone-based HAR maps short windows of accelerometer and gyroscope signals to activities such as walking, climbing stairs, sitting, standing and lying down. A widely used representation computes 561 time- and frequency-domain statistics per 2.56\,s window~\cite{anguita2013}; our data follows the same feature layout. Within one device these features are easy to classify: the original UCI-HAR study reported 96\% test accuracy with an RBF-SVM~\cite{anguita2013}.
+
+The hard part is the device. Phones differ in sensor bias, sensitivity and sampling behaviour, and this heterogeneity is a documented cause of HAR degradation~\cite{stisen2015}. Here the model is trained on two devices and ranked on a device it has never seen, with accuracy as the dominant criterion and per-sample running time as the secondary one. Each test sample arrives as its own CSV file and is classified on its own: we never pool statistics across test files.
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{A diagnosis of the device shift and of a hidden label shortcut.} Per-feature mean differences, an adversarial device classifier with a permutation null and class-matched quantile fits show that the A/B difference is a pure additive offset on features 15--135. A per-row check finds a class-dependent noise block (65--265), shared by both devices, which device-shift diagnostics cannot see; we exclude it.
+\item \textbf{A per-row preprocessing pipeline that needs no test statistics.} Each row is standardized inside windows of related features with its own median and standard deviation, which cancels any window-wide offset and positive gain exactly, as Layer Normalization does for one sample~\cite{ba2016} (Appendix~\ref{app:inv}); corrupted cells are flagged and imputed from training rows.
+\item \textbf{An honest validation protocol.} Leave-one-device-out outer folds, inner folds grouped by original row, pre-registered ADOPT rules written before each run, leave-one-corruption-family-out scoring, and sealed corruption families opened only once.
+\item \textbf{A diagnosis of where the model breaks}, including a bug in our own corruption generator that had exaggerated one weakness, and an axis-invariant third ensemble member that fixes the real one (axis changes), evaluated but not submitted.
+\item \textbf{A fast deployable system:} \texttt{infer.py}, a Docker image, an HTTP API and a web demo, with XGBoost exported to plain NumPy arrays for single-row speed.
+\end{itemize}
+
+\subsection{Problem and data analysis}\label{sec:data}
+\subsubsection{Data}
+Device A has 3,604 and device B 3,605 labelled windows, each with 561 numeric features and one of six roughly balanced classes. There are no missing values and no constant columns. The column order matches the UCI-HAR feature list (column 0 behaves like \texttt{tBodyAcc-mean()-X}, columns 554--560 like the \texttt{angle($\cdot$, gravityMean)} features). Random $k$-fold validation is misleading: the same baseline scores 93.6\% within device and 16.6\% across devices, so every decision in this project is made on cross-device splits (train on A, test on B, and the reverse).
+
+\subsubsection{The device shift is one additive offset on features 15--135}
+The standardized mean difference (SMD) between devices is above 1 only on the contiguous run of features 15--135 (Fig.~\ref{fig:smd}); the median $|$SMD$|$ is 4.07 inside the block and 0.017 outside it. Inside the block the column offsets have mean $-12.497$ and standard deviation 0.053, and class-matched quantile fits give a gain of 0.997: the shift is a pure offset. A device classifier separates the raw devices perfectly (ROC-AUC 1.000); after per-row centering of the block its AUC drops to 0.49, inside the label-permutation null (Fig.~\ref{fig:pca}). Its size (4--35 feature standard deviations) is far larger than a physical accelerometer bias, so we treat it as an injected perturbation and expect the hidden device to carry a shift of possibly different type and location.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/t1_smd_per_feature.png}
+\caption{Per-feature standardized mean difference between devices A and B, before and after per-row centering of features 15--135 (shaded).}\label{fig:smd}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{figures/t1_pca_tsne_device.png}
+\caption{PCA and t-SNE coloured by device, before and after per-row centering of features 15--135.}\label{fig:pca}
+\end{figure}
+
+\subsubsection{A hidden label shortcut on features 65--265}\label{sec:shortcut}
+A device classifier only finds features that \emph{differ} between devices. Relating per-row statistics to the label revealed a second artefact shared by both devices: features 65--265 carry zero-mean noise whose standard deviation grows with the class id (0.15, 1.10, 2.06, 3.01, 4.01, 4.99 for classes 0--5; Fig.~\ref{fig:noise}), with a signal-to-noise ratio of about 0.009. This single number predicts the activity at \textbf{98.0\%} across devices. It has no physical meaning, so a new device need not reproduce it. \textbf{We drop columns 65--265 in every model}, leaving 360 features. Because dropping 201 columns is a strong decision, we tested the two alternatives under the full T4 protocol (3 augmentation seeds, both directions, same recipe as the final ensemble):
+
+\begin{itemize}
+\item \textbf{Rebuild (RF1).} A ridge regression ($\alpha=10$), fitted on the original training rows only, predicts columns 65--265 from the 360 kept columns, and the rebuilt columns are appended to the model input. Because the noise is in the regression \emph{target}, it averages out and the rebuilt columns carry only the part of 65--265 that is predictable from the clean columns, so no shortcut can leak. The result was slightly \emph{worse} than dropping: clean 98.02\% vs.\ 98.16\% (lower on all 3 seeds; McNemar $p=0.034$, 0.35, 0.12 in favour of dropping), mean unseen-corruption accuracy $-0.45$, sealed family $-0.30$, and more sitting/standing errors. An early single-seed T2 test had suggested $+0.1$ to $+0.6$; that gain did not survive window standardization, augmentation and the ensemble. The rebuilt block is a function of columns the model already reads, so it adds no information.
+\item \textbf{Keep the raw block (K1).} On a test device that repeats the same noise pattern, keeping the block helps: clean 98.59\% vs.\ 98.16\% ($+0.43$, McNemar $p\le0.018$ on every seed). But when the shortcut is broken it collapses: if each row carries the noise level of a wrong class, accuracy falls to 80.4\% ($-18.2$); if every row carries the laying-class noise level, to 69.6\% ($-29.0$). An RBF-SVM trained with the block reaches 98.8\% and falls to 56\% once the noise is equalized across classes. Our model, which never reads the block, is unaffected (98.16\%) in all three cases.
+\end{itemize}
+
+\textbf{Why we drop.} Dropping costs about 0.4 points of clean accuracy if, and only if, the hidden device carries exactly the same class-dependent noise; keeping costs 18--29 points if it does not. Keeping only pays off if the probability that the pattern persists exceeds about 0.98 ($0.43\,p = 18.2\,(1-p)$), which we cannot justify for an injected artefact with no physical meaning. The genuine signal in the block (time-domain gyroscope, jerk and magnitude features) is not separable from the noise (signal-to-noise ratio $\approx 0.009$), and the part that can be recovered from clean columns adds nothing (RF1). A leak check in every experiment confirms that predictions are bit-identical when columns 65--265 are replaced by constants, by heavy noise or by missing values.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\linewidth]{figures/03b_noise_vs_class.png}
+\caption{Left: noise standard deviation in features 136--265 by class (device A). Right: per-row standard deviation over the same features; the classes separate almost perfectly, which makes this block a label shortcut.}\label{fig:noise}
+\end{figure}
+
+% =====================================================================
+\section{System Overview}
+The project was organised in four phases, each with its own study, decision memo and pre-registered decision rule: \textbf{T1} problem analysis (Section~\ref{sec:data}), \textbf{T2} preprocessing and feature selection, \textbf{T3} model selection and ensembles, and \textbf{T4} robustness to unseen corruption plus deployment. Every fitted object (scalers, thresholds, imputation bank, models, ensemble weights) was fitted on training rows only.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/fig_pipeline.png}
+\caption{Inference pipeline of the submitted model C\_ens (\texttt{models/model\_robust.pkl}). Steps 1--5 are the preprocessing, steps 6--7 the ensemble. The per-sample timer covers everything after the CSV file is read.}\label{fig:pipe}
+\end{figure}
+
+\subsection{Pipeline}\label{sec:pipeline}
+\begin{enumerate}
+\item \textbf{Sanitise and drop.} Non-finite or absurd values ($|x|\ge 10^3$) become missing; columns 65--265 are dropped (360 features remain).
+\item \textbf{Flag outliers.} Within each window, a cell whose robust score $(x-\text{median})/(1.4826\cdot\text{MAD})$ falls outside the training range $[q_{0.0005}, q_{0.9995}]$ widened by 25\% of its width is set to missing. Clean rows are untouched.
+\item \textbf{Per-row window standardization.} The 360 kept columns are split into 19 contiguous windows of 20 features. Each window is centred on the row's median and divided by the row's standard deviation (floored); missing cells are ignored. A StandardScaler fitted on training data follows.
+\item \textbf{KNN imputation and clipping.} Missing cells are replaced by the mean of the 10 most similar rows in a bank of 4,000 training rows, with distance on the row's observed cells only; values are clipped to $\pm10$.
+\item \textbf{Ensemble (C\_ens).} An RBF-SVM ($C=2^3$, $\gamma=2^{-8}$, inputs clipped to $\pm2$, probabilities = softmax of its one-vs-rest scores) and XGBoost (depth 4, learning rate 0.2, 500 rounds) are averaged with equal weights.
+\item \textbf{Prediction.} The arg-max of the averaged probabilities is the label (0--5). The XGBoost trees are evaluated from NumPy arrays (Section~\ref{sec:time}), which gives the same output as the library at a quarter of the time.
+\end{enumerate}
+
+\subsection{Models and algorithms evaluated}
+\begin{table}[H]\centering\small
+\caption{Model families evaluated, all on the same per-row preprocessing.}\label{tab:models}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+Family & Variants & Outcome\\
+\midrule
+Logistic regression & C grid, clipping & fast baseline (96.6\% clean), least robust\\
+RBF-SVM & $C$ $2^0$--$2^5$, $\gamma$ $2^{-10}$--$2^{-6}$, input clip, noise, bagging & best single model; most robust to noise\\
+HistGradientBoosting & depth, leaves, trees, learning rate & same clean accuracy as SVM, 10$\times$ slower than XGBoost\\
+XGBoost & depth 2--8, 100--1,000 trees, column sampling, dart & same clean accuracy as SVM, fast\\
+LightGBM & spectral-only inputs, smoothing, inner-CV leaves/column sampling & robust to axis flips, lower sit/stand recall\\
+Ensembles & soft vote, Platt vote, stacking, SVM+XGB+LightGBM (MIX2), invariant third member (C3inv) & small clean gains, large robustness gains\\
+Fallback & linear errors-in-variables translator from cols 65--265 & not adopted (Section~\ref{sec:limits})\\
+Rejected by design & IRM, DANN, CORAL, TENT, deep models & two training domains, 7.2k rows, single-row inference; no DG method reliably beats plain training~\cite{gulrajani2021}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Key architectural decisions}
+\begin{itemize}
+\item \textbf{No hard-coded device offset.} Per-row window standardization removes the A/B offset and any other offset or positive gain shared by a window, wherever it occurs on the hidden device.
+\item \textbf{No pooled test statistics.} Every step is a fixed function of the row and of constants fitted on training data.
+\item \textbf{Robustness through augmentation and invariance, not through the test set.} Unknown shifts are simulated during training (random group gains/offsets/noise, physical calibration errors) and measured with corruption families the model never trained on.
+\item \textbf{Classical models.} With 7,209 rows of handcrafted features, an RBF-SVM and gradient-boosted trees match or beat everything else at a few milliseconds per row.
+\end{itemize}
+
+\subsection{Deployment}
+\begin{itemize}
+\item \texttt{infer.py <data\_dir>} reads \texttt{1.csv}~\dots~\texttt{N.csv} in numerical order, times each sample from after loading to after prediction, and writes \texttt{results.txt} and \texttt{time.txt} (3 decimals) to the working directory. As a safety net, a file that cannot be parsed, or a row with fewer than 20\% finite kept values, is given the most frequent training class (laying) instead of stopping the run, so every file still gets exactly one line. It is a guard in the script, not part of the model, and plays no role in any number reported here.
+\item \textbf{Docker}: a \texttt{python:3.12-slim} image with pinned requirements; \texttt{docker run -v \$PWD/data:/data:ro -v \$PWD/out:/out har /data}.
+\item \textbf{HTTP API} (FastAPI) for single rows, batches and CSV uploads, and a \textbf{web demo} (\url{https://t13pattern1220257.streamlit.app/}) that uses the same model file and preprocessing as \texttt{infer.py}.
+\item \textbf{Reproducibility}: \texttt{tools/export\_robust.py} refits the model on A+B and checks the exported model against the research code; \texttt{tools/numpy\_xgb.py} converts and verifies the tree export.
+\end{itemize}
+
+% =====================================================================
+\section{Experimental Setup}
+\subsection{Preprocessing steps and feature selection criteria}
+The preprocessing steps are those of Section~\ref{sec:pipeline}; each was chosen by a cross-device ablation (Section~\ref{sec:prepres}). Feature selection followed two criteria. (i) \textbf{Remove features that carry label information without physical meaning}: columns 65--265 are dropped because their noise level alone predicts the class (Section~\ref{sec:shortcut}), and the rebuilt and kept alternatives were tested and rejected. (ii) \textbf{Keep everything else unless a selector wins across devices}: ANOVA-F, mutual information, L1-logistic and mRMR (inside each training fold, $k=30$--200), PCA and LDA were all compared with the full 360 kept columns; none beat them, so no further selection is applied.
+
+\subsection{Cross-validation strategy}
+\begin{itemize}
+\item \textbf{Outer loop: leave one device out.} Train on A, test on B, and the reverse. The test device is used only for reported numbers.
+\item \textbf{Inner loop: stratified 5-fold over the original rows of the training device.} Augmented copies are generated inside each inner-training fold, so copies of one row never appear on both sides. All hyperparameters, calibrators, ensemble weights and meta-learners were fitted on inner out-of-fold scores only. A split over augmented rows inflates the SVM from 97.86\% to 98.95\%; the grouped inner score matches the true cross-device accuracy (97.9\%).
+\item \textbf{Leakage checks.} Structural asserts on 100 inner splits, a shuffled-label run that stays at chance (15--18\%), and the 65--265 leak check in every T4 run.
+\end{itemize}
+
+\subsection{Stress tests and corruption families}
+One held-out device cannot show how a model reacts to a \emph{different} shift, so every candidate was also scored on synthetic corruptions of the held-out real device, with seeds disjoint from training:
+\begin{itemize}
+\item \textbf{T2/T3 stress suite}: 13 scenarios (gain and offset on feature blocks, combined shifts, noise, spikes, missing cells) plus three held-out noise types. We report the mean and the 5th percentile (p5).
+\item \textbf{T4 corruption families}, five severities each: F1 physical calibration (per-column offsets, per-sensor gain applied the way gain affects each feature type, accelerometer axis bias); F2 geometry (signed axis permutations); F3 noise (Gaussian, Laplace, $t_3$); F4 missing values (random cells, feature groups); F5 impulse (spikes, stuck columns, saturation).
+\item \textbf{Sealed families}, each built and hashed before the runs it judges and scored once: F6 (sampling-rate surrogate, drift, column permutation), F7 (sensor dropout, quantization, per-row gain), F8 (low-pass, non-linearity, mixed windows), F9 (orientation tilt, window-length mismatch, acc/gyro desync) and F10 (compound families, single-sensor axis swap, soft compression).
+\item \textbf{Leave one family out (LOFO).} If a candidate's training recipe contains augmentation for family $f$, family $f$ is scored by a model retrained without it, so every ``unseen'' number comes from a model that never saw that kind of corruption.
+\end{itemize}
+
+\subsection{Pre-registered decision rules}
+Each study wrote its decision rule in \texttt{PREREG.md} before running candidates, and the file's SHA-256 is logged in every result. A typical T4 rule: (a) clean accuracy within 0.2--0.3 points of the reference and McNemar in the reference's favour on at most 1 of 3 seeds, (b) LOFO mean $\ge$ reference $+0.3$ to $+1.0$, (c) no family worse by more than 1.0, (d) sitting and standing recall each $\ge$ reference $-1.0$, (e) single-row latency $\le$ 10\,ms, (f) leak check passes, and at confirmation (g) the sealed family $\ge$ reference $-0.3$.
+
+\subsection{Hyperparameters}
+\begin{table}[H]\centering\small
+\caption{Final hyperparameters and how each was chosen.}\label{tab:hp}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+Component & Value & Chosen by\\
+\midrule
+Dropped columns & 65--265 (201 columns) & T1/T2 shortcut analysis\\
+Window width / spread & 20 columns, std with floor & T2 ablation (widths 10--40; std vs MAD vs IQR)\\
+Training augmentation & 3 copies: group gain 0.67--1.5 and offset on 1--3 groups + noise 0.05/0.05/0.5 sd; + 1 physical-calibration copy & T2 noise grid, T3, T4 (E2)\\
+Flag margin, KNN & 25\% of the training band; $k=10$; bank 4,000 rows & fixed in the T4 pre-registration\\
+RBF-SVM & $C=2^3$, $\gamma=2^{-8}$, input clip $\pm2$ & T3 inner-CV grid\\
+XGBoost (both) & depth 4, learning rate 0.2, 500 rounds & T3 inner-CV sweep; reused unchanged\\
+Invariant member (C3inv only, not submitted) & family$\times$type windows, no flag, sorted axis triplets & fixed in the pre-registration before any run\\
+Ensemble weights & equal (no tuning) & pre-registration\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Evaluation metrics}
+Cross-device accuracy on clean data (both directions, averaged over 3 augmentation seeds) with exact McNemar tests; per-family unseen accuracy $U_f$, their mean over F1--F5 and the 5th percentile p5 over all corruption cells (one cell = one family, severity, corruption seed and direction); sealed-family accuracy; per-class recall and confusion matrices (sitting vs.\ standing in particular); and single-row latency (median, one CPU thread, timed exactly as in \texttt{infer.py}).
+
+% =====================================================================
+\section{Results}
+\subsection{Effect of the preprocessing}\label{sec:prepres}
+\begin{table}[H]\centering\small
+\caption{Cross-device accuracy (\%) of StandardScaler + logistic regression under different per-row transforms. $\dagger$ keeps the noise block and is inflated by the shortcut.}\label{tab:prep}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Per-row transform & Cols 65--265 & A\ra B & B\ra A\\
+\midrule
+none & kept & 16.6 & 17.3\\
+centering of 15--135 & kept & 94.3 & 93.6\\
+standardization of 15--135 $\dagger$ & kept & 97.5 & 97.5\\
+centering of 15--64 & dropped & 96.9 & 96.5\\
+\textbf{window standardization, LR} & dropped & \textbf{97.3} & \textbf{96.8}\\
+window standardization, HGB & dropped & 97.8 & 98.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+The T2 ablations settled the remaining choices: window width 20 gives the best robustness (width 40 collapses to an 18.8\% worst case); the standard deviation beats MAD ($p<0.001$) and IQR ($p=0.009$) as the spread; training-outlier removal never helps; no feature selection (ANOVA-F, mutual information, L1, mRMR, $k=30$--200) or projection (PCA, LDA) beats all 360 features; noise augmentation of 0.05\,sd is the only level that adds robustness at no clean cost; and clipping raw values before the per-row normalization drops B\ra A to 64.5\%.
+
+\subsection{Model comparison (T3)}
+\begin{table}[H]\centering\small
+\caption{T3 confirmed results: mean over 3 outer seeds $\times$ 10 stress seeds, both directions.}\label{tab:t3}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Clean & Stress mean & p5 & Held-out noise & ms/row & Verdict\\
+\midrule
+Logistic regression & 96.58 & --- & 78.9 & --- & 0.31 & worse\\
+RBF-SVM (reference) & 97.91 & 95.03 & 86.80 & 93.52 & 0.46 & ref\\
+HGB & 97.97 & 95.23 & 84.78 & 94.05 & 4.96 & worse (p5)\\
+XGBoost d4, 500 trees & 97.98 & 95.19 & 84.29 & 94.03 & 0.53 & worse (p5)\\
+stack\_lr [SVM + XGB] & 98.16 & 95.90 & 87.24 & 94.74 & 0.89 & equivalent\\
+Platt vote [SVM + XGB + noise-SVM] & 97.98 & 95.55 & 87.94 & 94.28 & 1.83 & ADOPT $\times3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The RBF-SVM is the best single model: tree models match its clean accuracy but lose about 2.5 points of p5 under strong noise. SVM + XGBoost ensembles give small, repeatable gains (about $+0.25$ clean, $+0.9$ stress mean). About 300 configurations were screened on the same two devices, so we read these as real but small improvements.
+
+\subsection{Robustness to unseen corruption (T4)}\label{sec:t4}
+Six defences were screened against the plain SVM + XGBoost ensemble R0. Physical-calibration augmentation (E2) and outlier flag $\rightarrow$ KNN imputation (E3) passed; geometry augmentation (E1) raised \emph{seen} geometry accuracy from 56\% to 88\% but cost 3.7 points on unseen noise and was rejected; group-dropout augmentation, family-aligned windows and a 7-SVM subspace ensemble were rejected on other families or latency. E2 + E3 together form \textbf{C\_ens}.
+
+\paragraph{A bug in our own corruption generator.} While building an example of a ``saturated'' row we found that three corruption kinds (F5 stuck columns and saturation, F7 sensor dropout) subtracted the \emph{test} device's offset where they should have subtracted the \emph{training} device's. Instead of clipping, they moved the 50 kept columns 15--64 by about $\pm12.5$. This made saturation look catastrophic (laying recall 1\%, F5 mean 86.1\%) when real clipping costs little (F5$'$ mean 95.3\%). We fixed it, logged the fix in the pre-registration before re-scoring, and re-scored every model on the corrected F5$'$ and F7$'$ (clean predictions and the unaffected spike kind reproduce exactly). All T4 numbers below use the corrected families.
+
+\paragraph{Where C\_ens really breaks.} After the fix, the weakest spot is clear: axis swaps and signed permutations (F2 levels 1, 2 and 4: 26--40\%), because they move gravity to a different axis and the SVM and XGBoost both read signed, per-axis time-domain columns (0--64) and angle features. Large calibration errors and missing whole feature groups cost sitting/standing recall at the highest levels.
+
+\paragraph{An invariant third member (C3inv).}\label{sec:c3inv}
+Under random sensor rotation HAR accuracy drops by 20--30 points and invariant transformations recover part of it~\cite{yurtman2017}; ensembles stay robust when some members do not read the corrupted inputs~\cite{polikar2010}. Instead of making C\_ens itself invariant (which earlier cost clean accuracy and other families), we added a third member and kept the SVM and XGBoost unchanged: an XGBoost with the same hyperparameters, trained on features that do not change when axes are swapped or flipped. For every per-axis triplet inside the kept columns (95 magnitude-type triplets such as std, energy and spectral bands, and 3 signed triplets) it reads the sorted values (sorted absolute values for signed triplets), plus 57 columns that are already invariant (sma, all magnitude spectra, angle features 554--557). A smoke test before any run showed that the base pipeline's contiguous windows split 48 of the 95 triplets, so the member uses its own per-row standardization with windows aligned to feature family and type and no flag step; with it, an axis swap leaves the features exactly unchanged. A variant whose third member reads only spectral columns (C3spec) was pre-registered alongside.
+
+\begin{table}[H]\centering\small
+\caption{T4 confirmation (mean of 3 augmentation seeds, both directions; every family scored by a model that never trained on it; F5$'$ = corrected impulse family). p5 = 5th percentile over all F1--F5$'$ cells.}\label{tab:t4}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+Model & Clean & Sit & Stand & Calib. & Geom. & Noise & Missing & Impulse & F6 & Mean & p5\\
+\midrule
+R0 (no defences) & 98.07 & 95.2 & 96.0 & 88.7 & 48.3 & 88.1 & 77.7 & 93.0 & 95.1 & 79.13 & 17.4\\
+\textbf{C\_ens (submitted)} & \textbf{98.16} & 95.5 & 96.1 & 88.7 & 52.3 & \textbf{92.1} & 86.7 & 95.3 & 95.2 & 83.01 & 14.3\\
+LightGBM (spectral, LGf) & 98.03 & 94.6 & 96.1 & 86.1 & 65.2 & 91.3 & 86.1 & 95.5 & 94.8 & 84.85 & 51.5\\
+MIX2 (C\_ens + LightGBM) & 98.37 & 95.8 & 96.8 & 88.2 & 64.5 & 92.7 & 87.1 & 96.3 & 95.7 & 85.75 & 48.7\\
+C3spec & 97.99 & 95.7 & 95.7 & 88.3 & 65.0 & 91.8 & 86.8 & 94.9 & 95.0 & 85.38 & 37.7\\
+C3inv (passed rule, not submitted) & 97.97 & 94.8 & 96.1 & 89.4 & 69.8 & 91.9 & 87.6 & 95.0 & 95.0 & 86.71 & 54.8\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+C3inv raises unseen geometry accuracy by 17.5 points and p5 from 14.3 to 54.8 over C\_ens, the highest of all models, and its SVM and XGBoost reproduce C\_ens's predictions exactly. The price is clean accuracy: $-0.19$ points (allowed: $-0.2$), with McNemar in C\_ens's favour on one of three seeds ($p=0.020$; allowed: one). Both C3inv and C3spec passed the pre-registered gate; C3inv was chosen by the pre-registered tie-break (higher mean). The sealed family F10 was then opened once:
+
+\begin{table}[H]\centering\small
+\caption{Sealed family F10, opened once after the choice (mean of 3 seeds, both directions).}\label{tab:f10}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & F10 & Compound & Single-sensor axis swap & Soft compression & p5\\
+\midrule
+\textbf{C\_ens (submitted)} & 81.51 & 81.4 & 80.5 & 82.7 & 46.0\\
+C3inv & 84.13 & 81.5 & 87.9 & 82.9 & 55.4\\
+MIX2 & 85.91 & 83.6 & 93.0 & 81.1 & 54.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pre-registered rule required F10(C3inv) $\ge$ F10(C\_ens) $-0.3$, and C3inv scored $+2.6$ points, mostly from the single-sensor axis swap ($+7.4$). By our own rule C3inv should replace C\_ens.
+
+\paragraph{Submitted model: C\_ens.} We nevertheless submit C\_ens, and record this as a deliberate deviation from the rule, made with all results in view. (i) C3inv's advantage is almost entirely on axis permutations (F2 $+17.5$; the p5 of both models is made only of F2 cells), a shift the project document does not list. (ii) On the shifts it does list --- calibration offsets and sensitivity, noise variance, drift and outliers --- the two are equal within 0.7 points, and C\_ens is ahead on noise (92.1 vs.\ 91.9), impulse (95.3 vs.\ 95.0) and the sealed drift/spectral family F6 (95.2 vs.\ 95.0). (iii) Accuracy dominates the ranking, and C\_ens has the higher clean accuracy (98.16 vs.\ 97.97, McNemar in its favour on one seed). If the hidden device has re-oriented axes, this choice costs 3--18 points on those rows. MIX2 (C\_ens + a spectral LightGBM) is higher on clean data and on F10 but needs a third model family and was slower in our measurements. Soft compression of all values toward the training median costs every model about 16 points and is the clearest weakness that no candidate fixes.
+
+\subsection{Error analysis}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\linewidth]{figures/fig_cm_final.png}
+\caption{Clean cross-device confusion matrix of C\_ens (A\ra B and B\ra A pooled, seed 0, 7,209 rows).}\label{fig:cm}
+\end{figure}
+On clean data the only real failure mode is \textbf{sitting vs.\ standing}: 100 of the 128 errors in Fig.~\ref{fig:cm} (78\%) are between these two classes, giving recalls of 95.5\% (sit) and 96.4\% (stand). Walking, upstairs and downstairs are confused only 25 times in 3,302 rows, and every laying row is classified correctly. Sitting and standing differ mainly in torso orientation, which lives in a few gravity-mean and angle features; the other gravity features (65--79) are lost with the dropped noise block. A pre-registered sit/stand specialist made the confusion worse on all three seeds and was not adopted.
+
+Under corruption the failure modes change. \textbf{Axis swaps} are the hardest: gravity moves to another axis and a ``stand'' row can look like ``lay'' (F2: C\_ens 52\%, C3inv 70\%). No per-row method can fully resolve this, because with an unknown permutation two static postures can differ only in which axis carries gravity. \textbf{Heavy missingness} (whole family$\times$type groups at 70\%) and \textbf{large calibration errors} mostly cost sitting/standing recall (down to 50--65\% at the highest level). Spikes are handled by the flag $\rightarrow$ KNN step (98\% at 0.5\% spiked cells, 90\% at 10\%).
+
+\subsection{Running time}\label{sec:time}
+\begin{table}[H]\centering\small
+\caption{Single-row latency (1 CPU thread, median), measured from after the CSV read to after the prediction.}\label{tab:lat}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Part & Latency\\
+\midrule
+Preprocessing (clean row, fast path) & $\approx$ 1.1 ms\\
+RBF-SVM (10,280 support vectors $\times$ 360 features) & $\approx$ 1.4 ms\\
+XGBoost via the \texttt{xgboost} library & 0.24 ms\\
+\textbf{XGBoost as NumPy arrays (ours)} & \textbf{0.06 ms}\\
+\textbf{Whole model, clean row (C\_ens, fast path)} & $\approx$ \textbf{2.7 ms}\\
+\texttt{infer.py}, mean over 300 test files (clean and flagged rows) & 3.8 ms\\
+Row with missing or flagged cells (KNN over 4,000 rows) & $\approx$ 12 ms\\
+\bottomrule
+\end{tabular}
+\end{table}
+To make the trees fast for one row at a time, we export every XGBoost tree to padded NumPy arrays: each tree is completed to a full binary tree of depth 4 in heap order, so all 3,000 trees are walked together with four vectorized look-ups, and the leaf values are summed per class. The result is identical to the library (same labels on 7,209 clean and 54,090 corrupted rows, probabilities within $10^{-7}$) at a quarter of the time, and inference no longer imports \texttt{xgboost}. The model is loaded once, a warm-up call is made before timing, BLAS threads are pinned to one, and files are sorted numerically.
+
+% =====================================================================
+\section{Conclusion}
+\subsection{Summary}
+We built a cross-device HAR system that needs nothing from the test device except the row being classified. The analysis found both the real device shift (an additive offset on features 15--135) and a hidden label shortcut (class-dependent noise on 65--265) that would have inflated every number while failing on a new device. Per-row window standardization removes any window-wide offset and gain exactly; augmentation, outlier flagging and KNN imputation extend the protection to calibration errors, noise, spikes and missing values. The submitted C\_ens ensemble reaches 98.16\% clean cross-device accuracy and 83.0\% mean accuracy on corruption families it never saw, at about 3\,ms per sample. An axis-invariant third member (C3inv) passed our pre-registered rule and adds 17.5 points on axis swaps; we did not submit it because it costs clean accuracy and does not help on the shifts the project lists.
+
+\subsection{Limitations}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Only two training devices.} All estimates come from A\ra B and B\ra A; the hidden device may differ in ways none of our families cover.
+\item \textbf{Our corruption families are our own design}, and one of them had a bug that went unnoticed for several studies. Sealed families reduce, but do not remove, the risk that we optimised for corruption we imagined.
+\item \textbf{Dropping 65--265 has a cost if everything else is destroyed.} If the kept columns are wrecked and only 65--265 survives, every model falls to chance. A linear errors-in-variables translator from 65--265 back to the kept columns recovered real signal for the dynamic classes (44\% vs.\ 4\% on walking/up/down rows with 20-sd noise on every kept column, 17 points above a noise-only control) but not for static postures, and its per-row switch fired on 20\% of rows under heavy missingness, so it was not adopted.
+\item \textbf{Axis changes are not handled by the submitted model} (52\% under unseen geometry; C3inv would give 70\%), and sitting vs.\ standing remains about 80\% of clean errors.
+\item \textbf{The submitted model deviates from our own pre-registered rule}, which selected C3inv; the reasons are given in Section~\ref{sec:t4}.
+\item \textbf{Multiple comparisons.} Hundreds of configurations were screened on the same two folds; pre-registration, fresh confirmation seeds and sealed families limit but do not remove selection bias.
+\end{itemize}
+
+\subsection{Future work}
+\begin{itemize}
+\item A per-row gate that sends only rows that look axis-permuted or clipped to the invariant member, keeping the clean accuracy of C\_ens on intact rows.
+\item Reduced-feature models per missing feature group for heavy structured missingness.
+\item A float32 or reduced support-vector SVM, now the main latency cost.
+\item A better switch for the 65--265 translator (require a minimum fraction of observed kept cells).
+\end{itemize}
+
+% =====================================================================
+\section{Workload Distribution}
+\TODO{replace names and adjust the split so it matches what each member actually did; every member must be able to explain all phases in the discussion.}
+\begin{table}[H]\centering\small
+\caption{Contributions by team member.}\label{tab:work}
+\begin{tabularx}{\linewidth}{@{}l Y l c@{}}
+\toprule
+Member & Code and experiments & Report sections & Share\\
+\midrule
+\TODO{Name 1} & T1: device-shift diagnosis, adversarial validation, invariance analysis, literature review & Abstract, 1, App.~A & 25\%\\
+\TODO{Name 2} & T2: EDA, noise-block discovery, preprocessing, window/spread/augmentation/feature-selection ablations, stress suite & 1.1, 3.1, 4.1 & 25\%\\
+\TODO{Name 3} & T3: nested CV harness, SVM/HGB/XGBoost/LightGBM tuning, ensembles, leakage checks & 2.2, 3.2--3.6, 4.2, 4.4 & 25\%\\
+\TODO{Name 4} & T4: corruption study, robust preprocessor, invariant member, \texttt{infer.py}, NumPy tree export, Docker, API, demo & 2.1, 2.4, 4.3, 4.5, 5 & 25\%\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\begin{thebibliography}{99}\small
+\bibitem{anguita2013} D.~Anguita, A.~Ghio, L.~Oneto, X.~Parra and J.~L. Reyes-Ortiz, ``A public domain dataset for human activity recognition using smartphones,'' in \emph{Proc. ESANN}, 2013.
+\bibitem{stisen2015} A.~Stisen \emph{et al.}, ``Smart devices are different: Assessing and mitigating mobile sensing heterogeneities for activity recognition,'' in \emph{Proc. ACM SenSys}, 2015.
+\bibitem{gulrajani2021} I.~Gulrajani and D.~Lopez-Paz, ``In search of lost domain generalization,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{ba2016} J.~L. Ba, J.~R. Kiros and G.~E. Hinton, ``Layer normalization,'' arXiv:1607.06450, 2016.
+\bibitem{yurtman2017} A.~Yurtman and B.~Barshan, ``Activity recognition invariant to sensor orientation with wearable motion sensors,'' \emph{Sensors}, vol.~17, no.~8, 2017.
+\bibitem{polikar2010} R.~Polikar \emph{et al.}, ``Learn++.MF: A random subspace approach for the missing feature problem,'' \emph{Pattern Recognition}, vol.~43, no.~11, 2010.
+\end{thebibliography}
+
+% =====================================================================
+\appendix
+\section{Invariance of Per-Row Window Standardization}\label{app:inv}
+Let $x$ be one feature vector and $G$ a window of $m\ge2$ feature indices with sub-vector $x_G$. Define per-row centering $c(x_G)=x_G-\operatorname{med}(x_G)\mathbf{1}$ and standardization $s(x_G)=c(x_G)/\sigma(x_G)$, where $\sigma$ is the standard deviation over the window.
+
+\begin{proposition}
+For any scalar offset $b$ and gain $a>0$: (i) $c(x_G+b\mathbf{1})=c(x_G)$; (ii) if $\sigma(x_G)>0$, $s(a x_G+b\mathbf{1})=s(x_G)$. Hence any classifier applied to the standardized windows gives the same prediction for $x$ and its shifted version.
+\end{proposition}
+\begin{proof}
+The median is affine-equivariant for $a>0$: $\operatorname{med}(a x_G+b\mathbf{1})=a\operatorname{med}(x_G)+b$, because an increasing affine map preserves order. (i) With $a=1$, $c(x_G+b\mathbf{1})=x_G+b\mathbf{1}-(\operatorname{med}(x_G)+b)\mathbf{1}=c(x_G)$. (ii) Let $y=a x_G+b\mathbf{1}$. Then $y-\operatorname{med}(y)\mathbf{1}=a\,c(x_G)$ and $\sigma(y)=a\,\sigma(x_G)>0$, hence $s(y)=s(x_G)$.
+\end{proof}
+The same argument shows why the invariant member needs windows aligned with feature families: a permutation of columns \emph{inside} one window leaves its median and standard deviation unchanged, so sorted triplets stay exactly invariant only if each triplet lies inside a single window. The proposition does not cover offsets that differ per column, realistic sensor gain (which scales means, energies and spectra differently), negative gains (axis sign flips), or windows that contain the class-dependent noise columns, which is why the windows respect the dropped block.
+
+\end{document}

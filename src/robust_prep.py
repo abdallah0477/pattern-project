@@ -1,4 +1,4 @@
-"""Robust preprocessor of the T4 model (models/model_robust.pkl): HARPreprocessor + flag -> KNN impute.
+"""Robust preprocessor of the deployed model C_ens (models/model.pkl): HARPreprocessor + flag -> KNN impute.
 
 Lean copy of research/t4_robust/prep.Prep restricted to the deployed options (contiguous windows, flag=0.25,
 impute='knn'); tools/export_robust.py checks that both give identical output. Every constant comes from the
